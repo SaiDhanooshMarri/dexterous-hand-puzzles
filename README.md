@@ -25,8 +25,8 @@ The robot works without cameras. Everything it does comes from joint states and 
 | 3 | [Reflex grasp](#3-reflex-grasp) | Done (parked) | Slip-triggered tightening carried a steel cube the gentle grasp dropped |
 | 4 | [Shape sorter: touch-guided insertion](#4-shape-sorter-touch-guided-insertion) | Done | **100 %** insertion success with a PPO policy at **~2 N** contact force |
 | 5 | [Tower of Hanoi](#5-tower-of-hanoi) | In progress | Planner + self-checking execution; best run so far completes 3 of 7 moves |
-| 6 | [Sliding-tile puzzle](#6-sliding-tile-puzzle) | Working | **Solved a 10-move board end-to-end** with the optimal plan; 23+ pushes in a row within 2 cm |
-| 7 | Pinch-grasp training | Next | RL policy for picking small, thin pieces upright |
+| 6 | [Sliding-tile puzzle](#6-sliding-tile-puzzle) | Scripted baseline done | Solved a 10-move board end-to-end by fist-pushing; next: redo with the learned fingertip skill |
+| 7 | [Touch-only fingertip grasp](#7-touch-only-fingertip-grasp) | Training | PPO policy that feels the object through the fingertip pads and holds it upright between thumb and fingers |
 
 ---
 
@@ -145,11 +145,27 @@ What still breaks: the scripted power grasp leaves the block free to pivot, so s
 3. **Reach.** Pushing a far tile towards the robot puts the hand behind it, beyond the arm's comfortable reach. The board was moved closer to the body.
 4. **Feedback, not one-shot pushes.** After each push the tile's remaining distance is measured and the hand keeps pushing in small steps. If the tile drifted sideways, a separate nudge pushes it back from the side.
 
-**Result.** A 10-move board was solved end-to-end with the optimal plan. Across three test boards, 23+ consecutive pushes landed within 2 cm of their target cell. The remaining failures come from tiles that were rotated 20–30° by earlier pushes: a turned square meets the curved fist corner-first. A frame that keeps tiles square, or a learned pushing policy, is the next step.
+**Result.** A 10-move board was solved end-to-end with the optimal plan. Across three test boards, 23+ consecutive pushes landed within 2 cm of their target cell. The remaining failures come from tiles that were rotated 20–30° by earlier pushes: a turned square meets the curved fist corner-first. **Limitations.** This version pushes with a closed fist. It solves the puzzle, but it isn't dexterous manipulation: the fingers and touch sensors play no part. It stays as a scripted baseline. The next version moves the tiles with the learned fingertip skill from sub-project 7.
 
 ![Sliding puzzle solved](media/sliding_puzzle_solved.png) · [video](media/sliding_puzzle_solved.mp4)
 
 `src/puzzles/sliding_puzzle.py`, `src/puzzles/render_sliding.py`
+
+## 7. Touch-only fingertip grasp
+
+**What.** A grasp policy trained with PPO on a floating Wuji Hand 2. The hand is identical to the one on the OpenArm, mounted on a compliant base that follows a scripted arm motion: approach, descend, grasp, lift, then a fast, shaky carry.
+
+- **Controls:** every finger separately (base flexion and curl), thumb opposition, and small wrist corrections.
+- **Observes:** only what a real hand could sense: the contact-force vector on each fingertip pad and the palm in the hand's frame, its own joint angles, and the load felt at the wrist. It never sees the object's position.
+- **Rewarded:** for holding the cube between the thumb and at least one fingertip, with the palm not touching, keeping it upright and not letting it slip.
+
+Cube size, mass, yaw and the grasp aim are randomised every episode.
+
+**Why.** The puzzles above kept failing on the same thing: a scripted grasp has no feedback, so the object pivots and slips. Here the hand has to learn to *feel* the object and adjust each finger, which is the dexterity the puzzles need.
+
+**Baselines** (fixed test episodes): the hand-tuned power grasp holds the cube 75 % of the time, but tilted about 27° with 1.2 cm of slip (0 % success). A hand-tuned 3-finger pinch drops it every time.
+
+`src/puzzles/grasp_carry_env.py` (Gymnasium env), `src/puzzles/train_grasp.py` (resumable PPO)
 
 ---
 

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+data*/
+replays*/
+mirror_cache/
+render_cache/
+*.npz
+*.rrd
+**/runs/*/latest/

@@ -1,0 +1,9 @@
+# SuperDex itself is installed from its repository (see README).
+numpy
+torch
+stable-baselines3
+gymnasium
+mujoco>=3.2
+imageio[ffmpeg]
+pillow
+trimesh        # only for mapping the shape-sorter holes

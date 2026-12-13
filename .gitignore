@@ -6,5 +6,6 @@ replays*/
 mirror_cache/
 render_cache/
 *.npz
+!src/puzzles/data_sliding/run_2.npz
 *.rrd
 **/runs/*/latest/

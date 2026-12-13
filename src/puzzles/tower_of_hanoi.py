@@ -32,13 +32,16 @@ import superdex.physics as sdp  # noqa: E402
 import openarm_pick_place as opp  # noqa: E402
 from materials import MATERIALS, spawn_cube  # noqa: E402
 
-SIZES = {"big": 0.064, "medium": 0.057, "small": 0.050}   # 5-6.5 cm: the range the Wuji power grasp holds upright
+SIZES = {"big": 0.058, "medium": 0.054, "small": 0.050}   # 5-6.5 cm: the range the Wuji power grasp holds upright
 ORDER = ["big", "medium", "small"]                 # bottom -> top at the start
 SPOTS = {"A": np.array([0.33, -0.31]), "B": np.array([0.41, -0.20]), "C": np.array([0.34, -0.08])}
-GRIP = {"big": float(os.environ.get("GRIP_BIG", 0.95)), "medium": float(os.environ.get("GRIP_MED", 1.10)),
-        "small": float(os.environ.get("GRIP_SMALL", 1.20))}                                     # tighter closure for smaller blocks
+GRIP = {"big": float(os.environ.get("GRIP_BIG", 1.0)), "medium": float(os.environ.get("GRIP_MED", 1.0)),
+        "small": float(os.environ.get("GRIP_SMALL", 1.0))}                                     # tighter closure for smaller blocks
 CLEAR = opp.TABLE_Z + 0.22                         # carry height (world z): clears the tallest stack
 LOG_EVERY = 4
+TIGHT = float(os.environ.get("TIGHT", 1.5))           # grip after the lift
+LEVEL_ITERS = int(os.environ.get("LEVEL_ITERS", 3))
+WRIST_DOWN = np.asarray(opp.hand_down_quat(opp.FINGER_TILT_DEG), float)
 DEBUG = os.environ.get("HANOI_DEBUG") == "1"
 
 
@@ -52,6 +55,34 @@ def tilt(q):
 GRASP_UP = float(os.environ.get("GRASP_UP", 0.018))     # grasp above the block centre: fingers must not reach the block below
 PRESHAPE = float(os.environ.get("PRESHAPE", 0.6))
 GRASP_DX = float(os.environ.get("GRASP_DX", 0.0))     # put the hand this far in front (+x) of the block: closing pulls the block back      # hand partly closed while descending (narrower)
+
+
+def quat_to_R(q):
+    x, y, z, w = q
+    return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
+                     [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
+                     [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]])
+
+
+def qmul(a, b):
+    x1, y1, z1, w1 = a
+    x2, y2, z2, w2 = b
+    return np.array([w1 * x2 + x1 * w2 + y1 * z2 - z1 * y2, w1 * y2 - x1 * z2 + y1 * w2 + z1 * x2,
+                     w1 * z2 + x1 * y2 - y1 * x2 + z1 * w2, w1 * w2 - x1 * x2 - y1 * y2 - z1 * z2])
+
+
+def level_correction(q_block, frac=1.0):
+    """World-frame rotation (xyzw) that turns the cube's most-vertical face normal back to straight up."""
+    R = quat_to_R(q_block)
+    i = int(np.argmax(np.abs(R[2])))
+    a = R[:, i] * np.sign(R[2, i])
+    axis = np.cross(a, [0.0, 0.0, 1.0])
+    n = np.linalg.norm(axis)
+    if n < 1e-6:
+        return np.array([0, 0, 0, 1.0]), 0.0
+    ang = np.arccos(np.clip(a[2], -1, 1)) * frac
+    axis /= n
+    return np.concatenate([axis * np.sin(ang / 2), [np.cos(ang / 2)]]), float(np.degrees(ang))
 
 
 def hanoi(n, src, dst, via, moves):
@@ -80,6 +111,9 @@ class HanoiRobot(opp.OpenArmPickPlace):
         bb = self.blocks[name].get_aabb_world()
         return (np.asarray(bb.min, float) + np.asarray(bb.max, float)) / 2
 
+    def lowest(self, name):
+        return float(self.blocks[name].get_aabb_world().min[2])
+
     def quat(self, name):
         return np.asarray(self.blocks[name].get_center_of_mass_transform().rotation, float)
 
@@ -101,7 +135,7 @@ def run(seed=0, log=False, verbose=True):
     opp.FINGER_STIFF = 3.0
     env = HanoiRobot(rng)
     frames = {k: [] for k in ("joints", "blocks", "move")} if log else None
-    st = dict(target=env.grasp_point(), grip=0.0, step=0, move=-1)
+    st = dict(target=env.grasp_point(), grip=0.0, step=0, move=-1, wrist_q=WRIST_DOWN.copy())
 
     def go(target, seconds, grip_to=None):
         start, g0 = st["target"].copy(), st["grip"]
@@ -155,24 +189,55 @@ def run(seed=0, log=False, verbose=True):
             if verbose:
                 print(f"    {name} did not come up with the hand - re-grasping (attempt {attempt + 2})", flush=True)
             go(st["target"], 0.5, grip_to=0.0)
-        # carry above the target spot, then measure how the block sits in the hand
+        # tighten once the block is off the table (squeezing harder at pick time disturbs the block)
+        go(st["target"], 0.5, grip_to=max(GRIP[name], TIGHT))
+        # measure how the block sits in the hand while the hand is still, then carry straight to the corrected spot
+        go(st["target"], 0.4)
+        hold = env.centre(name) - env.grasp_point()
         tgt_xy = SPOTS[dst]
-        go(np.array([tgt_xy[0], tgt_xy[1], CLEAR]), float(os.environ.get("CARRY_S", 2.4)))   # slow carry: no swinging
+        go(np.array([tgt_xy[0] - hold[0], tgt_xy[1] - hold[1], CLEAR]), float(os.environ.get("CARRY_S", 2.4)))
+        go(st["target"], 0.4)
         dbg("carried", name, c)
-        hold = env.centre(name) - env.grasp_point()
+        # level the block: it pivots between the fingertips while carried, so tilt the wrist the opposite way
+        for _ in range(LEVEL_ITERS):
+            _, ang = level_correction(env.quat(name))
+            if ang < 3.0:
+                break
+            for _k in range(5):                               # rotate in small steps so the hold is not jerked
+                dq, _ = level_correction(env.quat(name), frac=0.2)
+                st["wrist_q"] = qmul(dq, st["wrist_q"])
+                env.ik_rot.set_target_rotation(st["wrist_q"].tolist())
+                go(st["target"], 0.15)
+            go(st["target"], 0.3)
+            hold = env.centre(name) - env.grasp_point()
+            go(np.array([tgt_xy[0] - hold[0], tgt_xy[1] - hold[1], CLEAR]), 1.2)
+            go(st["target"], 0.3)
+        dbg("levelled", name, c)
         top = opp.TABLE_Z + sum(SIZES[b] for b in stacks[dst])
-        place_c = np.array([tgt_xy[0], tgt_xy[1], top + s / 2 + 0.003])
-        aim = place_c - hold
-        go(aim + [0, 0, 0.06], 1.0)
-        go(aim + [0, 0, 0.06], 0.3)                       # settle, then measure the hold again and correct the aim
-        hold = env.centre(name) - env.grasp_point()
-        aim = place_c - hold
-        go(aim + [0, 0, 0.03], 0.6)
-        go(aim, 0.9)
+        place_c = np.array([tgt_xy[0], tgt_xy[1], top + s / 2])
+        # 1) straight down until the block's lowest corner is 2.5 cm above the stack (no sideways moves: they shake it loose)
+        for z_clear in (0.06, 0.025):
+            drop = env.grasp_point()[2] - env.lowest(name)
+            go(np.array([st["target"][0], st["target"][1], top + z_clear + drop]), 1.2)
+            go(st["target"], 0.3)
+            dbg("aligned", name, place_c)
+        # 2) creep down until the block stops following the hand = it touched the stack
+        gap0 = env.grasp_point()[2] - env.lowest(name)
+        for _ in range(60):                                   # max 6 cm of creeping
+            go(st["target"] - [0, 0, 0.001], 0.04)
+            if (env.grasp_point()[2] - env.lowest(name)) < gap0 - 0.003:
+                break
+        dbg("touched", name, place_c)
+        go(st["target"] - [0, 0, 0.002], 0.2)                 # seat it with a light press
         dbg("lowered", name, place_c)
-        go(aim, 0.6, grip_to=0.0)
+        # 3) open slowly, then lift straight up
+        aim = st["target"].copy()
+        go(aim, 0.8, grip_to=0.0)
         dbg("released", name, place_c)
         go(aim + [0, 0, 0.10], 0.8)
+        st["wrist_q"] = WRIST_DOWN.copy()                     # back to palm-down for the next pick
+        env.ik_rot.set_target_rotation(st["wrist_q"].tolist())
+        go(st["target"], 0.6)
         dbg("retreated", name, place_c)
         stacks[src].pop()
         stacks[dst].append(name)

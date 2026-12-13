@@ -25,7 +25,7 @@ The robot works without cameras. Everything it does comes from joint states and 
 | 3 | [Reflex grasp](#3-reflex-grasp) | Done (parked) | Slip-triggered tightening carried a steel cube the gentle grasp dropped |
 | 4 | [Shape sorter: touch-guided insertion](#4-shape-sorter-touch-guided-insertion) | Done | **100 %** insertion success with a PPO policy at **~2 N** contact force |
 | 5 | [Tower of Hanoi](#5-tower-of-hanoi) | In progress | Planner + self-checking execution; best run so far completes 3 of 7 moves |
-| 6 | [Sliding-tile puzzle](#6-sliding-tile-puzzle) | In progress | Optimal BFS planner over all 360 boards; pushing skill under test |
+| 6 | [Sliding-tile puzzle](#6-sliding-tile-puzzle) | Working | **Solved a 10-move board end-to-end** with the optimal plan; 23+ pushes in a row within 2 cm |
 | 7 | Pinch-grasp training | Next | RL policy for picking small, thin pieces upright |
 
 ---
@@ -121,24 +121,35 @@ The open problem is the grasp. A power grasp holds the small pieces tilted by 26
 
 **Why.** It is the first puzzle where manipulation errors compound: a block placed 2 cm off can topple the next one. That forces the grasp, carry and place loop to be precise and self-checking.
 
-**Status.** The best run so far completes moves 1–3. Fixes that got it there:
-- fixing the carry height
-- grasping above the block centre, so the fingers clear the block below
+**Status.** The best run so far completes moves 1–3. What was built and measured along the way:
+- the carry height clears every stack, and the grasp is above the block centre so the fingers clear the block below
 - a re-grasp check: if the block did not come up with the hand, pick it again
+- a grip study (`grip_probe.py`): 5.0–5.7 cm cubes are held at grip 1.0, 6.4 cm cubes are not; held blocks hang about 5 cm off the grasp point
+- placing by contact: lower the block's lowest corner to 2.5 cm, then creep down until it stops following the hand
+- wrist levelling: the block pivots between the fingertips (3° → 28° during a carry), so the wrist is tilted the opposite way before placing; this brings it back to under 6°
 
-The remaining issue is the power grasp holding small cubes tilted, the same root cause as in sub-project 4.
+What still breaks: the scripted power grasp leaves the block free to pivot, so stacking on a smaller block is unreliable. This is the same root cause as the full-robot shape sorter, and the motivation for training the grasp with RL (sub-project 7).
 
 `src/puzzles/tower_of_hanoi.py`, `src/puzzles/render_hanoi.py`
 
 ## 6. Sliding-tile puzzle
 
-**What.** A 2 × 3 board with five numbered tiles and one gap. Breadth-first search over all 360 reachable boards gives the shortest solution; the hardest board needs 21 slides. The hand closes into a fist and pushes one tile at a time into the gap. After each push the tiles are snapped to the grid from the physics state, and the planner re-plans if a tile went somewhere unexpected.
+**What.** A 2 × 3 board with five numbered tiles and one empty cell. Breadth-first search over all 360 reachable boards gives the shortest solution; the hardest board needs 21 slides, and test boards are drawn with 8–12. The hand closes into a fist and pushes one tile at a time into the gap. After each push the tiles are snapped to the grid from the physics state. If the board isn't what the plan expected, the planner re-plans from the real board.
 
-**Why.** Pushing is a different contact skill from grasping. Combined with planning, it gives a long-horizon task where recovery matters.
+**Why.** Pushing is a different contact skill from grasping. It needs no stable hold, so it isn't limited by the grasp problem in sub-projects 4–5. Combined with planning, it gives a long-horizon task where small errors add up and have to be corrected.
 
-**Status.** The planner is done and tested. The pushing skill on the full robot is being tuned.
+**How the pushing was made reliable.** Each step came from measuring what was going wrong:
 
-`src/puzzles/sliding_puzzle.py`
+1. **Measured the fist.** Its footprint near the table is about 8 cm × 9 cm, and it isn't centred on the hand's grasp point. Cells were spaced to 11 cm × 15 cm, so the fist fits between tiles.
+2. **Contact model per direction.** A different part of the hand leads in each push direction: fingertips, thumb base, thumb or pinky side. The leading patch and its sideways offset were measured from the hand's link geometry, and every push is aimed so that patch hits the tile's centre line.
+3. **Reach.** Pushing a far tile towards the robot puts the hand behind it, beyond the arm's comfortable reach. The board was moved closer to the body.
+4. **Feedback, not one-shot pushes.** After each push the tile's remaining distance is measured and the hand keeps pushing in small steps. If the tile drifted sideways, a separate nudge pushes it back from the side.
+
+**Result.** A 10-move board was solved end-to-end with the optimal plan. Across three test boards, 23+ consecutive pushes landed within 2 cm of their target cell. The remaining failures come from tiles that were rotated 20–30° by earlier pushes: a turned square meets the curved fist corner-first. A frame that keeps tiles square, or a learned pushing policy, is the next step.
+
+![Sliding puzzle solved](media/sliding_puzzle_solved.png) · [video](media/sliding_puzzle_solved.mp4)
+
+`src/puzzles/sliding_puzzle.py`, `src/puzzles/render_sliding.py`
 
 ---
 
@@ -160,7 +171,8 @@ src/
     train_insert.py         PPO training: resumable, pause file, fixed-seed evaluation
     openarm_shape_sorter.py full-robot shape sorter
     tower_of_hanoi.py       Hanoi planner + robot execution
-    sliding_puzzle.py       sliding-tile planner + pushing
+    sliding_puzzle.py       sliding-tile planner, contact model, feedback pushing
+    render_sliding.py       video with a live board diagram
     runs/insert/best/       trained insertion policy (SB3 zip + VecNormalize stats)
   models/                   trained material and slip models
 media/                      videos and stills

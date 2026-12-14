@@ -61,6 +61,7 @@ CURL_MAX = np.array([0.9, 1.4, 1.4, 1.4, 1.4])
 DIP_RATIO = 0.7
 THUMB_ABD = (-0.45, 0.35)
 TOUCH_N = 0.05                               # a pad "touches" above this force [N]
+RESIDUAL = float(os.environ.get("GC_RESIDUAL", 0.5))   # >0: actions are corrections (x this scale) to the hand-tuned grasp
 N_ACT, N_OBS = 14, 75
 
 
@@ -178,6 +179,7 @@ class GraspCarryEnv(gym.Env):
         for a in self.pads:
             a.register_query(sdp.QueryType.TOTAL_CONTACT_FORCE)
         self.mount_target = np.zeros(3)
+        self._open_cmd, self._power_cmd = command_for(np.zeros(20)), command_for(POWER)
 
     # ---------------------------------------------------------------- helpers
     def _joints(self):
@@ -274,9 +276,16 @@ class GraspCarryEnv(gym.Env):
         F = np.linalg.norm(self._force_vecs(), axis=1)
         return F, F > TOUCH_N
 
+    def base_command(self):
+        """Residual mode: the hand-tuned grasp the policy's corrections are added to (open while descending)."""
+        b = np.zeros(N_ACT)
+        b[:11] = self._open_cmd if self.t < T_DESC else self._power_cmd
+        return b
+
     def step(self, action):
         a = np.clip(np.asarray(action, float), -1, 1)
-        self.cmd = 0.7 * self.cmd + 0.3 * a
+        goal = np.clip(self.base_command() + RESIDUAL * a, -1, 1) if RESIDUAL > 0 else a
+        self.cmd = 0.7 * self.cmd + 0.3 * goal
         roll, pitch, dz = self.cmd[11] * np.radians(15), self.cmd[12] * np.radians(15), self.cmd[13] * 0.015
         rot = qmul(qmul(axis_quat([1, 0, 0], roll), axis_quat([0, 1, 0], pitch)), self.hand_rot)
         for _ in range(SUB):
@@ -342,6 +351,8 @@ def scripted(pose):
     def act(env, obs):
         a = np.zeros(N_ACT, np.float32)
         a[:11] = o if env.t < T_DESC else c
+        if RESIDUAL > 0:                                       # express it as a correction to the base grasp
+            a = np.clip((a - env.base_command()) / RESIDUAL, -1, 1).astype(np.float32)
         return a
     return act
 

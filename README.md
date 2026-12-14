@@ -25,8 +25,9 @@ The robot works without cameras. Everything it does comes from joint states and 
 | 3 | [Reflex grasp](#3-reflex-grasp) | Done (parked) | Slip-triggered tightening carried a steel cube the gentle grasp dropped |
 | 4 | [Shape sorter: touch-guided insertion](#4-shape-sorter-touch-guided-insertion) | Done | **100 %** insertion success with a PPO policy at **~2 N** contact force |
 | 5 | [Tower of Hanoi](#5-tower-of-hanoi) | In progress | Planner + self-checking execution; best run so far completes 3 of 7 moves |
-| 6 | [Sliding-tile puzzle](#6-sliding-tile-puzzle) | Scripted baseline done | Solved a 10-move board end-to-end by fist-pushing; next: redo with the learned fingertip skill |
-| 7 | [Touch-only fingertip grasp](#7-touch-only-fingertip-grasp) | Training | PPO policy that feels the object through the fingertip pads and holds it upright between thumb and fingers |
+| 6 | [Sliding-tile puzzle](#6-sliding-tile-puzzle) | Scripted baseline done | Solved a 10-move board end-to-end by fist-pushing; being replaced by the fingertip skill in 8 |
+| 7 | [Touch-only fingertip grasp](#7-touch-only-fingertip-grasp) | Done | **91.7 %** success through a shaky carry vs **0 %** for hand-tuned grasps, without ever seeing the cube |
+| 8 | [Fingertip tile slide](#8-fingertip-tile-slide) | Done | **100 %** of tiles moved one cell with fingertips only (0 knuckle or palm contacts) vs **42 %** scripted |
 
 ---
 
@@ -163,9 +164,53 @@ Cube size, mass, yaw and the grasp aim are randomised every episode.
 
 **Why.** The puzzles above kept failing on the same thing: a scripted grasp has no feedback, so the object pivots and slips. Here the hand has to learn to *feel* the object and adjust each finger, which is the dexterity the puzzles need.
 
-**Baselines** (fixed test episodes): the hand-tuned power grasp holds the cube 75 % of the time, but tilted about 27° with 1.2 cm of slip (0 % success). A hand-tuned 3-finger pinch drops it every time.
+**Result.** The policy outputs corrections on top of the hand-tuned power grasp. Success means the cube is still held at the end, by the thumb and at least one fingertip, with the palm off it, tilted less than 10° and slipped less than 1.5 cm. Scores are on 24 fixed test episodes:
 
-`src/puzzles/grasp_carry_env.py` (Gymnasium env), `src/puzzles/train_grasp.py` (resumable PPO)
+| Method | Success | Held | Tilt | Slip |
+|---|---|---|---|---|
+| Hand-tuned power grasp | 0 % | 75 % | 27° | 1.2 cm |
+| Hand-tuned 3-finger pinch | 0 % | 0 % | – | – |
+| **Learned touch policy** | **91.7 %** | 92 % | **5.2°** | **0.5 cm** |
+
+The best policy came after only 0.2 M steps, about 1.5 hours on 6 CPU processes. Training longer didn't improve it. In the video, contacts are coloured by which part of the hand makes them. One honest detail: the side of the thumb (its lower segments) also presses on the cube, so this is a fingertip grasp helped by the thumb, not a pure thumb-tip pinch.
+
+![Learned fingertip grasp](media/fingertip_grasp_learned.png) · [video: power grasp vs learned](media/fingertip_grasp_baseline_vs_learned.mp4)
+
+`src/puzzles/grasp_carry_env.py` (Gymnasium env), `src/puzzles/train_grasp.py` (resumable PPO), `src/puzzles/render_hand_results.py`, `src/puzzles/runs/grasp/best/`
+
+## 8. Fingertip tile slide
+
+**What.** The dexterous version of the sliding-tile move. The hand looks down at the board and hooks the index and middle fingertips behind the far edge of a tile, with the other fingers curled away. It then draws the tile one cell (5 cm) towards the palm and lets go. That's how a person slides a tile with their fingers. The pull goes in any of four directions, and neighbouring tiles sit close beside the lane.
+
+The fingertips *pull* rather than push because of where the sensors are: the Wuji Hand's touch pads are on the palm side of the fingertips. A pull presses the pad against the tile, so the hand can feel it; a push would land on the fingernail and give no signal.
+
+- **Contact rule:** every contact is labelled by the hand link that makes it. An episode only counts if nothing but fingertip segments ever touched the tile: a single knuckle or palm contact is a failure.
+- **Success** also needs the tile to end within 8 mm of the target cell, twisted less than 8°, with the neighbours left alone.
+- **Policy:** small corrections (±6 mm, ±6°, finger flex) on top of a scripted fingertip draw. It sees pad forces and joint angles only, never the tile's position.
+
+**Why.** Sub-project 6 solved the puzzle with a fist. This puts the fingers and the touch sensors back in charge of the contact.
+
+**Result** (24 fixed test episodes, all four directions):
+
+| Method | Success | Fingertips only | Position error | Twist |
+|---|---|---|---|---|
+| Scripted draw | 33 % | 100 % | 0.45 cm | 9.1° |
+| Scripted draw + stop on touch | 42 % | 100 % | 0.64 cm | 8.2° |
+| **Learned touch policy** | **100 %** | **100 %** | **0.40 cm** | **1.6°** |
+
+The scripted versions mostly fail on twist: an uneven pull rotates the tile. The learned policy balances the two fingertips by feel.
+
+**What it took.** The first training run never beat the script: its corrections could move the fingertip ±2 cm and the wrist ±20°, far beyond the 8 mm / 8° tolerances. Random exploration on that scale kept shoving the tile out of its lane. Two changes fixed it:
+- shrinking the correction range to ±6 mm / ±6°
+- starting the policy as exactly the scripted draw (zero-initialised output)
+
+With those, it passed the baseline within 50 k steps and reached 100 % by 100 k steps.
+
+![Fingertip tile slide](media/fingertip_tile_slide_learned.png) · [video: scripted vs learned](media/fingertip_tile_slide_baseline_vs_learned.mp4)
+
+`src/puzzles/fingertip_slide_env.py` (Gymnasium env), `src/puzzles/fingertip_slide_scripted.py` (baselines), `src/puzzles/train_fingertip.py` (resumable PPO), `src/puzzles/runs/fingertip_slide/best/`
+
+**Next.** Put this move back into the sliding-puzzle planner so a whole board is solved with fingertips, and reuse the learned grasp for the Tower of Hanoi and the full-robot shape sorter.
 
 ---
 
@@ -189,7 +234,15 @@ src/
     tower_of_hanoi.py       Hanoi planner + robot execution
     sliding_puzzle.py       sliding-tile planner, contact model, feedback pushing
     render_sliding.py       video with a live board diagram
+    grasp_carry_env.py      touch-only fingertip grasp + shaky carry (floating Wuji hand)
+    train_grasp.py          PPO for the grasp, with baseline comparison
+    fingertip_slide_env.py  fingertip tile slide with fingertip / knuckle / palm contact labels
+    fingertip_slide_scripted.py  scripted fingertip baselines
+    train_fingertip.py      PPO for the tile slide
+    render_hand_results.py  baseline-vs-learned videos with contact colouring
     runs/insert/best/       trained insertion policy (SB3 zip + VecNormalize stats)
+    runs/grasp/best/        trained grasp policy
+    runs/fingertip_slide/best/  trained tile-slide policy
   models/                   trained material and slip models
 media/                      videos and stills
 ```
@@ -206,6 +259,8 @@ media/                      videos and stills
    python src/openarm_pick_place.py                      # one pick-and-place episode
    python src/puzzles/train_insert.py                    # train the insertion policy (resumes if stopped)
    python src/puzzles/train_insert.py --eval-only        # evaluate the saved best policy
+   python src/puzzles/train_grasp.py --eval-only         # learned fingertip grasp vs hand-tuned grasps
+   python src/puzzles/train_fingertip.py --eval-only     # learned tile slide vs scripted baselines
    python src/puzzles/tower_of_hanoi.py --log            # run the Tower of Hanoi, save the episode
    python src/puzzles/render_hanoi.py src/puzzles/data_hanoi/run_0.npz   # render it to MP4
    ```

@@ -1,0 +1,29 @@
+{
+  "scripted fingertip draw": {
+    "success": 0.3333333333333333,
+    "only_tips": 1.0,
+    "pos_err_cm": 0.44606434202689876,
+    "abs_yaw_deg": 9.056264203671304,
+    "knuckle_steps": 0.0,
+    "palm_steps": 0.0,
+    "failed": 0
+  },
+  "scripted + touch stop": {
+    "success": 0.4166666666666667,
+    "only_tips": 1.0,
+    "pos_err_cm": 0.6413197626171193,
+    "abs_yaw_deg": 8.15693373909285,
+    "knuckle_steps": 0.0,
+    "palm_steps": 0.0,
+    "failed": 0
+  },
+  "learned (PPO, touch only)": {
+    "success": 1.0,
+    "only_tips": 1.0,
+    "pos_err_cm": 0.3990705885120091,
+    "abs_yaw_deg": 1.606823854595417,
+    "knuckle_steps": 0.0,
+    "palm_steps": 0.0,
+    "failed": 0
+  }
+}

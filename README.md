@@ -28,7 +28,7 @@ The robot works without cameras. Everything it does comes from joint states and 
 | 6 | [Sliding-tile puzzle](#6-sliding-tile-puzzle) | Scripted baseline done | Solved a 10-move board end-to-end by fist-pushing; superseded by 9 |
 | 7 | [Touch-only fingertip grasp](#7-touch-only-fingertip-grasp) | Done | **91.7 %** success through a shaky carry vs **0 %** for hand-tuned grasps, without ever seeing the cube |
 | 8 | [Fingertip tile slide](#8-fingertip-tile-slide) | Done | **100 %** of tiles moved one cell with fingertips only (0 knuckle or palm contacts) vs **42 %** scripted |
-| 9 | [Whole puzzle with fingertips](#9-whole-sliding-puzzle-with-fingertips) | Done (v1) | **3 of 4** full boards (10–12 slides) solved in the optimal number of moves; **42 / 42** moves fingertips only |
+| 9 | [Whole puzzle with fingertips](#9-whole-sliding-puzzle-with-fingertips) | Done | **20 of 20** new boards solved in the optimal number of moves, fingertips only (65 % without the re-centring nudge) |
 
 ---
 
@@ -231,15 +231,19 @@ With those, it passed the baseline within 50 k steps and reached 100 % by 100 k 
 - **Board spacing.** The fingertip goes down *behind* the tile, so the cell behind it has to be free. On a tight 5 cm grid that blocks most moves: only 6 of the 360 possible boards stay solvable. The board uses an 8 cm pitch, worked out from the fingertip's width, the policy's ±6 mm correction range and a 3 mm margin.
 - **Reuse, no retraining.** An 8 cm slide is done as the trained 5 cm draw plus a 3 cm second draw, each starting from where the tile really is. The policy gets exactly the observations it was trained on.
 
-**Result** (4 random boards needing 10–12 slides):
+- **Re-centring nudge.** Before each slide the solver checks the tiles that matter for that move. If one has drifted more than 4 mm, the fingertips give it a short, gentle pull back into place: 5 mm deep and 1.5 cm/s. The hand yaws slightly at touch-down so both pads land together and the tile doesn't twist.
 
-| | |
-|---|---|
-| Boards solved | **3 of 4**, each in the optimal number of slides (12, 10, 12), with no re-planning |
-| Fingertip-only moves | **42 / 42** (0 knuckle or palm contacts in 84 fingertip draws) |
-| Largest tile twist during a solve | 4.3° |
+**Result** (20 new random boards, seeds 100–119, 10.8 slides each on average):
 
-The unsolved board stopped safely at slide 8 of 10. An earlier draw had left a tile a few millimetres off-centre, so only 2.9 mm of space was left behind it for the fingertip. The solver refuses to jam a finger into a gap that small, and stopped instead of forcing it.
+| | Without the nudge | **With the nudge** |
+|---|---|---|
+| Boards solved | 13 / 20 (65 %) | **20 / 20 (100 %)** |
+| Slides used | optimal on every solved board | **optimal on every board** |
+| Knuckle or palm contacts | 0 | **0** |
+| Re-plans needed | 0 | 0 |
+| Run time for 20 boards | 36 min | 39 min |
+
+**What it took.** The first version, tested on 4 boards, solved 3. The fourth stopped safely at slide 8 of 10: an earlier draw had left a tile a few millimetres off-centre, leaving only 2.9 mm behind it for the fingertip. The solver refuses to jam a finger into a gap that small. On 20 boards, that same failure stopped 7 of them. The nudge fixes it. Across the 20 boards it made 40 corrections, each within 0.13 mm of the wanted distance and all with fingertips only. My first nudge twisted every tile by 6–8° in the same direction, because one fingertip reached the face before the other. A small hand yaw at touch-down brought that down to 1.5° on average.
 
 ![fingertip puzzle solved (animated preview)](media/fingertip_puzzle_solved.gif)
 
@@ -248,7 +252,8 @@ The unsolved board stopped safely at slide 8 of 10. An earlier draw had left a t
 `src/puzzles/fingertip_puzzle_solver.py`, `src/puzzles/render_fingertip_puzzle.py`, `src/puzzles/runs/fingertip_puzzle/`
 
 **Next.**
-- Add a small sideways fingertip nudge that re-centres a drifting tile, which fixes the one failure mode seen.
+- Reduce the draw's own sideways drift (up to 12 mm on some moves), so fewer nudges are needed.
+- Read the board from a camera instead of from the physics. Today the fingers work by touch alone, but the planner reads tile positions from the simulator.
 - Mount the hand back on the OpenArm.
 - Reuse the learned grasp for the Tower of Hanoi and the full-robot shape sorter.
 

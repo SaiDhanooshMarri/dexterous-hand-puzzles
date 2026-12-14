@@ -749,7 +749,7 @@ def main():
         ep = run_episode(env, board, policy, rng, args, f"ep {e} seed {seed}")
         ep.update(seed=seed, policy=args.policy, wall_s=time.time() - ts)
         if not args.no_record:
-            save_npz(env, CACHE / f"{args.policy}_seed{seed}.npz", ep)
+            save_npz(env, CACHE / f"{args.policy}_seed{seed}{'' if args.no_recentre else '_recentre'}.npz", ep)
         episodes.append(ep)
     n = len(episodes)
     summary = dict(policy=args.policy, episodes=n, pitch=args.pitch, aim_noise=args.aim_noise,

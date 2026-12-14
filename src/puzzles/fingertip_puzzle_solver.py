@@ -10,6 +10,7 @@ tiles, fingertips only).
   python fingertip_puzzle_solver.py --board 4,1,2,5,3,0             # a given board, read row by row (0 = gap)
   python fingertip_puzzle_solver.py --seed 3 --policy touch_stop    # scripted fingertip draw instead of PPO
   python fingertip_puzzle_solver.py --seed 3 --no-record            # no episode npz (faster)
+  python fingertip_puzzle_solver.py --seed 3 --no-recentre          # old behaviour: no fingertip re-centre nudges
 
 Outputs
   runs/fingertip_puzzle/results_<policy>_<tag>.json   every episode, every move, every draw, contact classes
@@ -74,6 +75,16 @@ Design decisions
 9. Lateral neighbours are 8 cm away (the policy was trained with 5 cm neighbours), so they are less
    of a constraint than in training. Draws of 3 cm pull at 3/5 of the trained speed (same timeline,
    shorter path). Both are small distribution shifts; the JSON makes their effect visible.
+
+10. Fingertip RE-CENTRE (default on, --no-recentre turns it off). Before each move the solver checks the
+   tiles that decide whether the fingertip fits behind the next tile: the tile in its back cell (offset
+   towards the tile) and the tile itself (offset back towards that cell, and its lateral offset). Any offset
+   over --recentre-tol (4 mm) is nudged out with a short SCRIPTED fingertip draw (nudge()): the same index +
+   middle pointing pose, the hand yawed so the pull is towards the palm, the pad coming down only 5 mm beyond
+   the face (it fits into a 29 mm gap between two tiles), the hand yawed a few degrees so both fingertips meet
+   the face together (no twist), pulling at 1.5 cm/s until the tile has moved the measured offset. If a draw's
+   clearance check still fails, the clearance offsets are nudged again with a 1.2 mm tolerance before giving up.
+   Nudges are policed like everything else and logged per move ("nudges" in the JSON).
 
 The OpenArm is not used yet (floating Wuji hand, like the training env). The arm comes later by
 replaying the wrist path through the arm IK, as for the other skills.
@@ -305,8 +316,9 @@ class FingertipBoard(FingertipSlideEnv):
             board[i] = t
         return tuple(board)
 
-    def back_clearance(self, t, d):
-        """Free space behind the fingertip for a draw of tile t along d [m] (inf if nothing is behind)."""
+    def back_clearance(self, t, d, gap=GAP):
+        """Free space behind the fingertip for a draw of tile t along d [m] (inf if nothing is behind).
+        gap = pad surface to tile face when the fingertip comes down (GAP for the learned draw)."""
         p, _ = self.tile_xy(t)
         perp = np.array([-d[1], d[0]])
         best = np.inf
@@ -317,7 +329,7 @@ class FingertipBoard(FingertipSlideEnv):
             rel = q[:2] - p[:2]
             along, lat = float(rel @ d), float(rel @ perp)
             if along < 0 and abs(lat) < TILE[0] / 2 + FINGERS_HALF_W:
-                best = min(best, -along - TILE[0] - GAP - 2 * PAD_R)
+                best = min(best, -along - TILE[0] - gap - 2 * PAD_R)
         return best
 
     # ------------------------------------------------------------ board-wide contact police + recorder
@@ -437,13 +449,136 @@ class FingertipBoard(FingertipSlideEnv):
         self.cur_yaw = self.hand_yaw + self.cmd[14] * YAW_MAX
 
 
+# ====================================================================== fingertip re-centre (nudge)
+# The learned draw corrects the along error (closed loop over draws) but leaves a few mm of lateral drift, and
+# an along error of up to DONE_TOL. Over several moves a tile can sit ~1 cm off its cell centre. When that tile
+# is the one behind the next tile to move (or the next tile is itself pushed back towards it), the fingertip no
+# longer fits behind the next tile (seed 4: 2.9 mm left). The re-centre step nudges such tiles back with a short
+# SCRIPTED fingertip draw: the same index + middle pointing pose, the hand yawed so the pull is towards the palm
+# (pad on the tile face), but coming down only NUDGE_STANDOFF beyond the face (instead of GAP), so it fits into
+# the narrow gap between two tiles. The pull stops when the tile has moved the measured offset. Contacts are
+# policed by the same board-wide hook as the draws (any knuckle / palm contact fails the run).
+NUDGE_STANDOFF = 0.005                        # pad surface to tile face when the fingertip comes down [m]
+NUDGE_SPEED = 0.015                           # scripted pull speed [m/s]
+NUDGE_MAX_EXTRA = 0.005                       # pull at most standoff + offset + this (pad squash) [m]
+NUDGE_STOP = 0.0007                           # stop pulling this short of the offset (the tile coasts a little)
+RECENTRE_TOL = 0.004                          # nudge a tile whose offset along the checked axis exceeds this [m]
+FORCE_TOL = 0.0012                            # tighter tolerance used when a draw's clearance check fails [m]
+NUDGE_LEVEL = os.environ.get("NUDGE_LEVEL", "1") == "1"     # level the two fingertips on the face (hand yaw)
+CONTROL_FINGERS_NUDGE = ("index", "middle")
+
+
+def nudge(env, t, n, dist, rng, aim_noise, tag):
+    """Scripted fingertip draw of tile t by `dist` along the grid axis n (towards the palm). Returns a log dict."""
+    from grasp_carry_env import command_for
+    from fingertip_slide_env import POSES
+    n = np.asarray(n, float)
+    k = DIR_K[(int(round(n[0])), int(round(n[1])))]
+    yaw = k * np.pi / 2
+    p, q0 = env.tile_xy(t)
+    p0 = p[:2].copy()
+    aim = p0 + (rng.uniform(-aim_noise, aim_noise, 2) if aim_noise > 0 else 0)
+    start = np.r_[aim - n * (TILE[0] / 2 + NUDGE_STANDOFF + PAD_R), env.opp.TABLE_Z + TIP_Z]
+    before = {c: env.counter[c] for c in ("tip", "knuckle", "palm")} if env.counter is not None else None
+    env.base_fingers = command_for(POSES[env.pose_name])
+    env.tag = tag + (0,)
+    env.transit(start + [0, 0, 0.04], yaw)                     # hover 4 cm above the touch-down point
+    rot = env._rot(yaw)
+
+    def go(target, secs, until=None):
+        p_from = np.asarray(env.mount_target, float).copy()
+        nn = max(1, int(np.ceil(secs / DT)))
+        for i in range(nn):
+            env._mount(p_from + (np.asarray(target, float) - p_from) * smooth((i + 1) / nn), rot)
+            env._apply_hand()
+            env.scene.step(DT)
+            if until is not None and until():
+                return True
+        return False
+
+    env.tag = tag + (1,)
+    go(start, 0.5)                                              # descend
+    go(start, 0.1)
+    level = 0.0
+    if NUDGE_LEVEL and len(CONTROL_FINGERS_NUDGE) == 2:
+        # the index and middle tips don't sit at the same distance from the face (the middle finger is longer):
+        # yaw the hand about the fingertip point so both pads meet the face together (no torque on the tile)
+        rel = env.tip_point(CONTROL_FINGERS_NUDGE[0]) - env.tip_point(CONTROL_FINGERS_NUDGE[1])
+        level = float(np.arctan2(rel[:2] @ n, rel[:2] @ np.array([-n[1], n[0]])))
+        level = (level + np.pi / 2) % np.pi - np.pi / 2      # the pair has no front/back: keep it within +-90 deg
+        level = float(np.clip(level, -np.radians(15), np.radians(15)))
+        rot = env._rot(yaw + level)
+        go(start, 0.15)
+    env.tag = tag + (2,)
+    moved = lambda: float((env.tile_xy(t)[0][:2] - p0) @ n)   # noqa: E731
+    s_max = NUDGE_STANDOFF + dist + NUDGE_MAX_EXTRA
+    s, reached = 0.0, False
+    while s < s_max:                                            # pull at constant speed until the tile has moved dist
+        s = min(s_max, s + NUDGE_SPEED * DT)
+        env._mount(start + np.r_[n * s, 0], rot)
+        env._apply_hand()
+        env.scene.step(DT)
+        if moved() >= dist - NUDGE_STOP:
+            reached = True
+            break
+    env.tag = tag + (3,)
+    go(env.mount_target, 0.1)                                   # hold
+    env.tag = tag + (4,)
+    go(np.asarray(env.mount_target) - np.r_[n * 0.003, 0], 0.15)   # come off the face, then the next transit lifts
+    env.cur_yaw = yaw + level
+    p1, q1 = env.tile_xy(t)
+    out = dict(tile=int(t), dir=n.astype(int).tolist(), want_mm=dist * 1000, moved_mm=moved() * 1000,
+               side_mm=float((p1[:2] - p0) @ np.array([-n[1], n[0]])) * 1000, reached=bool(reached),
+               yaw_change_deg=float(tile_yaw_deg(q1) - tile_yaw_deg(q0)), level_deg=float(np.degrees(level)))
+    if before is not None:
+        out["contacts"] = {c: env.counter[c] - before[c] for c in before}
+    return out
+
+
+def recentre_for_move(env, cur, tile, frm, to, d, rng, args, move_no, tol=RECENTRE_TOL, only_clearance=False):
+    """Before tile `tile` is drawn from cell frm to cell to (direction d), nudge the tiles that matter back to their
+    cell centres: the tile in the back cell (if it leans towards the tile: its offset along +d eats the fingertip's
+    space), the tile itself if it sits back towards the back cell (along -d), and the tile's lateral offset."""
+    perp = np.array([-d[1], d[0]])
+    r, c = divmod(frm, COLS)
+    tr, tc = divmod(to, COLS)
+    br, bc = 2 * r - tr, 2 * c - tc
+    checks = []                                                  # (tile, its cell, axis along which it should move)
+    if 0 <= br < ROWS and 0 <= bc < COLS and cur[br * COLS + bc]:
+        checks.append((cur[br * COLS + bc], br * COLS + bc, -d, "back tile"))
+    checks.append((tile, frm, d, "along"))
+    if not only_clearance:
+        checks.append((tile, frm, None, "lateral"))
+    log = []
+    for u, cell, axis, why in checks:
+        p, _ = env.tile_xy(u)
+        off = env.cell_xy(cell) - p[:2]                          # where the tile should go, from where it is
+        if axis is None:
+            axis = perp if off @ perp >= 0 else -perp
+        dist = float(off @ axis)
+        if dist <= tol:
+            continue
+        space = env.back_clearance(u, axis, gap=NUDGE_STANDOFF)
+        if space < MIN_BACK:
+            log.append(dict(tile=int(u), why=why, want_mm=dist * 1000, skipped=f"only {space * 1000:.1f} mm for the fingertip"))
+            continue
+        nd = nudge(env, u, axis, dist, rng, args.aim_noise, (move_no, -1 - len(log)))
+        nd.update(why=why, space_mm=None if np.isinf(space) else space * 1000)
+        log.append(nd)
+        print(f"    nudge tile {u} ({why}) {np.asarray(axis).astype(int).tolist()} want {dist * 1000:.1f} mm, moved "
+              f"{nd['moved_mm']:.1f} mm, side {nd['side_mm']:+.1f} mm, level {nd['level_deg']:+.1f} deg, yaw {nd['yaw_change_deg']:+.1f} deg, contacts "
+              f"{nd.get('contacts')}", flush=True)
+    return log
+
+
 # ====================================================================== one episode
 def run_episode(env, board, policy, rng, args, ep_tag):
     env.rows = []
     env.place_board(board, jitter=args.jitter, rng=rng)
     plan = solve(board) if env.pitch >= required_pitch() - 1e-9 else solve_restricted(board)
     optimal = len(plan) if plan is not None else None
-    out = dict(board0=list(board), optimal_slides=optimal, pitch=env.pitch, moves=[], replans=0)
+    out = dict(board0=list(board), optimal_slides=optimal, pitch=env.pitch, moves=[], replans=0, recentre=not args.no_recentre)
+    nrng = np.random.default_rng(abs(hash(tuple(board))) % (1 << 31))   # own stream: draws see the same aim noise
     print(f"[{ep_tag}] start board {board}: shortest solution {optimal} slides", flush=True)
     if plan is None:
         out.update(solved=False, clean=True, stop="no drawable plan at this pitch")
@@ -456,8 +591,10 @@ def run_episode(env, board, policy, rng, args, ep_tag):
         a, b = np.array(divmod(frm, COLS)), np.array(divmod(to, COLS))
         d = (b - a).astype(float)
         target = env.cell_xy(to)
-        mv = dict(n=moves, tile=int(tile), frm=int(frm), to=int(to), dir=d.tolist(), draws=[])
+        mv = dict(n=moves, tile=int(tile), frm=int(frm), to=int(to), dir=d.tolist(), draws=[], nudges=[])
         env.counter = env.new_counter()
+        if not args.no_recentre:
+            mv["nudges"] += recentre_for_move(env, cur, tile, frm, to, d, nrng, args, moves, tol=args.recentre_tol)
         for k in range(args.max_draws):
             p, _ = env.tile_xy(tile)
             rem = float((target - p[:2]) @ d)
@@ -465,6 +602,12 @@ def run_episode(env, board, policy, rng, args, ep_tag):
                 break
             length = rem if rem <= args.max_draw else (args.max_draw if rem - args.max_draw >= MIN_DRAW else rem / 2)
             clear = env.back_clearance(tile, d)
+            if clear < MIN_BACK and not args.no_recentre and k == 0 and not mv.get("forced_recentre"):
+                mv["forced_recentre"] = clear * 1000
+                print(f"    clearance {clear * 1000:.1f} mm < {MIN_BACK * 1000:.0f} mm -> re-centre with a tight tolerance", flush=True)
+                mv["nudges"] += recentre_for_move(env, cur, tile, frm, to, d, nrng, args, moves, tol=FORCE_TOL,
+                                                  only_clearance=True)
+                clear = env.back_clearance(tile, d)
             if clear < MIN_BACK:
                 mv["blocked"] = f"only {clear * 1000:.1f} mm behind the fingertip"
                 break
@@ -498,6 +641,7 @@ def run_episode(env, board, policy, rng, args, ep_tag):
         dirty = mv["contacts"]["knuckle"] + mv["contacts"]["palm"] > 0
         print(f"  move {moves}: tile {tile} {frm}->{to} dir {d.astype(int).tolist()}  draws {len(mv['draws'])}  "
               f"along {mv['along_err_mm']:+.1f} mm  lat {mv['lat_err_mm']:+.1f} mm  yaw {mv['yaw_deg']:+.1f} deg  "
+              f"nudges {len([x for x in mv['nudges'] if 'moved_mm' in x])}  "
               f"contacts tip {mv['contacts']['tip']} knuckle {mv['contacts']['knuckle']} palm {mv['contacts']['palm']}"
               f"{'  ' + str(mv['contacts']['bad_links']) if dirty else ''}  board {new}", flush=True)
         out["moves"].append(mv)
@@ -527,9 +671,12 @@ def run_episode(env, board, policy, rng, args, ep_tag):
                contacts=dict(tip=totals["tip"], knuckle=totals["knuckle"], palm=totals["palm"],
                              bad_links=sorted(totals["bad_links"])),
                draws=sum(len(m["draws"]) for m in out["moves"]),
+               nudges=sum(len([x for x in m["nudges"] if "moved_mm" in x]) for m in out["moves"]),
+               nudges_skipped=sum(len([x for x in m["nudges"] if "skipped" in x]) for m in out["moves"]),
                max_abs_yaw_deg=max([abs(m["yaw_deg"]) for m in out["moves"]], default=0.0),
                max_lat_err_mm=max([abs(m["lat_err_mm"]) for m in out["moves"]], default=0.0))
     print(f"[{ep_tag}] {'SOLVED' if solved else 'NOT solved'} in {moves} slides (optimal {optimal}), {out['replans']} re-plans, "
+          f"{out['nudges']} nudges, "
           f"{'fingertips only' if clean else 'KNUCKLE/PALM CONTACT -> FAIL'}  ({out['stop']})", flush=True)
     return out
 
@@ -554,7 +701,8 @@ def save_meta(env):
     (CACHE / "meta.json").write_text(json.dumps(dict(
         names=names, meshes={n: meshes[n] for n in names if n in meshes}, tile=TILE.tolist(), pitch=env.pitch,
         origin=env.origin.tolist(), rows=ROWS, cols=COLS,
-        tag="(move, draw, phase): phase 0 = transit, 1..4 = env phase (descend, pull, hold, release)",
+        tag="(move, draw, phase): phase 0 = transit, 1..4 = env phase (descend, pull, hold, release); "
+            "draw < 0 = re-centre nudge (phase 0 transit, 1 descend, 2 pull, 3 hold, 4 release)",
         record_hz=1.0 / (DT * REC_EVERY)), indent=2))
 
 
@@ -573,6 +721,8 @@ def main():
     ap.add_argument("--jitter", type=float, default=0.0, help="random tile placement error at the start [m]")
     ap.add_argument("--keep-going", action="store_true", help="don't stop at a knuckle / palm contact (still a failure)")
     ap.add_argument("--no-record", action="store_true")
+    ap.add_argument("--no-recentre", action="store_true", help="old behaviour: no fingertip re-centre nudges")
+    ap.add_argument("--recentre-tol", type=float, default=RECENTRE_TOL, help="nudge tiles off centre by more than this [m]")
     ap.add_argument("--tag", type=str, default=None)
     args = ap.parse_args()
 
@@ -609,12 +759,21 @@ def main():
                                                       if e.get("solved") and e["optimal_slides"] is not None] or [np.nan])),
                    knuckle_steps=sum(e.get("contacts", {}).get("knuckle", 0) for e in episodes),
                    palm_steps=sum(e.get("contacts", {}).get("palm", 0) for e in episodes),
+                   recentre=not args.no_recentre,
+                   slides_mean=float(np.mean([e.get("slides", 0) for e in episodes])),
+                   optimal_mean=float(np.mean([e["optimal_slides"] or 0 for e in episodes])),
+                   replans=sum(e.get("replans", 0) for e in episodes),
+                   nudges=sum(e.get("nudges", 0) for e in episodes),
+                   nudges_skipped=sum(e.get("nudges_skipped", 0) for e in episodes),
+                   stops={s: sum(e["stop"] == s for e in episodes) for s in sorted({e["stop"] for e in episodes})},
                    wall_s=time.time() - t0)
     tag = args.tag or (f"board_{args.board.replace(',', '')}" if args.board else f"seed{args.seed}_n{n}")
+    tag += "_norecentre" if args.no_recentre and not args.tag else ""
     path = OUT_RUN / f"results_{args.policy}_{tag}.json"
     path.write_text(json.dumps(dict(summary=summary, args=vars(args), episodes=episodes), indent=2,
                                default=lambda o: sorted(o) if isinstance(o, set) else float(o)))
     print(f"\n{args.policy}: solved {summary['solved'] * 100:.0f} %, fingertips only {summary['clean'] * 100:.0f} %, "
+          f"nudges {summary['nudges']}, re-plans {summary['replans']}, "
           f"success {summary['success'] * 100:.0f} %  ({n} episodes, {summary['wall_s'] / 60:.1f} min)  -> {path}", flush=True)
 
 

@@ -40,6 +40,8 @@ The robot works without cameras. Everything it does comes from joint states and 
 
 **Result.** 50 / 50 successful demonstrations, recorded as joint and object trajectories (`data_openarm/`, kept out of git) for later imitation learning.
 
+![openarm pick place (animated preview)](media/openarm_pick_place.gif)
+
 ![Pick and place](media/openarm_pick_place.png) · [video](media/openarm_pick_place.mp4)
 
 `src/openarm_pick_place.py`, `src/replay_openarm.py`, `src/mirror_render.py`
@@ -77,6 +79,8 @@ The robot works without cameras. Everything it does comes from joint states and 
 
 This line of work is parked for now in favour of puzzles.
 
+![reflex grasp steel (animated preview)](media/reflex_grasp_steel.gif)
+
 ![Reflex grasp](media/reflex_grasp_steel.png) · [video](media/reflex_grasp_steel.mp4)
 
 `src/reflex_grasp.py`, `src/reflex_probe.py`, `src/render_reflex.py`
@@ -106,6 +110,8 @@ Reward is for depth, with penalties for time and for forces above 4 N.
 The policy lines the piece up to within 0.4–1.9 mm and 1–2° before pushing in, using only force and deflection. The hole positions on each face were mapped from the asset meshes:
 
 ![Hole map](media/shape_box_holes.png)
+
+![shape sorter cross 3 methods (animated preview)](media/shape_sorter_cross_3_methods.gif)
 
 [3-method comparison video](media/shape_sorter_cross_3_methods.mp4)
 
@@ -149,6 +155,8 @@ What still breaks: the scripted power grasp leaves the block free to pivot, so s
 
 **Result.** A 10-move board was solved end-to-end with the optimal plan. Across three test boards, 23+ consecutive pushes landed within 2 cm of their target cell. The remaining failures come from tiles that were rotated 20–30° by earlier pushes: a turned square meets the curved fist corner-first. **Limitations.** This version pushes with a closed fist. It solves the puzzle, but it isn't dexterous manipulation: the fingers and touch sensors play no part. It stays as a scripted baseline. The fingertip version is sub-projects 8 and 9.
 
+![sliding puzzle solved (animated preview)](media/sliding_puzzle_solved.gif)
+
 ![Sliding puzzle solved](media/sliding_puzzle_solved.png) · [video](media/sliding_puzzle_solved.mp4)
 
 `src/puzzles/sliding_puzzle.py`, `src/puzzles/render_sliding.py`
@@ -174,6 +182,8 @@ Cube size, mass, yaw and the grasp aim are randomised every episode.
 | **Learned touch policy** | **91.7 %** | 92 % | **5.2°** | **0.5 cm** |
 
 The best policy came after only 0.2 M steps, about 1.5 hours on 6 CPU processes. Training longer didn't improve it. In the video, contacts are coloured by which part of the hand makes them. One honest detail: the side of the thumb (its lower segments) also presses on the cube, so this is a fingertip grasp helped by the thumb, not a pure thumb-tip pinch.
+
+![fingertip grasp baseline vs learned (animated preview)](media/fingertip_grasp_baseline_vs_learned.gif)
 
 ![Learned fingertip grasp](media/fingertip_grasp_learned.png) · [video: power grasp vs learned](media/fingertip_grasp_baseline_vs_learned.mp4)
 
@@ -207,6 +217,8 @@ The scripted versions mostly fail on twist: an uneven pull rotates the tile. The
 
 With those, it passed the baseline within 50 k steps and reached 100 % by 100 k steps.
 
+![fingertip tile slide baseline vs learned (animated preview)](media/fingertip_tile_slide_baseline_vs_learned.gif)
+
 ![Fingertip tile slide](media/fingertip_tile_slide_learned.png) · [video: scripted vs learned](media/fingertip_tile_slide_baseline_vs_learned.mp4)
 
 `src/puzzles/fingertip_slide_env.py` (Gymnasium env), `src/puzzles/fingertip_slide_scripted.py` (baselines), `src/puzzles/train_fingertip.py` (resumable PPO), `src/puzzles/runs/fingertip_slide/best/`
@@ -228,6 +240,8 @@ With those, it passed the baseline within 50 k steps and reached 100 % by 100 k 
 | Largest tile twist during a solve | 4.3° |
 
 The unsolved board stopped safely at slide 8 of 10. An earlier draw had left a tile a few millimetres off-centre, so only 2.9 mm of space was left behind it for the fingertip. The solver refuses to jam a finger into a gap that small, and stopped instead of forcing it.
+
+![fingertip puzzle solved (animated preview)](media/fingertip_puzzle_solved.gif)
 
 ![Whole puzzle with fingertips](media/fingertip_puzzle_solved.png) · [video: 12 slides, fingertips only](media/fingertip_puzzle_solved.mp4)
 

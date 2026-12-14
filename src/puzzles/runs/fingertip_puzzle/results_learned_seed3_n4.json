@@ -1,0 +1,3743 @@
+{
+  "summary": {
+    "policy": "learned",
+    "episodes": 4,
+    "pitch": 0.08,
+    "aim_noise": 0.002,
+    "solved": 0.75,
+    "clean": 1.0,
+    "success": 0.75,
+    "slides_over_optimal": 0.0,
+    "knuckle_steps": 0,
+    "palm_steps": 0,
+    "wall_s": 473.2475666999817
+  },
+  "args": {
+    "board": null,
+    "seed": 3,
+    "episodes": 4,
+    "min_slides": 8,
+    "max_slides": 12,
+    "policy": "learned",
+    "pitch": 0.08,
+    "max_draw": 0.05,
+    "max_draws": 3,
+    "aim_noise": 0.002,
+    "jitter": 0.0,
+    "keep_going": false,
+    "no_record": false,
+    "tag": null
+  },
+  "episodes": [
+    {
+      "board0": [
+        4,
+        5,
+        2,
+        3,
+        1,
+        0
+      ],
+      "optimal_slides": 12,
+      "pitch": 0.08,
+      "moves": [
+        {
+          "n": 0,
+          "tile": 2,
+          "frm": 2,
+          "to": 5,
+          "dir": [
+            1.0,
+            0.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.2654992984949938,
+              "along_err_cm": -0.1014578342437733,
+              "lat_err_cm": -0.24534910917282104,
+              "yaw_deg": -0.9212139781901243,
+              "yaw_change_deg": -0.9212139781901243,
+              "max_yaw_deg": 12.102946138309662,
+              "tilt_deg": 3.6222548091772e-06,
+              "only_fingertips": true,
+              "tip_steps": 39,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.4185916050171901,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                1.0,
+                0.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.457101247161046,
+              "along_err_cm": -0.12089550495147927,
+              "lat_err_cm": 0.440824031829834,
+              "yaw_deg": -2.884304799410195,
+              "yaw_change_deg": -1.9630911414162213,
+              "max_yaw_deg": 10.326396124382825,
+              "tilt_deg": 8.537736462515939e-07,
+              "only_fingertips": true,
+              "tip_steps": 37,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.2999375943201007,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                1.0,
+                0.0
+              ],
+              "length_cm": 3.101458549499514,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -1.2089550495147927,
+          "lat_err_mm": 1.9547477364540156,
+          "yaw_deg": -2.884304799410195,
+          "tilt_deg": 8.537736462515939e-07,
+          "contacts": {
+            "tip": 466,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            4,
+            5,
+            0,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "n": 1,
+          "tile": 5,
+          "frm": 1,
+          "to": 2,
+          "dir": [
+            0.0,
+            1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.2924581363221654,
+              "along_err_cm": 0.0017043948173534051,
+              "lat_err_cm": -0.29245316982269287,
+              "yaw_deg": 0.013258211050320767,
+              "yaw_change_deg": 0.013258211050320767,
+              "max_yaw_deg": 11.478446998750442,
+              "tilt_deg": 0.0,
+              "only_fingertips": true,
+              "tip_steps": 36,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.44924994674751567,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": 8.999983310699465,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.19194694699257636,
+              "along_err_cm": 0.11039733886718806,
+              "lat_err_cm": -0.15702247619628906,
+              "yaw_deg": 0.843360437317493,
+              "yaw_change_deg": 0.8301022262671722,
+              "max_yaw_deg": 10.26137631177042,
+              "tilt_deg": 8.537736462515939e-07,
+              "only_fingertips": true,
+              "tip_steps": 39,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.36588444045878826,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 2.9982963204383846,
+              "back_clear_mm": 59.01702725887299,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": 1.1039733886718806,
+          "lat_err_mm": -4.494749307632439,
+          "yaw_deg": 0.843360437317493,
+          "tilt_deg": 8.537736462515939e-07,
+          "contacts": {
+            "tip": 575,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            4,
+            0,
+            5,
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "n": 2,
+          "tile": 1,
+          "frm": 4,
+          "to": 1,
+          "dir": [
+            -1.0,
+            0.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.3694346811478108,
+              "along_err_cm": 0.22263050079345814,
+              "lat_err_cm": -0.2948179841041565,
+              "yaw_deg": -0.36203874376101197,
+              "yaw_change_deg": -0.36203874376101197,
+              "max_yaw_deg": 13.433596477536852,
+              "tilt_deg": 8.537736462515939e-07,
+              "only_fingertips": true,
+              "tip_steps": 36,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.2752923878034822,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                -1.0,
+                0.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.2567988136420832,
+              "along_err_cm": 0.20503771305084295,
+              "lat_err_cm": -0.1546129584312439,
+              "yaw_deg": 2.366288684720402,
+              "yaw_change_deg": 2.728327428481414,
+              "max_yaw_deg": 12.338313719501961,
+              "tilt_deg": 0.0,
+              "only_fingertips": true,
+              "tip_steps": 29,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.2355494032309427,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                -1.0,
+                0.0
+              ],
+              "length_cm": 2.77737009525299,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": 2.0503771305084295,
+          "lat_err_mm": -4.494302272796624,
+          "yaw_deg": 2.366288684720402,
+          "tilt_deg": 0.0,
+          "contacts": {
+            "tip": 521,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            4,
+            1,
+            5,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "tile": 3,
+          "frm": 3,
+          "to": 4,
+          "dir": [
+            0.0,
+            1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.3963155409656391,
+              "along_err_cm": 0.26313185691833607,
+              "lat_err_cm": -0.29635727405548096,
+              "yaw_deg": -3.081036662416537,
+              "yaw_change_deg": -3.0810366622290104,
+              "max_yaw_deg": 10.487624890814317,
+              "tilt_deg": 2.091309789151873e-06,
+              "only_fingertips": true,
+              "tip_steps": 41,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.5981744479996491,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.6423391707185773,
+              "along_err_cm": -0.38845461606979437,
+              "lat_err_cm": 0.5115687847137451,
+              "yaw_deg": -2.528633309559609,
+              "yaw_change_deg": 0.5524033528569205,
+              "max_yaw_deg": 6.459391454731566,
+              "tilt_deg": 3.52019892386405e-06,
+              "only_fingertips": true,
+              "tip_steps": 36,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.4121818271372857,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 2.7368671894073495,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -3.8845461606979437,
+          "lat_err_mm": 2.1521091461181863,
+          "yaw_deg": -2.528633309559609,
+          "tilt_deg": 3.52019892386405e-06,
+          "contacts": {
+            "tip": 537,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            4,
+            1,
+            5,
+            0,
+            3,
+            2
+          ]
+        },
+        {
+          "n": 4,
+          "tile": 4,
+          "frm": 0,
+          "to": 3,
+          "dir": [
+            1.0,
+            0.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.24715508270586528,
+              "along_err_cm": 0.05328774452209584,
+              "lat_err_cm": -0.2413421869277954,
+              "yaw_deg": 0.21737937417129416,
+              "yaw_change_deg": 0.21737937415501563,
+              "max_yaw_deg": 13.330616961511424,
+              "tilt_deg": 2.4148365394514667e-06,
+              "only_fingertips": true,
+              "tip_steps": 41,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.4336292806944106,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                1.0,
+                0.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.4776487239365284,
+              "along_err_cm": -0.2492719888687156,
+              "lat_err_cm": 0.40744543075561523,
+              "yaw_deg": -3.134663507523399,
+              "yaw_change_deg": -3.3520428550141403,
+              "max_yaw_deg": 11.531345735275771,
+              "tilt_deg": 2.091309789151873e-06,
+              "only_fingertips": true,
+              "tip_steps": 37,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.30133747214063605,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                1.0,
+                0.0
+              ],
+              "length_cm": 2.946712970733645,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -2.492719888687156,
+          "lat_err_mm": 1.6610419750213712,
+          "yaw_deg": -3.134663507523399,
+          "tilt_deg": 2.091309789151873e-06,
+          "contacts": {
+            "tip": 494,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            0,
+            1,
+            5,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "n": 5,
+          "tile": 1,
+          "frm": 1,
+          "to": 0,
+          "dir": [
+            0.0,
+            -1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.32974727996536535,
+              "along_err_cm": 0.31893670558929554,
+              "lat_err_cm": -0.08374154567718506,
+              "yaw_deg": 1.0328527028899757,
+              "yaw_change_deg": -1.3334359818304335,
+              "max_yaw_deg": 11.202598934917162,
+              "tilt_deg": 1.7075472925031877e-06,
+              "only_fingertips": true,
+              "tip_steps": 36,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.2299988910221347,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": 5.609671115875245,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.18532941570824757,
+              "along_err_cm": 0.05014145374298007,
+              "lat_err_cm": -0.17841756343841553,
+              "yaw_deg": -0.6159828809317887,
+              "yaw_change_deg": -1.6488355838217714,
+              "max_yaw_deg": 13.567679718698805,
+              "tilt_deg": 1.7075472925031877e-06,
+              "only_fingertips": true,
+              "tip_steps": 27,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.2808797519456265,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 3.1304935216903695,
+              "back_clear_mm": 58.799038171768196,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": 0.5014145374298007,
+          "lat_err_mm": -4.671968221664436,
+          "yaw_deg": -0.6159828809317887,
+          "tilt_deg": 1.7075472925031877e-06,
+          "contacts": {
+            "tip": 517,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            1,
+            0,
+            5,
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "n": 6,
+          "tile": 3,
+          "frm": 4,
+          "to": 1,
+          "dir": [
+            -1.0,
+            0.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.3610074496241474,
+              "along_err_cm": -0.013913512229918323,
+              "lat_err_cm": 0.36073923110961914,
+              "yaw_deg": -3.976926477935237,
+              "yaw_change_deg": -1.448321149874971,
+              "max_yaw_deg": 8.228620264151857,
+              "tilt_deg": 1.4787793334710982e-06,
+              "only_fingertips": true,
+              "tip_steps": 40,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.5299323542953764,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                -1.0,
+                0.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.15264075607777414,
+              "along_err_cm": -0.07956850528716974,
+              "lat_err_cm": -0.13026148080825806,
+              "yaw_deg": 0.21182973499385582,
+              "yaw_change_deg": 4.188756212929086,
+              "max_yaw_deg": 8.45000513398621,
+              "tilt_deg": 2.091309789151873e-06,
+              "only_fingertips": true,
+              "tip_steps": 38,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.46141543456973066,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                -1.0,
+                0.0
+              ],
+              "length_cm": 2.798702597618102,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -0.7956850528716974,
+          "lat_err_mm": 6.189323663711555,
+          "yaw_deg": 0.21182973499385582,
+          "tilt_deg": 2.091309789151873e-06,
+          "contacts": {
+            "tip": 648,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            1,
+            3,
+            5,
+            4,
+            0,
+            2
+          ]
+        },
+        {
+          "n": 7,
+          "tile": 2,
+          "frm": 5,
+          "to": 4,
+          "dir": [
+            0.0,
+            -1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.24658587119466488,
+              "along_err_cm": 0.062302201986313976,
+              "lat_err_cm": -0.2385854721069336,
+              "yaw_deg": -0.06490994186181354,
+              "yaw_change_deg": 2.8193918665027837,
+              "max_yaw_deg": 12.373919864889345,
+              "tilt_deg": 2.2588727439225506e-06,
+              "only_fingertips": true,
+              "tip_steps": 37,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.4454564974611388,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.4770955308437599,
+              "along_err_cm": -0.24558383226394587,
+              "lat_err_cm": 0.4090338945388794,
+              "yaw_deg": -4.268229687150466,
+              "yaw_change_deg": -4.203319985412605,
+              "max_yaw_deg": 9.896360443195448,
+              "tilt_deg": 2.091309789151873e-06,
+              "only_fingertips": true,
+              "tip_steps": 37,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.31519505646808477,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 3.1331725716590872,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -2.4558383226394587,
+          "lat_err_mm": 0.4955291748046653,
+          "yaw_deg": -4.268229687150466,
+          "tilt_deg": 2.091309789151873e-06,
+          "contacts": {
+            "tip": 446,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            1,
+            3,
+            5,
+            4,
+            2,
+            0
+          ]
+        },
+        {
+          "n": 8,
+          "tile": 5,
+          "frm": 2,
+          "to": 5,
+          "dir": [
+            1.0,
+            0.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.4585809322725622,
+              "along_err_cm": 0.3572952747344982,
+              "lat_err_cm": -0.28746575117111206,
+              "yaw_deg": -2.768908481903061,
+              "yaw_change_deg": -3.612311184450732,
+              "max_yaw_deg": 12.0889715794831,
+              "tilt_deg": 8.537736462515939e-07,
+              "only_fingertips": true,
+              "tip_steps": 41,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.4363828874068,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                1.0,
+                0.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.5259312336919946,
+              "along_err_cm": -0.07714867591858132,
+              "lat_err_cm": 0.5202420055866241,
+              "yaw_deg": -1.972230485226973,
+              "yaw_change_deg": 0.7966777830460359,
+              "max_yaw_deg": 9.882293021240727,
+              "tilt_deg": 1.2074182697257333e-06,
+              "only_fingertips": true,
+              "tip_steps": 37,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.2842949013973263,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                1.0,
+                0.0
+              ],
+              "length_cm": 2.1932297945022605,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -0.7714867591858132,
+          "lat_err_mm": 3.431735932827001,
+          "yaw_deg": -1.972230485226973,
+          "tilt_deg": 1.2074182697257333e-06,
+          "contacts": {
+            "tip": 591,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            1,
+            3,
+            0,
+            4,
+            2,
+            5
+          ]
+        },
+        {
+          "n": 9,
+          "tile": 3,
+          "frm": 1,
+          "to": 2,
+          "dir": [
+            0.0,
+            1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.2569192149355412,
+              "along_err_cm": 0.21880239248275868,
+              "lat_err_cm": -0.1346588134765625,
+              "yaw_deg": -5.506661445342033,
+              "yaw_change_deg": -5.7184911803358744,
+              "max_yaw_deg": 10.403741250877047,
+              "tilt_deg": 2.561320938754782e-06,
+              "only_fingertips": true,
+              "tip_steps": 41,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.5462743892211188,
+              "neighbour_moved_mm": 0.005680372682252974,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": 3.312090873718263,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.6273831978561871,
+              "along_err_cm": -0.05371063947677557,
+              "lat_err_cm": 0.625079870223999,
+              "yaw_deg": -3.8431196053347136,
+              "yaw_change_deg": 1.6635418400073192,
+              "max_yaw_deg": 8.332802557018908,
+              "tilt_deg": 8.537736462515939e-07,
+              "only_fingertips": true,
+              "tip_steps": 40,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.42057245896994294,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 3.4001299738883968,
+              "back_clear_mm": 55.505270600318916,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -0.5371063947677557,
+          "lat_err_mm": 4.108525514602668,
+          "yaw_deg": -3.8431196053347136,
+          "tilt_deg": 8.537736462515939e-07,
+          "contacts": {
+            "tip": 628,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            1,
+            0,
+            3,
+            4,
+            2,
+            5
+          ]
+        },
+        {
+          "n": 10,
+          "tile": 2,
+          "frm": 4,
+          "to": 1,
+          "dir": [
+            -1.0,
+            0.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.6371135163825233,
+              "along_err_cm": -0.23276388645172008,
+              "lat_err_cm": 0.5930721759796143,
+              "yaw_deg": -1.2002910095643102,
+              "yaw_change_deg": 3.067938677586156,
+              "max_yaw_deg": 9.39019342974855,
+              "tilt_deg": 1.9090959104164224e-06,
+              "only_fingertips": true,
+              "tip_steps": 34,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.3489071742908903,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                -1.0,
+                0.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.2656347347049255,
+              "along_err_cm": -0.004120945930480291,
+              "lat_err_cm": -0.2656027674674988,
+              "yaw_deg": 0.2013192610338308,
+              "yaw_change_deg": 1.401610270598134,
+              "max_yaw_deg": 12.221454146956084,
+              "tilt_deg": 1.2074182697257333e-06,
+              "only_fingertips": true,
+              "tip_steps": 34,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.43621581654915575,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                -1.0,
+                0.0
+              ],
+              "length_cm": 3.282316803932189,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -0.04120945930480291,
+          "lat_err_mm": 0.8188557624816961,
+          "yaw_deg": 0.2013192610338308,
+          "tilt_deg": 1.2074182697257333e-06,
+          "contacts": {
+            "tip": 432,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            1,
+            2,
+            3,
+            4,
+            0,
+            5
+          ]
+        },
+        {
+          "n": 11,
+          "tile": 5,
+          "frm": 5,
+          "to": 4,
+          "dir": [
+            0.0,
+            -1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.2740594177653567,
+              "along_err_cm": -0.1489664614200581,
+              "lat_err_cm": -0.23003816604614258,
+              "yaw_deg": -0.20609026536800457,
+              "yaw_change_deg": 1.7661357355561407,
+              "max_yaw_deg": 13.094501077866276,
+              "tilt_deg": 4.9783130603797145e-06,
+              "only_fingertips": true,
+              "tip_steps": 39,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.372097763581814,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.5259962743013803,
+              "along_err_cm": -0.30590820312499933,
+              "lat_err_cm": 0.427892804145813,
+              "yaw_deg": -3.7613748582484305,
+              "yaw_change_deg": -3.555284592880426,
+              "max_yaw_deg": 10.821968570911366,
+              "tilt_deg": 3.078324659199975e-06,
+              "only_fingertips": true,
+              "tip_steps": 36,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.30792675017049115,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 3.492140054702758,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -3.0590820312499933,
+          "lat_err_mm": 1.2070596218108909,
+          "yaw_deg": -3.7613748582484305,
+          "tilt_deg": 3.078324659199975e-06,
+          "contacts": {
+            "tip": 473,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            0
+          ]
+        }
+      ],
+      "replans": 0,
+      "solved": true,
+      "clean": true,
+      "success": true,
+      "slides": 12,
+      "stop": "solved",
+      "contacts": {
+        "tip": 6328,
+        "knuckle": 0,
+        "palm": 0,
+        "bad_links": []
+      },
+      "draws": 24,
+      "max_abs_yaw_deg": 4.268229687150466,
+      "max_lat_err_mm": 6.189323663711555,
+      "seed": 3,
+      "policy": "learned",
+      "wall_s": 135.89310383796692
+    },
+    {
+      "board0": [
+        4,
+        3,
+        1,
+        5,
+        2,
+        0
+      ],
+      "optimal_slides": 10,
+      "pitch": 0.08,
+      "moves": [
+        {
+          "n": 0,
+          "tile": 2,
+          "frm": 4,
+          "to": 5,
+          "dir": [
+            0.0,
+            1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.5098632502402896,
+              "along_err_cm": 0.4094359278678905,
+              "lat_err_cm": -0.3038465976715088,
+              "yaw_deg": -0.16103525507826788,
+              "yaw_change_deg": -0.16103525506752447,
+              "max_yaw_deg": 12.05483146023655,
+              "tilt_deg": 1.2074182697257333e-06,
+              "only_fingertips": true,
+              "tip_steps": 39,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.35080521789645913,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": 8.999983310699465,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.09885211426678073,
+              "along_err_cm": 0.05384370684623774,
+              "lat_err_cm": -0.08290112018585205,
+              "yaw_deg": 1.5734381008066194,
+              "yaw_change_deg": 1.7344730090383038,
+              "max_yaw_deg": 9.304152250320236,
+              "tilt_deg": 0.0,
+              "only_fingertips": true,
+              "tip_steps": 35,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.32103353680437996,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 2.5905647873878475,
+              "back_clear_mm": 63.094342589378364,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": 0.5384370684623774,
+          "lat_err_mm": -3.8674831390380637,
+          "yaw_deg": 1.5734381008066194,
+          "tilt_deg": 0.0,
+          "contacts": {
+            "tip": 619,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            4,
+            3,
+            1,
+            5,
+            0,
+            2
+          ]
+        },
+        {
+          "n": 1,
+          "tile": 3,
+          "frm": 1,
+          "to": 4,
+          "dir": [
+            1.0,
+            0.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.3719743543573855,
+              "along_err_cm": -0.0866401195526112,
+              "lat_err_cm": -0.3617435693740845,
+              "yaw_deg": -3.1367065603688644,
+              "yaw_change_deg": -3.1367065603688644,
+              "max_yaw_deg": 10.069644415431355,
+              "tilt_deg": 2.091309789151873e-06,
+              "only_fingertips": true,
+              "tip_steps": 40,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.5827913878947911,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                1.0,
+                0.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.21293736950750522,
+              "along_err_cm": -0.08680164813995583,
+              "lat_err_cm": -0.1944422721862793,
+              "yaw_deg": -0.35069526153460373,
+              "yaw_change_deg": 2.786011085151145,
+              "max_yaw_deg": 9.055072488704774,
+              "tilt_deg": 1.9090959104164224e-06,
+              "only_fingertips": true,
+              "tip_steps": 38,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.48720653776727124,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                1.0,
+                0.0
+              ],
+              "length_cm": 3.086640834808352,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -0.8680164813995583,
+          "lat_err_mm": -5.561865568161018,
+          "yaw_deg": -0.35069526153460373,
+          "tilt_deg": 1.9090959104164224e-06,
+          "contacts": {
+            "tip": 644,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            4,
+            0,
+            1,
+            5,
+            3,
+            2
+          ]
+        },
+        {
+          "n": 2,
+          "tile": 1,
+          "frm": 2,
+          "to": 1,
+          "dir": [
+            0.0,
+            -1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.2733390555320644,
+              "along_err_cm": -0.04295065999030956,
+              "lat_err_cm": -0.2699434757232666,
+              "yaw_deg": 0.33126094928151417,
+              "yaw_change_deg": 0.331260949281301,
+              "max_yaw_deg": 13.91939414847748,
+              "tilt_deg": 2.2588727439225506e-06,
+              "only_fingertips": true,
+              "tip_steps": 34,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.2796437427218882,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.30975402515244704,
+              "along_err_cm": 0.25761049985885687,
+              "lat_err_cm": -0.17200112342834473,
+              "yaw_deg": -0.6160575526528334,
+              "yaw_change_deg": -0.9473185019343333,
+              "max_yaw_deg": 13.40169550320357,
+              "tilt_deg": 1.4787793334710982e-06,
+              "only_fingertips": true,
+              "tip_steps": 28,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.23802311499561304,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 3.042950510978698,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": 2.5761049985885687,
+          "lat_err_mm": -4.419453144073493,
+          "yaw_deg": -0.6160575526528334,
+          "tilt_deg": 1.4787793334710982e-06,
+          "contacts": {
+            "tip": 505,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            4,
+            1,
+            0,
+            5,
+            3,
+            2
+          ]
+        },
+        {
+          "n": 3,
+          "tile": 2,
+          "frm": 5,
+          "to": 2,
+          "dir": [
+            -1.0,
+            0.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.47334091968818115,
+              "along_err_cm": -0.2752113342285145,
+              "lat_err_cm": 0.3851108253002167,
+              "yaw_deg": -3.0294443212912157,
+              "yaw_change_deg": -4.6028835963685495,
+              "max_yaw_deg": 10.212960712304621,
+              "tilt_deg": 7.778248095798993e-06,
+              "only_fingertips": true,
+              "tip_steps": 34,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.3601935632720979,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                -1.0,
+                0.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.5959139179981808,
+              "along_err_cm": -0.2546184062957757,
+              "lat_err_cm": 0.5387790501117706,
+              "yaw_deg": -2.5131903961804625,
+              "yaw_change_deg": 0.5162539251107674,
+              "max_yaw_deg": 9.339652982194444,
+              "tilt_deg": 3.7215130446689415e-06,
+              "only_fingertips": true,
+              "tip_steps": 33,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.32097353063121553,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                -1.0,
+                0.0
+              ],
+              "length_cm": 3.6619596481323233,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -2.546184062957757,
+          "lat_err_mm": 8.700461685657496,
+          "yaw_deg": -2.5131903961804625,
+          "tilt_deg": 3.7215130446689415e-06,
+          "contacts": {
+            "tip": 295,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            4,
+            1,
+            2,
+            5,
+            3,
+            0
+          ]
+        },
+        {
+          "n": 4,
+          "tile": 3,
+          "frm": 4,
+          "to": 5,
+          "dir": [
+            0.0,
+            1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.5519928370500219,
+              "along_err_cm": -0.34876495599746593,
+              "lat_err_cm": 0.427854061126709,
+              "yaw_deg": -2.5179618429707418,
+              "yaw_change_deg": -2.1671992124104165,
+              "max_yaw_deg": 7.823911888896298,
+              "tilt_deg": 1.7075472925031877e-06,
+              "only_fingertips": true,
+              "tip_steps": 38,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.45118805713053245,
+              "neighbour_moved_mm": 0.6058049150991518,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": 3.4381248950958265,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.5517496282374398,
+              "along_err_cm": -0.018082708120345514,
+              "lat_err_cm": 0.5514532327651978,
+              "yaw_deg": -3.1376568904898363,
+              "yaw_change_deg": -0.6196950475190945,
+              "max_yaw_deg": 9.989864998271884,
+              "tilt_deg": 8.537736462515939e-07,
+              "only_fingertips": true,
+              "tip_steps": 39,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.42253683519204854,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 3.9049515128135677,
+              "back_clear_mm": 50.54702842235566,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -0.18082708120345514,
+          "lat_err_mm": 10.661089420318625,
+          "yaw_deg": -3.1376568904898363,
+          "tilt_deg": 8.537736462515939e-07,
+          "contacts": {
+            "tip": 362,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            4,
+            1,
+            2,
+            5,
+            0,
+            3
+          ]
+        },
+        {
+          "n": 5,
+          "tile": 5,
+          "frm": 3,
+          "to": 4,
+          "dir": [
+            0.0,
+            1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.4376607970504258,
+              "along_err_cm": -0.14124244451522716,
+              "lat_err_cm": 0.41424334049224854,
+              "yaw_deg": -2.6479054590741384,
+              "yaw_change_deg": -4.22337958435007,
+              "max_yaw_deg": 9.893719339402807,
+              "tilt_deg": 7.3444386094852035e-06,
+              "only_fingertips": true,
+              "tip_steps": 34,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.3652825937042334,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.15905439794777002,
+              "along_err_cm": -0.018941581249237727,
+              "lat_err_cm": -0.15792250633239746,
+              "yaw_deg": 0.3184109034125697,
+              "yaw_change_deg": 2.9663159352581943,
+              "max_yaw_deg": 9.680979746788402,
+              "tilt_deg": 5.4668187275950014e-06,
+              "only_fingertips": true,
+              "tip_steps": 35,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.3603337671128941,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 3.2008967995643625,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -0.18941581249237727,
+          "lat_err_mm": 2.668672800064109,
+          "yaw_deg": 0.3184109034125697,
+          "tilt_deg": 5.4668187275950014e-06,
+          "contacts": {
+            "tip": 429,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            4,
+            1,
+            2,
+            0,
+            5,
+            3
+          ]
+        },
+        {
+          "n": 6,
+          "tile": 4,
+          "frm": 0,
+          "to": 3,
+          "dir": [
+            1.0,
+            0.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.2933992264587223,
+              "along_err_cm": 0.13200759887695424,
+              "lat_err_cm": -0.26202499866485596,
+              "yaw_deg": 1.1692937455933858,
+              "yaw_change_deg": 1.1692937456329915,
+              "max_yaw_deg": 11.990031002559476,
+              "tilt_deg": 1.4787793334710982e-06,
+              "only_fingertips": true,
+              "tip_steps": 38,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.37643825680012777,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                1.0,
+                0.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.5070021761957357,
+              "along_err_cm": 0.40671288967132346,
+              "lat_err_cm": -0.30271410942077637,
+              "yaw_deg": 0.45487592381333997,
+              "yaw_change_deg": -0.714417821780053,
+              "max_yaw_deg": 11.991787648637214,
+              "tilt_deg": 8.537736462515939e-07,
+              "only_fingertips": true,
+              "tip_steps": 34,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.40844396096415475,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                1.0,
+                0.0
+              ],
+              "length_cm": 2.8679931163787864,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": 4.067128896713235,
+          "lat_err_mm": -5.64738154411315,
+          "yaw_deg": 0.45487592381333997,
+          "tilt_deg": 8.537736462515939e-07,
+          "contacts": {
+            "tip": 618,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            3
+          ]
+        },
+        {
+          "n": 7,
+          "tile": 1,
+          "frm": 1,
+          "to": 0,
+          "dir": [
+            0.0,
+            -1.0
+          ],
+          "draws": [],
+          "blocked": "only 2.9 mm behind the fingertip",
+          "along_err_mm": -77.42389500141145,
+          "lat_err_mm": -4.419453144073493,
+          "yaw_deg": -0.6160575526528405,
+          "tilt_deg": 1.2074182697257333e-06,
+          "contacts": {
+            "tip": 0,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [],
+            "bad_links": []
+          },
+          "board_after": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            3
+          ]
+        }
+      ],
+      "replans": 0,
+      "solved": false,
+      "clean": true,
+      "success": false,
+      "slides": 8,
+      "stop": "blocked: only 2.9 mm behind the fingertip",
+      "contacts": {
+        "tip": 3472,
+        "knuckle": 0,
+        "palm": 0,
+        "bad_links": []
+      },
+      "draws": 14,
+      "max_abs_yaw_deg": 3.1376568904898363,
+      "max_lat_err_mm": 10.661089420318625,
+      "seed": 4,
+      "policy": "learned",
+      "wall_s": 80.4117329120636
+    },
+    {
+      "board0": [
+        4,
+        2,
+        3,
+        0,
+        5,
+        1
+      ],
+      "optimal_slides": 10,
+      "pitch": 0.08,
+      "moves": [
+        {
+          "n": 0,
+          "tile": 5,
+          "frm": 4,
+          "to": 3,
+          "dir": [
+            0.0,
+            -1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.19855895753315753,
+              "along_err_cm": 0.006992816925049938,
+              "lat_err_cm": -0.19843578338623047,
+              "yaw_deg": 0.051353364723766504,
+              "yaw_change_deg": 0.05135336472564944,
+              "max_yaw_deg": 11.885913779164767,
+              "tilt_deg": 1.7075472925031877e-06,
+              "only_fingertips": true,
+              "tip_steps": 39,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.3516763417659662,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": 9.000005662441255,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.3379259231657305,
+              "along_err_cm": 0.2974083423614493,
+              "lat_err_cm": -0.16044378280639648,
+              "yaw_deg": -4.853931396449298,
+              "yaw_change_deg": -4.905283720636071,
+              "max_yaw_deg": 13.259544986866302,
+              "tilt_deg": 8.537736462515939e-07,
+              "only_fingertips": true,
+              "tip_steps": 38,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.390008907437666,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 2.9930064678192148,
+              "back_clear_mm": 59.06993383169175,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": 2.974083423614493,
+          "lat_err_mm": -3.588789701461814,
+          "yaw_deg": -4.853931396449298,
+          "tilt_deg": 8.537736462515939e-07,
+          "contacts": {
+            "tip": 622,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            4,
+            2,
+            3,
+            5,
+            0,
+            1
+          ]
+        },
+        {
+          "n": 1,
+          "tile": 1,
+          "frm": 5,
+          "to": 4,
+          "dir": [
+            0.0,
+            -1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.2651486938986119,
+              "along_err_cm": 0.1956482231616985,
+              "lat_err_cm": -0.1789569854736328,
+              "yaw_deg": -2.701120911755716,
+              "yaw_change_deg": -2.7011209117574424,
+              "max_yaw_deg": 13.838423373383975,
+              "tilt_deg": 2.091309789151873e-06,
+              "only_fingertips": true,
+              "tip_steps": 39,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.2747335930724553,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.5204922965597075,
+              "along_err_cm": 0.015275895595551203,
+              "lat_err_cm": 0.5202680826187134,
+              "yaw_deg": -1.9968404074390023,
+              "yaw_change_deg": 0.7042807179379125,
+              "max_yaw_deg": 11.573261427570003,
+              "tilt_deg": 0.0,
+              "only_fingertips": true,
+              "tip_steps": 32,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.18755692256182616,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 2.80435162782669,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": 0.15275895595551203,
+          "lat_err_mm": 3.413116931915261,
+          "yaw_deg": -1.9968404074390023,
+          "tilt_deg": 0.0,
+          "contacts": {
+            "tip": 451,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            4,
+            2,
+            3,
+            5,
+            1,
+            0
+          ]
+        },
+        {
+          "n": 2,
+          "tile": 3,
+          "frm": 2,
+          "to": 5,
+          "dir": [
+            1.0,
+            0.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.49430934053360154,
+              "along_err_cm": 0.22674620151519886,
+              "lat_err_cm": -0.4392355680465698,
+              "yaw_deg": -3.4023035984852825,
+              "yaw_change_deg": -3.402303598485453,
+              "max_yaw_deg": 10.036291430565456,
+              "tilt_deg": 3.818191820832846e-06,
+              "only_fingertips": true,
+              "tip_steps": 42,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.561243116208223,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                1.0,
+                0.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.6447113633752267,
+              "along_err_cm": -0.30621528625488503,
+              "lat_err_cm": 0.5673490464687347,
+              "yaw_deg": -2.6544941363135024,
+              "yaw_change_deg": 0.7478094621717943,
+              "max_yaw_deg": 8.9571130100786,
+              "tilt_deg": 8.537736462515939e-07,
+              "only_fingertips": true,
+              "tip_steps": 38,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.39422559271979046,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                1.0,
+                0.0
+              ],
+              "length_cm": 2.7732545137405418,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -3.0621528625488503,
+          "lat_err_mm": 1.2811332941055353,
+          "yaw_deg": -2.6544941363135024,
+          "tilt_deg": 8.537736462515939e-07,
+          "contacts": {
+            "tip": 561,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            4,
+            2,
+            0,
+            5,
+            1,
+            3
+          ]
+        },
+        {
+          "n": 3,
+          "tile": 2,
+          "frm": 1,
+          "to": 2,
+          "dir": [
+            0.0,
+            1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.4509047992295128,
+              "along_err_cm": -0.07998675107955822,
+              "lat_err_cm": 0.44375360012054443,
+              "yaw_deg": -1.8164082785871045,
+              "yaw_change_deg": -1.8164082785871045,
+              "max_yaw_deg": 9.794769665213067,
+              "tilt_deg": 1.9090959104164224e-06,
+              "only_fingertips": true,
+              "tip_steps": 35,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.3498317547555652,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": 8.999983310699465,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.5357205105184243,
+              "along_err_cm": -0.2141782641410822,
+              "lat_err_cm": 0.49104392528533936,
+              "yaw_deg": -3.0051266548468334,
+              "yaw_change_deg": -1.1887183762597289,
+              "max_yaw_deg": 9.619480913219405,
+              "tilt_deg": 1.9090959104164224e-06,
+              "only_fingertips": true,
+              "tip_steps": 37,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.2993298357471927,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 3.079987466335296,
+              "back_clear_mm": 58.20011579990388,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -2.1417826414108223,
+          "lat_err_mm": 9.347982406616218,
+          "yaw_deg": -3.0051266548468334,
+          "tilt_deg": 1.9090959104164224e-06,
+          "contacts": {
+            "tip": 307,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            4,
+            0,
+            2,
+            5,
+            1,
+            3
+          ]
+        },
+        {
+          "n": 4,
+          "tile": 1,
+          "frm": 4,
+          "to": 1,
+          "dir": [
+            -1.0,
+            0.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.5690182815641411,
+              "along_err_cm": -0.13045251369476207,
+              "lat_err_cm": 0.5538627505302429,
+              "yaw_deg": -1.6096192372751261,
+              "yaw_change_deg": 0.3872064358615219,
+              "max_yaw_deg": 13.580227528941904,
+              "tilt_deg": 2.561320938754782e-06,
+              "only_fingertips": true,
+              "tip_steps": 34,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.22098837778854089,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                -1.0,
+                0.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.3810193618980441,
+              "along_err_cm": 0.35937500000000067,
+              "lat_err_cm": -0.12659132480621338,
+              "yaw_deg": -1.1224324879854493,
+              "yaw_change_deg": 0.4871867492897195,
+              "max_yaw_deg": 14.445094343155013,
+              "tilt_deg": 8.537736462515939e-07,
+              "only_fingertips": true,
+              "tip_steps": 33,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.25941789940970894,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                -1.0,
+                0.0
+              ],
+              "length_cm": 3.4717642068862906,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": 3.5937500000000067,
+          "lat_err_mm": 4.425473213195808,
+          "yaw_deg": -1.1224324879854493,
+          "tilt_deg": 8.537736462515939e-07,
+          "contacts": {
+            "tip": 420,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            4,
+            1,
+            2,
+            5,
+            0,
+            3
+          ]
+        },
+        {
+          "n": 5,
+          "tile": 5,
+          "frm": 3,
+          "to": 4,
+          "dir": [
+            0.0,
+            1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.6746468080097884,
+              "along_err_cm": 0.006621778011323132,
+              "lat_err_cm": 0.6746143102645874,
+              "yaw_deg": -2.314899193410625,
+              "yaw_change_deg": 2.5390317750051565,
+              "max_yaw_deg": 11.169878000786802,
+              "tilt_deg": 1.2074182697257333e-06,
+              "only_fingertips": true,
+              "tip_steps": 36,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.3329089884114002,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.26238351860478115,
+              "along_err_cm": 0.17770457267761164,
+              "lat_err_cm": -0.1930445432662964,
+              "yaw_deg": -1.1509976039597234,
+              "yaw_change_deg": 1.1639015894508944,
+              "max_yaw_deg": 9.043166536450642,
+              "tilt_deg": 3.7215130446689415e-06,
+              "only_fingertips": true,
+              "tip_steps": 39,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.36622097944978765,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 3.290786564350129,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": 1.7770457267761164,
+          "lat_err_mm": 8.404487371444723,
+          "yaw_deg": -1.1509976039597234,
+          "tilt_deg": 3.7215130446689415e-06,
+          "contacts": {
+            "tip": 466,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            4,
+            1,
+            2,
+            0,
+            5,
+            3
+          ]
+        },
+        {
+          "n": 6,
+          "tile": 4,
+          "frm": 0,
+          "to": 3,
+          "dir": [
+            1.0,
+            0.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.37877862996592965,
+              "along_err_cm": 0.16666769981384388,
+              "lat_err_cm": 0.34013986587524414,
+              "yaw_deg": -1.8536360105379899,
+              "yaw_change_deg": -1.8536360105583185,
+              "max_yaw_deg": 10.764758722135873,
+              "tilt_deg": 1.2074182697257333e-06,
+              "only_fingertips": true,
+              "tip_steps": 41,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.3769765902137976,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                1.0,
+                0.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.2702590074504411,
+              "along_err_cm": 0.247911214828489,
+              "lat_err_cm": -0.10761022567749023,
+              "yaw_deg": 1.4691848841981425,
+              "yaw_change_deg": 3.3228208947361466,
+              "max_yaw_deg": 9.591603009814968,
+              "tilt_deg": 5.598568198963992e-06,
+              "only_fingertips": true,
+              "tip_steps": 37,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.3104236437553286,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                1.0,
+                0.0
+              ],
+              "length_cm": 2.8333330154418968,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": 2.47911214828489,
+          "lat_err_mm": 2.325305938720712,
+          "yaw_deg": 1.4691848841981425,
+          "tilt_deg": 5.598568198963992e-06,
+          "contacts": {
+            "tip": 624,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            3
+          ]
+        },
+        {
+          "n": 7,
+          "tile": 1,
+          "frm": 1,
+          "to": 0,
+          "dir": [
+            0.0,
+            -1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.5339796054239835,
+              "along_err_cm": -0.22215723991393932,
+              "lat_err_cm": 0.4855722188949585,
+              "yaw_deg": -0.9562013002286136,
+              "yaw_change_deg": 0.16623118775683565,
+              "max_yaw_deg": 12.73881763865512,
+              "tilt_deg": 1.7075472925031877e-06,
+              "only_fingertips": true,
+              "tip_steps": 33,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.22260338759274975,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": 11.283690571784975,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.47149550733183243,
+              "along_err_cm": -0.1584956645965585,
+              "lat_err_cm": 0.4440575838088989,
+              "yaw_deg": -2.786162590317339,
+              "yaw_change_deg": -1.8299612900887112,
+              "max_yaw_deg": 12.088793222122227,
+              "tilt_deg": 0.0,
+              "only_fingertips": true,
+              "tip_steps": 33,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.20309399191094452,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 2.7796099185943612,
+              "back_clear_mm": 59.062118172645576,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -1.584956645965585,
+          "lat_err_mm": 5.702548027038567,
+          "yaw_deg": -2.786162590317339,
+          "tilt_deg": 0.0,
+          "contacts": {
+            "tip": 305,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            1,
+            0,
+            2,
+            4,
+            5,
+            3
+          ]
+        },
+        {
+          "n": 8,
+          "tile": 2,
+          "frm": 2,
+          "to": 1,
+          "dir": [
+            0.0,
+            -1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.6557192666210554,
+              "along_err_cm": -0.04204988479614147,
+              "lat_err_cm": 0.654369592666626,
+              "yaw_deg": -0.32533292458008134,
+              "yaw_change_deg": 2.6797967215550074,
+              "max_yaw_deg": 9.982497289606485,
+              "tilt_deg": 8.537736462515939e-07,
+              "only_fingertips": true,
+              "tip_steps": 34,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.3168941668032084,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.12393567391921105,
+              "along_err_cm": -0.07172155380248957,
+              "lat_err_cm": -0.10107457637786865,
+              "yaw_deg": -3.882885615368906,
+              "yaw_change_deg": -3.5575526907888175,
+              "max_yaw_deg": 12.48587111987672,
+              "tilt_deg": 2.2588727439225506e-06,
+              "only_fingertips": true,
+              "tip_steps": 30,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.4361871861945113,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 2.827871620655059,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -0.7172155380248957,
+          "lat_err_mm": -3.8150322437286444,
+          "yaw_deg": -3.882885615368906,
+          "tilt_deg": 2.2588727439225506e-06,
+          "contacts": {
+            "tip": 425,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            1,
+            2,
+            0,
+            4,
+            5,
+            3
+          ]
+        },
+        {
+          "n": 9,
+          "tile": 3,
+          "frm": 5,
+          "to": 2,
+          "dir": [
+            -1.0,
+            0.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.3548805735224095,
+              "along_err_cm": 0.09879291057586781,
+              "lat_err_cm": -0.34085214138031006,
+              "yaw_deg": -3.2553498441201683,
+              "yaw_change_deg": -0.600871515326233,
+              "max_yaw_deg": 10.354003786524615,
+              "tilt_deg": 2.2588727439225506e-06,
+              "only_fingertips": true,
+              "tip_steps": 41,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.5711836305969361,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                -1.0,
+                0.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.5941589497432977,
+              "along_err_cm": -0.2323650121688836,
+              "lat_err_cm": 0.5468375980854034,
+              "yaw_deg": -3.786488360889564,
+              "yaw_change_deg": -0.5311385167693743,
+              "max_yaw_deg": 8.745693167641981,
+              "tilt_deg": 2.4148365394514667e-06,
+              "only_fingertips": true,
+              "tip_steps": 38,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.3834120682245714,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                -1.0,
+                0.0
+              ],
+              "length_cm": 2.5949918031692496,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -2.323650121688836,
+          "lat_err_mm": 0.7787212729453985,
+          "yaw_deg": -3.786488360889564,
+          "tilt_deg": 2.4148365394514667e-06,
+          "contacts": {
+            "tip": 596,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            0
+          ]
+        }
+      ],
+      "replans": 0,
+      "solved": true,
+      "clean": true,
+      "success": true,
+      "slides": 10,
+      "stop": "solved",
+      "contacts": {
+        "tip": 4777,
+        "knuckle": 0,
+        "palm": 0,
+        "bad_links": []
+      },
+      "draws": 20,
+      "max_abs_yaw_deg": 4.853931396449298,
+      "max_lat_err_mm": 9.347982406616218,
+      "seed": 5,
+      "policy": "learned",
+      "wall_s": 110.63267731666565
+    },
+    {
+      "board0": [
+        3,
+        1,
+        5,
+        0,
+        2,
+        4
+      ],
+      "optimal_slides": 12,
+      "pitch": 0.08,
+      "moves": [
+        {
+          "n": 0,
+          "tile": 2,
+          "frm": 4,
+          "to": 3,
+          "dir": [
+            0.0,
+            -1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.3067539305798885,
+              "along_err_cm": 0.2581399679183971,
+              "lat_err_cm": -0.16571581363677979,
+              "yaw_deg": -1.171006330513471,
+              "yaw_change_deg": -1.1710063305072893,
+              "max_yaw_deg": 12.438408677869717,
+              "tilt_deg": 2.2588727439225506e-06,
+              "only_fingertips": true,
+              "tip_steps": 40,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.43059996935148565,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": 9.000005662441255,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.40727450526913445,
+              "along_err_cm": -0.2544800043106088,
+              "lat_err_cm": 0.3179818391799927,
+              "yaw_deg": -3.748801342928509,
+              "yaw_change_deg": -2.5777950124150237,
+              "max_yaw_deg": 11.82582013777985,
+              "tilt_deg": 1.2074182697257333e-06,
+              "only_fingertips": true,
+              "tip_steps": 31,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.43055571217473676,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 2.7418593168258676,
+              "back_clear_mm": 61.58140534162522,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -2.544800043106088,
+          "lat_err_mm": 1.5226662158965842,
+          "yaw_deg": -3.748801342928509,
+          "tilt_deg": 1.2074182697257333e-06,
+          "contacts": {
+            "tip": 621,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            3,
+            1,
+            5,
+            2,
+            0,
+            4
+          ]
+        },
+        {
+          "n": 1,
+          "tile": 1,
+          "frm": 1,
+          "to": 4,
+          "dir": [
+            1.0,
+            0.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.2281852028663217,
+              "along_err_cm": 0.1139444112777721,
+              "lat_err_cm": -0.1976996660232544,
+              "yaw_deg": 1.1208761820603925,
+              "yaw_change_deg": 1.1208761820603925,
+              "max_yaw_deg": 14.036057579846243,
+              "tilt_deg": 1.9090959104164224e-06,
+              "only_fingertips": true,
+              "tip_steps": 38,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.2635743341517589,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                1.0,
+                0.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.1543464012703416,
+              "along_err_cm": 0.10916948318481223,
+              "lat_err_cm": -0.10910928249359131,
+              "yaw_deg": 3.7978942489115965,
+              "yaw_change_deg": 2.677018066851211,
+              "max_yaw_deg": 12.803786510093744,
+              "tilt_deg": 2.9575586669421963e-06,
+              "only_fingertips": true,
+              "tip_steps": 31,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.22723388422776866,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                1.0,
+                0.0
+              ],
+              "length_cm": 2.8860563039779685,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": 1.0916948318481223,
+          "lat_err_mm": -3.0680966377258367,
+          "yaw_deg": 3.7978942489115965,
+          "tilt_deg": 2.9575586669421963e-06,
+          "contacts": {
+            "tip": 523,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            3,
+            0,
+            5,
+            2,
+            1,
+            4
+          ]
+        },
+        {
+          "n": 2,
+          "tile": 3,
+          "frm": 0,
+          "to": 1,
+          "dir": [
+            0.0,
+            1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.25166488214577376,
+              "along_err_cm": -0.1507553458213795,
+              "lat_err_cm": -0.2015143632888794,
+              "yaw_deg": -0.7155887837508175,
+              "yaw_change_deg": -0.715588783655484,
+              "max_yaw_deg": 10.39208311259091,
+              "tilt_deg": 8.537736462515939e-07,
+              "only_fingertips": true,
+              "tip_steps": 39,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.47890321124821617,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.5849925784171419,
+              "along_err_cm": -0.4296295046806342,
+              "lat_err_cm": 0.3970324993133545,
+              "yaw_deg": -4.796893417336172,
+              "yaw_change_deg": -4.081304633585354,
+              "max_yaw_deg": 7.239580427354653,
+              "tilt_deg": 1.7075472925031877e-06,
+              "only_fingertips": true,
+              "tip_steps": 37,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.43279517873189993,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 3.150754392147065,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.3638821881354322,
+              "along_err_cm": 0.20152407884597712,
+              "lat_err_cm": 0.3029823303222656,
+              "yaw_deg": -0.291648090954439,
+              "yaw_change_deg": 4.505245326381726,
+              "max_yaw_deg": 4.796893417336172,
+              "tilt_deg": 8.537736462515939e-07,
+              "only_fingertips": true,
+              "tip_steps": 30,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.24796858012441583,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 0.4296295046806342,
+              "back_clear_mm": null,
+              "fingers": [
+                "index"
+              ]
+            }
+          ],
+          "along_err_mm": 2.015240788459771,
+          "lat_err_mm": 4.985011816024787,
+          "yaw_deg": -0.291648090954439,
+          "tilt_deg": 8.537736462515939e-07,
+          "contacts": {
+            "tip": 712,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            0,
+            3,
+            5,
+            2,
+            1,
+            4
+          ]
+        },
+        {
+          "n": 3,
+          "tile": 2,
+          "frm": 3,
+          "to": 0,
+          "dir": [
+            -1.0,
+            0.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.08290471712610319,
+              "along_err_cm": 0.04940152168274037,
+              "lat_err_cm": -0.06657838821411133,
+              "yaw_deg": 1.4927980459670493,
+              "yaw_change_deg": 5.24159938889553,
+              "max_yaw_deg": 11.862583779951983,
+              "tilt_deg": 1.2074182697257333e-06,
+              "only_fingertips": true,
+              "tip_steps": 39,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.3213823491047721,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                -1.0,
+                0.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.32569941670726194,
+              "along_err_cm": 0.25853288173675604,
+              "lat_err_cm": -0.19809305667877197,
+              "yaw_deg": -5.430275452392202,
+              "yaw_change_deg": -6.923073498359265,
+              "max_yaw_deg": 11.92544311060351,
+              "tilt_deg": 3.52019892386405e-06,
+              "only_fingertips": true,
+              "tip_steps": 37,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.496871218441657,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                -1.0,
+                0.0
+              ],
+              "length_cm": 3.1028650999069205,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": 2.5853288173675604,
+          "lat_err_mm": -5.191514492034921,
+          "yaw_deg": -5.430275452392202,
+          "tilt_deg": 3.52019892386405e-06,
+          "contacts": {
+            "tip": 635,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            2,
+            3,
+            5,
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "n": 4,
+          "tile": 1,
+          "frm": 4,
+          "to": 3,
+          "dir": [
+            0.0,
+            -1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.34991020738420625,
+              "along_err_cm": 0.042624473571778454,
+              "lat_err_cm": -0.3473043441772461,
+              "yaw_deg": -0.5020751828775474,
+              "yaw_change_deg": -4.299966438663503,
+              "max_yaw_deg": 11.88824160117511,
+              "tilt_deg": 1.2074182697257333e-06,
+              "only_fingertips": true,
+              "tip_steps": 36,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.29576205712029674,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": 12.068095147609712,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.4372368199274996,
+              "along_err_cm": -0.03423190116882413,
+              "lat_err_cm": 0.4358947277069092,
+              "yaw_deg": -3.319947605209734,
+              "yaw_change_deg": -2.817872795868915,
+              "max_yaw_deg": 11.632625686896297,
+              "tilt_deg": 1.2074182697257333e-06,
+              "only_fingertips": true,
+              "tip_steps": 33,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.22329929459389172,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 2.6505658626556405,
+              "back_clear_mm": 62.49433988332749,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -0.3423190116882413,
+          "lat_err_mm": 1.9775986671447532,
+          "yaw_deg": -3.319947605209734,
+          "tilt_deg": 1.2074182697257333e-06,
+          "contacts": {
+            "tip": 409,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            2,
+            3,
+            5,
+            1,
+            0,
+            4
+          ]
+        },
+        {
+          "n": 5,
+          "tile": 4,
+          "frm": 5,
+          "to": 4,
+          "dir": [
+            0.0,
+            -1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.29834254638960783,
+              "along_err_cm": -0.009990781545637928,
+              "lat_err_cm": -0.29817521572113037,
+              "yaw_deg": 0.19020552908551736,
+              "yaw_change_deg": 0.19020552914261657,
+              "max_yaw_deg": 11.69903860309035,
+              "tilt_deg": 2.4148365394514667e-06,
+              "only_fingertips": true,
+              "tip_steps": 36,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.4240353199615693,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.4460887771856172,
+              "along_err_cm": 0.38241964578628607,
+              "lat_err_cm": -0.2296745777130127,
+              "yaw_deg": 0.8909988387940402,
+              "yaw_change_deg": 0.7007933097085157,
+              "max_yaw_deg": 12.226727069770156,
+              "tilt_deg": 3.078324659199975e-06,
+              "only_fingertips": true,
+              "tip_steps": 34,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.34698174319365904,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 3.009990632534026,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": 3.8241964578628607,
+          "lat_err_mm": -5.278491973876975,
+          "yaw_deg": 0.8909988387940402,
+          "tilt_deg": 3.078324659199975e-06,
+          "contacts": {
+            "tip": 586,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            2,
+            3,
+            5,
+            1,
+            4,
+            0
+          ]
+        },
+        {
+          "n": 6,
+          "tile": 5,
+          "frm": 2,
+          "to": 5,
+          "dir": [
+            1.0,
+            0.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.49294968632811453,
+              "along_err_cm": -0.03725171089172252,
+              "lat_err_cm": 0.4915401339530945,
+              "yaw_deg": -1.272829222166905,
+              "yaw_change_deg": -1.272829222170401,
+              "max_yaw_deg": 10.346567684049944,
+              "tilt_deg": 6.273929367455621e-06,
+              "only_fingertips": true,
+              "tip_steps": 35,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.3596047112888334,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                1.0,
+                0.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.2869351963910688,
+              "along_err_cm": 0.21238684654235618,
+              "lat_err_cm": -0.19293427467346191,
+              "yaw_deg": 0.5310739807706923,
+              "yaw_change_deg": 1.8039032029375974,
+              "max_yaw_deg": 11.80573845597236,
+              "tilt_deg": 8.537736462515939e-07,
+              "only_fingertips": true,
+              "tip_steps": 31,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.35704986107184883,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                1.0,
+                0.0
+              ],
+              "length_cm": 3.037252426147463,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": 2.123868465423562,
+          "lat_err_mm": 2.9860571026802116,
+          "yaw_deg": 0.5310739807706923,
+          "tilt_deg": 8.537736462515939e-07,
+          "contacts": {
+            "tip": 449,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            2,
+            3,
+            0,
+            1,
+            4,
+            5
+          ]
+        },
+        {
+          "n": 7,
+          "tile": 3,
+          "frm": 1,
+          "to": 2,
+          "dir": [
+            0.0,
+            1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.41675444068566303,
+              "along_err_cm": 0.05752563476562611,
+              "lat_err_cm": -0.41276514530181885,
+              "yaw_deg": -3.3529528389931755,
+              "yaw_change_deg": -3.0613047480387436,
+              "max_yaw_deg": 9.747908235270195,
+              "tilt_deg": 2.091309789151873e-06,
+              "only_fingertips": true,
+              "tip_steps": 40,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.5979022245277745,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": 5.823726296424867,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.6408520996514071,
+              "along_err_cm": -0.3210866451263422,
+              "lat_err_cm": 0.5546122789382935,
+              "yaw_deg": -2.6187817419318833,
+              "yaw_change_deg": 0.7341710970612922,
+              "max_yaw_deg": 7.972758269527354,
+              "tilt_deg": 1.2074182697257333e-06,
+              "only_fingertips": true,
+              "tip_steps": 38,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.37712997947492544,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 2.7409502863883968,
+              "back_clear_mm": 56.39898264408112,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -3.2108664512634224,
+          "lat_err_mm": 6.4034831523895335,
+          "yaw_deg": -2.6187817419318833,
+          "tilt_deg": 1.2074182697257333e-06,
+          "contacts": {
+            "tip": 485,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            2,
+            0,
+            3,
+            1,
+            4,
+            5
+          ]
+        },
+        {
+          "n": 8,
+          "tile": 2,
+          "frm": 0,
+          "to": 1,
+          "dir": [
+            0.0,
+            1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.6560645775342276,
+              "along_err_cm": 0.010963976383210339,
+              "lat_err_cm": 0.655972957611084,
+              "yaw_deg": -1.102056221992342,
+              "yaw_change_deg": 4.328219230399803,
+              "max_yaw_deg": 10.660917649395245,
+              "tilt_deg": 2.2588727439225506e-06,
+              "only_fingertips": true,
+              "tip_steps": 36,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.29169052598858675,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.3373137901911108,
+              "along_err_cm": 0.2771370410919183,
+              "lat_err_cm": -0.1922905445098877,
+              "yaw_deg": 0.8875217435070013,
+              "yaw_change_deg": 1.9895779654993504,
+              "max_yaw_deg": 10.123628133317936,
+              "tilt_deg": 8.537736462515939e-07,
+              "only_fingertips": true,
+              "tip_steps": 36,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.33510902728198444,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                1.0
+              ],
+              "length_cm": 2.4698845744133004,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": 2.771370410919183,
+          "lat_err_mm": 7.222152948379524,
+          "yaw_deg": 0.8875217435070013,
+          "tilt_deg": 8.537736462515939e-07,
+          "contacts": {
+            "tip": 473,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            0,
+            2,
+            3,
+            1,
+            4,
+            5
+          ]
+        },
+        {
+          "n": 9,
+          "tile": 1,
+          "frm": 3,
+          "to": 0,
+          "dir": [
+            -1.0,
+            0.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.35755251970309065,
+              "along_err_cm": 0.29267191886901966,
+              "lat_err_cm": -0.20539462566375732,
+              "yaw_deg": -0.004153817233479629,
+              "yaw_change_deg": 3.315771561937268,
+              "max_yaw_deg": 14.978304355432257,
+              "tilt_deg": 8.537736462515939e-07,
+              "only_fingertips": true,
+              "tip_steps": 37,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.2510645577155145,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                -1.0,
+                0.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.022821181595593557,
+              "along_err_cm": -0.02238380908965998,
+              "lat_err_cm": 0.004446506500244141,
+              "yaw_deg": 3.5648788539861656,
+              "yaw_change_deg": 3.569032671219638,
+              "max_yaw_deg": 11.751074961353524,
+              "tilt_deg": 2.091309789151873e-06,
+              "only_fingertips": true,
+              "tip_steps": 34,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.2133900392451934,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                -1.0,
+                0.0
+              ],
+              "length_cm": 2.905087947845458,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": -0.22383809089659978,
+          "lat_err_mm": -2.351800203323373,
+          "yaw_deg": 3.5648788539861656,
+          "tilt_deg": 2.091309789151873e-06,
+          "contacts": {
+            "tip": 548,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            1,
+            2,
+            3,
+            0,
+            4,
+            5
+          ]
+        },
+        {
+          "n": 10,
+          "tile": 4,
+          "frm": 4,
+          "to": 3,
+          "dir": [
+            0.0,
+            -1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.15658188287476285,
+              "along_err_cm": -0.03504931926727184,
+              "lat_err_cm": -0.1526087522506714,
+              "yaw_deg": 0.6071905624745924,
+              "yaw_change_deg": -0.28382732787162723,
+              "max_yaw_deg": 11.066487483970178,
+              "tilt_deg": 8.537736462515939e-07,
+              "only_fingertips": true,
+              "tip_steps": 37,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.34618674092482776,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": 15.81025356054306,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.22395948342621147,
+              "along_err_cm": 0.19671523571014315,
+              "lat_err_cm": -0.1070559024810791,
+              "yaw_deg": 1.3642327079639642,
+              "yaw_change_deg": 0.757042305578679,
+              "max_yaw_deg": 9.800877645940538,
+              "tilt_deg": 0.0,
+              "only_fingertips": true,
+              "tip_steps": 37,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.2960524912731331,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 2.6526296734809884,
+              "back_clear_mm": 65.45976036787033,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": 1.9671523571014315,
+          "lat_err_mm": -7.87513852119448,
+          "yaw_deg": 1.3642327079639642,
+          "tilt_deg": 0.0,
+          "contacts": {
+            "tip": 605,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            1,
+            2,
+            3,
+            4,
+            0,
+            5
+          ]
+        },
+        {
+          "n": 11,
+          "tile": 5,
+          "frm": 5,
+          "to": 4,
+          "dir": [
+            0.0,
+            -1.0
+          ],
+          "draws": [
+            {
+              "success": true,
+              "pos_err_cm": 0.25253293985713476,
+              "along_err_cm": 0.0203286111354839,
+              "lat_err_cm": -0.2517133951187134,
+              "yaw_deg": -3.65036795214305,
+              "yaw_change_deg": -4.181524378088923,
+              "max_yaw_deg": 12.658104801820848,
+              "tilt_deg": 6.037091348628668e-06,
+              "only_fingertips": true,
+              "tip_steps": 40,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.44665369659677595,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 5.0,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            },
+            {
+              "success": true,
+              "pos_err_cm": 0.5661924501187319,
+              "along_err_cm": 0.07391047477722235,
+              "lat_err_cm": 0.5613476037979126,
+              "yaw_deg": -2.7945980390081644,
+              "yaw_change_deg": 0.8557699131349139,
+              "max_yaw_deg": 10.054613951112927,
+              "tilt_deg": 8.537736462515939e-07,
+              "only_fingertips": true,
+              "tip_steps": 34,
+              "knuckle_steps": 0,
+              "palm_steps": 0,
+              "max_tip_force": 0.31131678508273497,
+              "neighbour_moved_mm": 0.0,
+              "dir": [
+                0.0,
+                -1.0
+              ],
+              "length_cm": 3.278277099132537,
+              "back_clear_mm": null,
+              "fingers": [
+                "index",
+                "middle"
+              ]
+            }
+          ],
+          "along_err_mm": 0.7391047477722235,
+          "lat_err_mm": 5.220210552215554,
+          "yaw_deg": -2.7945980390081644,
+          "tilt_deg": 8.537736462515939e-07,
+          "contacts": {
+            "tip": 553,
+            "knuckle": 0,
+            "palm": 0,
+            "fingers": [
+              "index",
+              "middle"
+            ],
+            "bad_links": []
+          },
+          "board_after": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            0
+          ]
+        }
+      ],
+      "replans": 0,
+      "solved": true,
+      "clean": true,
+      "success": true,
+      "slides": 12,
+      "stop": "solved",
+      "contacts": {
+        "tip": 6599,
+        "knuckle": 0,
+        "palm": 0,
+        "bad_links": []
+      },
+      "draws": 25,
+      "max_abs_yaw_deg": 5.430275452392202,
+      "max_lat_err_mm": 7.87513852119448,
+      "seed": 6,
+      "policy": "learned",
+      "wall_s": 137.4851894378662
+    }
+  ]
+}

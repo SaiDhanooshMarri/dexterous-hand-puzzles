@@ -25,9 +25,10 @@ The robot works without cameras. Everything it does comes from joint states and 
 | 3 | [Reflex grasp](#3-reflex-grasp) | Done (parked) | Slip-triggered tightening carried a steel cube the gentle grasp dropped |
 | 4 | [Shape sorter: touch-guided insertion](#4-shape-sorter-touch-guided-insertion) | Done | **100 %** insertion success with a PPO policy at **~2 N** contact force |
 | 5 | [Tower of Hanoi](#5-tower-of-hanoi) | In progress | Planner + self-checking execution; best run so far completes 3 of 7 moves |
-| 6 | [Sliding-tile puzzle](#6-sliding-tile-puzzle) | Scripted baseline done | Solved a 10-move board end-to-end by fist-pushing; being replaced by the fingertip skill in 8 |
+| 6 | [Sliding-tile puzzle](#6-sliding-tile-puzzle) | Scripted baseline done | Solved a 10-move board end-to-end by fist-pushing; superseded by 9 |
 | 7 | [Touch-only fingertip grasp](#7-touch-only-fingertip-grasp) | Done | **91.7 %** success through a shaky carry vs **0 %** for hand-tuned grasps, without ever seeing the cube |
 | 8 | [Fingertip tile slide](#8-fingertip-tile-slide) | Done | **100 %** of tiles moved one cell with fingertips only (0 knuckle or palm contacts) vs **42 %** scripted |
+| 9 | [Whole puzzle with fingertips](#9-whole-sliding-puzzle-with-fingertips) | Done (v1) | **3 of 4** full boards (10–12 slides) solved in the optimal number of moves; **42 / 42** moves fingertips only |
 
 ---
 
@@ -146,7 +147,7 @@ What still breaks: the scripted power grasp leaves the block free to pivot, so s
 3. **Reach.** Pushing a far tile towards the robot puts the hand behind it, beyond the arm's comfortable reach. The board was moved closer to the body.
 4. **Feedback, not one-shot pushes.** After each push the tile's remaining distance is measured and the hand keeps pushing in small steps. If the tile drifted sideways, a separate nudge pushes it back from the side.
 
-**Result.** A 10-move board was solved end-to-end with the optimal plan. Across three test boards, 23+ consecutive pushes landed within 2 cm of their target cell. The remaining failures come from tiles that were rotated 20–30° by earlier pushes: a turned square meets the curved fist corner-first. **Limitations.** This version pushes with a closed fist. It solves the puzzle, but it isn't dexterous manipulation: the fingers and touch sensors play no part. It stays as a scripted baseline. The next version moves the tiles with the learned fingertip skill from sub-project 7.
+**Result.** A 10-move board was solved end-to-end with the optimal plan. Across three test boards, 23+ consecutive pushes landed within 2 cm of their target cell. The remaining failures come from tiles that were rotated 20–30° by earlier pushes: a turned square meets the curved fist corner-first. **Limitations.** This version pushes with a closed fist. It solves the puzzle, but it isn't dexterous manipulation: the fingers and touch sensors play no part. It stays as a scripted baseline. The fingertip version is sub-projects 8 and 9.
 
 ![Sliding puzzle solved](media/sliding_puzzle_solved.png) · [video](media/sliding_puzzle_solved.mp4)
 
@@ -210,7 +211,32 @@ With those, it passed the baseline within 50 k steps and reached 100 % by 100 k 
 
 `src/puzzles/fingertip_slide_env.py` (Gymnasium env), `src/puzzles/fingertip_slide_scripted.py` (baselines), `src/puzzles/train_fingertip.py` (resumable PPO), `src/puzzles/runs/fingertip_slide/best/`
 
-**Next.** Put this move back into the sliding-puzzle planner so a whole board is solved with fingertips, and reuse the learned grasp for the Tower of Hanoi and the full-robot shape sorter.
+## 9. Whole sliding puzzle with fingertips
+
+**What.** Sub-project 6's puzzle, solved again, this time with the learned fingertip move from sub-project 8 in place of the fist. The same breadth-first planner finds the shortest sequence of slides. For each slide the hand turns so that its pulling direction matches the slide, hooks its fingertips behind the tile and runs the learned policy. It then lifts clear and moves on. After every slide the board is read back from the physics and re-planned if it isn't what the plan expected. A check runs on every physics step: if any knuckle or the palm touches any tile at any time, the whole run counts as a failure.
+
+**Design choices.**
+- **Board spacing.** The fingertip goes down *behind* the tile, so the cell behind it has to be free. On a tight 5 cm grid that blocks most moves: only 6 of the 360 possible boards stay solvable. The board uses an 8 cm pitch, worked out from the fingertip's width, the policy's ±6 mm correction range and a 3 mm margin.
+- **Reuse, no retraining.** An 8 cm slide is done as the trained 5 cm draw plus a 3 cm second draw, each starting from where the tile really is. The policy gets exactly the observations it was trained on.
+
+**Result** (4 random boards needing 10–12 slides):
+
+| | |
+|---|---|
+| Boards solved | **3 of 4**, each in the optimal number of slides (12, 10, 12), with no re-planning |
+| Fingertip-only moves | **42 / 42** (0 knuckle or palm contacts in 84 fingertip draws) |
+| Largest tile twist during a solve | 4.3° |
+
+The unsolved board stopped safely at slide 8 of 10. An earlier draw had left a tile a few millimetres off-centre, so only 2.9 mm of space was left behind it for the fingertip. The solver refuses to jam a finger into a gap that small, and stopped instead of forcing it.
+
+![Whole puzzle with fingertips](media/fingertip_puzzle_solved.png) · [video: 12 slides, fingertips only](media/fingertip_puzzle_solved.mp4)
+
+`src/puzzles/fingertip_puzzle_solver.py`, `src/puzzles/render_fingertip_puzzle.py`, `src/puzzles/runs/fingertip_puzzle/`
+
+**Next.**
+- Add a small sideways fingertip nudge that re-centres a drifting tile, which fixes the one failure mode seen.
+- Mount the hand back on the OpenArm.
+- Reuse the learned grasp for the Tower of Hanoi and the full-robot shape sorter.
 
 ---
 
@@ -240,6 +266,8 @@ src/
     fingertip_slide_scripted.py  scripted fingertip baselines
     train_fingertip.py      PPO for the tile slide
     render_hand_results.py  baseline-vs-learned videos with contact colouring
+    fingertip_puzzle_solver.py  whole puzzle: planner + learned fingertip draws + per-step contact check
+    render_fingertip_puzzle.py  puzzle video with live board and contact panel
     runs/insert/best/       trained insertion policy (SB3 zip + VecNormalize stats)
     runs/grasp/best/        trained grasp policy
     runs/fingertip_slide/best/  trained tile-slide policy

@@ -26,8 +26,17 @@ sample). This module turns it into what a camera-based tactile sensor would outp
   * features: total normal force, centre of pressure (u, v) [mm], contact area (taxels above a
     threshold [mm^2], and the physics' own area: sum of int_weight of loaded samples), shear
     (tangential force in the patch plane, pad frame) [N], contact-shape moments (elongation and
-    orientation of the pressure blob: a line contact vs a round blob), a slip flag from the
-    centre-of-pressure velocity, and the ground-truth sliding speed (label only).
+    orientation of the pressure blob: a line contact vs a round blob), a slip flag (shear / normal
+    above `slip_ratio`, or a fast-moving centre of pressure), and the ground-truth sliding speed
+    (label only, needs with_velocity=True),
+  * a GelSight-style surface-normal map `normal_map` (2, N, N): the touched surface's slope in u and
+    v per taxel (from the per-sample contact normals), plus `normal_spread_deg` and a curvature
+    estimate `curvature_radius_mm` / `curv_fit_r2` (linear fit of slope vs position: a cylinder of
+    radius R gives ~R with a good fit, a flat face ~infinite, an edge a small R with a poor fit).
+
+Cost: Python reads every loaded contact sample (~10-30 us each). With the 3 curled fingers
+pressing on the palm, 5 pads x 100-300 samples costs ~10-30 ms per read; read once per control
+step (not every physics step), or attach only the pads you need.
 
 Limitations: this is a CONTACT-GEOMETRY tactile model, not an optical simulation of a gel. The
 pad is a RIGID link, so the "imprint" is whatever overlap the contact solver allows (sub-mm), and
@@ -104,7 +113,7 @@ class TactileArray:
     fingertip; column 0 = pad -x. Values are normal force per taxel [N]."""
 
     def __init__(self, scene, actor, n=8, sigma_taxels=1.2, patch=None, ignore=(), area_threshold=0.02,
-                 slip_speed=0.02, name=None):
+                 slip_speed=0.02, slip_ratio=0.6, with_velocity=False, name=None):
         import superdex.physics as sdp
         self.sdp, self.scene, self.actor = sdp, scene, actor
         self.name = name or actor.get_name().rsplit("/", 1)[-1]
@@ -120,18 +129,21 @@ class TactileArray:
         self.ignore = {hash(h) for h in ignore}
         self.area_threshold = float(area_threshold)        # N per taxel counted as "in contact"
         self.slip_speed = float(slip_speed)                # CoP speed [m/s] flagged as slip
+        self.slip_ratio = float(slip_ratio)                # shear / normal flagged as (near) slip, ~ friction coef.
+        self.with_velocity = bool(with_velocity)           # also read point velocities (ground-truth slip label; slower)
         for q in (sdp.QueryType.CONTACT_POINTS, sdp.QueryType.TOTAL_CONTACT_FORCE):
             try:
                 actor.register_query(q)
             except sdp.Error:
                 pass
         self.image = np.zeros((self.n, self.n))
+        self.normal_map = np.zeros((2, self.n, self.n))   # surface gradient (u, v) per taxel, GelSight-like
         self.features = self._empty()
         self._prev_cop = None
 
     def _empty(self):
         return dict(normal=0.0, cop=np.zeros(2), area_taxel_mm2=0.0, area_physics_mm2=0.0, shear=np.zeros(2),
-                    shear_mag=0.0, elongation=1.0, angle_deg=0.0, slip=False, cop_speed=0.0, gt_slip_speed=0.0,
+                    shear_mag=0.0, shear_ratio=0.0, normal_spread_deg=0.0, curvature_radius_mm=999.0, curv_fit_r2=0.0, elongation=1.0, angle_deg=0.0, slip=False, cop_speed=0.0, gt_slip_speed=0.0,
                     off_patch_force=0.0, n_points=0, used_fallback=False)
 
     # ------------------------------------------------------------------ raw contacts
@@ -146,26 +158,35 @@ class TactileArray:
             tf = self.actor.get_root_transform()
         except self.sdp.Error:
             pts = ()
-        rows = []
+        # plain-Python gather (np.asarray on each Real3 is ~10x slower), one numpy conversion at the end
+        rows, sign = [], []
+        key, ign, vel = self.key, self.ignore, self.with_velocity
         for p in pts:
             ka, kb = hash(p.actor_a), hash(p.actor_b)
-            if ka == self.key and kb == self.key:
+            if ka == key and kb == key:
                 continue
-            pad_is_a = ka == self.key
-            if (kb if pad_is_a else ka) in self.ignore:
+            pad_is_a = ka == key
+            if (kb if pad_is_a else ka) in ign:
                 continue
-            n = np.asarray(p.normal, float)            # points away from actor_b
-            f = np.asarray(p.force, float)             # force on actor_a
-            if pad_is_a:                               # pad = a: n points out of the object, i.e. INTO the pad's
-                n_out, f_pad, x = -n, f, p.pos_a       # side; the pad's outward normal is -n
+            # pad = a: `normal` points away from the object, i.e. into the pad, and `force` acts on the pad.
+            # pad = b: `normal` is the pad's outward normal and the pad feels -force.
+            f = p.force
+            fx, fy, fz = f[0], f[1], f[2]
+            if fx == 0.0 and fy == 0.0 and fz == 0.0:      # near-contact sample (positive gap), carries no load
+                continue
+            if vel:
+                va, vb = p.point_velocity_a, p.point_velocity_b
+                dv = (va[0] - vb[0], va[1] - vb[1], va[2] - vb[2])
             else:
-                n_out, f_pad, x = n, -f, p.pos_b
-            dv = np.asarray(p.point_velocity_a, float) - np.asarray(p.point_velocity_b, float)
-            rows.append(np.concatenate([np.asarray(x, float), n_out, f_pad, dv, [p.int_weight, p.distance]]))
+                dv = (0.0, 0.0, 0.0)
+            rows.append((*(p.pos_a if pad_is_a else p.pos_b), *p.normal, fx, fy, fz, *dv, p.int_weight, p.distance))
+            sign.append(1.0 if pad_is_a else -1.0)
         if not rows:
             z = np.zeros((0, 3))
             return dict(pos=z, n_out=z, fn=np.zeros(0), ft=z, area=np.zeros(0), depth=np.zeros(0), slip=np.zeros(0))
-        a = np.array(rows)
+        a = np.array(rows, float)
+        s = np.array(sign)[:, None]
+        a = np.concatenate([a[:, 0:3], -s * a[:, 3:6], s * a[:, 6:9], s * a[:, 9:12], a[:, 12:14]], 1)
         R, t = _quat_to_R(np.asarray(tf.rotation, float)), np.asarray(tf.translation, float)
         pos = (a[:, 0:3] - t) @ R                       # world -> pad frame (R^T (x - t))
         n_out, f_pad, dv = a[:, 3:6] @ R, a[:, 6:9] @ R, a[:, 9:12] @ R
@@ -181,6 +202,7 @@ class TactileArray:
         CoP-velocity slip flag."""
         c = self.contacts_local()
         img = np.zeros((self.n, self.n))
+        nmap = np.zeros((2, self.n, self.n))
         feats = self._empty()
         feats["n_points"] = len(c["fn"])
         on = c["n_out"][:, 1] > 0.0 if len(c["fn"]) else np.zeros(0, bool)   # palmar hemisphere = the "gel"
@@ -210,6 +232,13 @@ class TactileArray:
             wu[bad], wv[bad] = wu_c[bad], wv_c[bad]
             norm = wu.sum(1) * wv.sum(1)
             img = np.einsum("k,kr,kc->rc", f / norm, wv, wu)
+            # GelSight-style surface-normal map: force-weighted mean tilt of the touched surface per taxel.
+            # The object's surface normal (seen from the pad) is -n_out; its u / v components are the
+            # surface gradients a photometric-stereo gel sensor reconstructs.
+            sn = -c["n_out"][on]
+            for ch, comp in enumerate((sn[:, 0], sn[:, 2])):
+                num = np.einsum("k,kr,kc->rc", f * comp / norm, wv, wu)
+                nmap[ch] = np.where(img > 1e-4, num / np.maximum(img, 1e-12), 0.0)
             F = f.sum()
             cop = np.array([(f * u).sum(), (f * v).sum()]) / F
             feats["normal"] = float(F)
@@ -219,21 +248,38 @@ class TactileArray:
             st = c["ft"][on].sum(0)
             feats["shear"] = np.array([st[0], st[2]])
             feats["shear_mag"] = float(np.linalg.norm(st))
+            feats["shear_ratio"] = feats["shear_mag"] / max(F, 1e-6)
+            feats["slip"] = feats["shear_ratio"] > self.slip_ratio
             # second moments of the raw sample distribution: line contacts are elongated
             d = np.stack([u, v], 1) - cop
             C = (f[:, None, None] * d[:, :, None] * d[:, None, :]).sum(0) / F
             ev, evec = np.linalg.eigh(C)
-            feats["elongation"] = float(np.sqrt(max(ev[1], 1e-12) / max(ev[0], 1e-12)))
+            eps = 0.3e-3 ** 2                         # ~sample spacing: a perfect line gives a finite ratio
+            feats["elongation"] = float(np.sqrt((max(ev[1], 0) + eps) / (max(ev[0], 0) + eps)))
             feats["angle_deg"] = float(np.degrees(np.arctan2(evec[1, 1], evec[0, 1])) % 180)   # 0 = across the finger
             feats["std_mm"] = np.sqrt(np.maximum(ev, 0)) * 1000                    # minor / major spread
+            mu, mv = (f * sn[:, 0]).sum() / F, (f * sn[:, 2]).sum() / F
+            feats["normal_spread_deg"] = float(np.degrees(np.arcsin(np.clip(np.sqrt(
+                (f * ((sn[:, 0] - mu) ** 2 + (sn[:, 2] - mv) ** 2)).sum() / F), 0, 1))))
+            # curvature: fit the surface slope (normal's u, v components) as a linear function of position.
+            # Cylinder of radius R: slope = offset / R across its axis; flat: 0; edge: a step (poor linear fit).
+            X = np.c_[d, np.ones(len(f))] * np.sqrt(f)[:, None]
+            Y = sn[:, [0, 2]] * np.sqrt(f)[:, None]
+            A, *_ = np.linalg.lstsq(X, Y, rcond=None)
+            k = float(np.linalg.svd(A[:2], compute_uv=False)[0])          # 1/m, largest principal curvature
+            res = Y - X @ A
+            tot = (sn[:, [0, 2]] - (f[:, None] * sn[:, [0, 2]]).sum(0) / F) * np.sqrt(f)[:, None]
+            feats["curvature_radius_mm"] = float(min(1000.0 / max(k, 1e-9), 999.0))
+            sst = float((tot ** 2).sum())
+            feats["curv_fit_r2"] = float(1 - (res ** 2).sum() / sst) if sst > 1e-8 else 0.0   # 0 = nothing to fit (flat)
             feats["gt_slip_speed"] = float((c["slip"][on] * f).sum() / F)
             if self._prev_cop is not None and dt:
                 feats["cop_speed"] = float(np.linalg.norm(cop - self._prev_cop) / dt)
-                feats["slip"] = feats["cop_speed"] > self.slip_speed
+                feats["slip"] = feats["slip"] or feats["cop_speed"] > self.slip_speed
             self._prev_cop = cop
         else:
             self._prev_cop = None
-        self.image, self.features = img, feats
+        self.image, self.normal_map, self.features = img, nmap, feats
         return img
 
     @property

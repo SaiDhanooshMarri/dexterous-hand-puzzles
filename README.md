@@ -29,6 +29,7 @@ The robot works without cameras. Everything it does comes from joint states and 
 | 7 | [Touch-only fingertip grasp](#7-touch-only-fingertip-grasp) | Done | **91.7 %** success through a shaky carry vs **0 %** for hand-tuned grasps, without ever seeing the cube |
 | 8 | [Fingertip tile slide](#8-fingertip-tile-slide) | Done | **100 %** of tiles moved one cell with fingertips only (0 knuckle or palm contacts) vs **42 %** scripted |
 | 9 | [Whole puzzle with fingertips](#9-whole-sliding-puzzle-with-fingertips) | Done | **20 of 20** new boards solved in the optimal number of moves, fingertips only (65 % without the re-centring nudge) |
+| 10 | [Fingertip touch images](#10-fingertip-touch-images) | Done (v1) | 8×8 pressure and surface-tilt images on every fingertip; tells a flat face from an edge or a marker-thin rod |
 
 ---
 
@@ -256,6 +257,40 @@ With those, it passed the baseline within 50 k steps and reached 100 % by 100 k 
 - Read the board from a camera instead of from the physics. Today the fingers work by touch alone, but the planner reads tile positions from the simulator.
 - Mount the hand back on the OpenArm.
 - Reuse the learned grasp for the Tower of Hanoi and the full-robot shape sorter.
+
+---
+
+## 10. Fingertip touch images
+
+**What.** Until now the hand's sense of touch was one force arrow per fingertip, which says how hard but not *where* or *what shape*. Real research hands use camera-based touch sensors such as GelSight and DIGIT, which see a pressure image of the contact. This sub-project gives every fingertip pad that kind of sensor in simulation.
+
+**How.** The physics engine reports each contact on the pad as hundreds of small samples, each with a position, surface normal and force; together they sum exactly to the total contact force. Each pad has a 15 × 20 mm sensing patch, measured from its mesh. Every step the samples are spread onto an 8 × 8 grid (16 × 16 optional), with a little blur standing in for the soft gel. From that the sensor produces:
+- a **pressure image** per fingertip, giving a (5, 8, 8) stack for the whole hand;
+- a **surface-tilt map**, like GelSight's normal map;
+- **features**: total force, centre of pressure, contact area, elongation and its angle, curvature radius, shear, and a slip flag.
+
+**Result** (index fingertip pressing at 2.5 N, then dragging 4 cm):
+
+| Touching | Contact area | Contact shape | Surface-tilt spread | Curvature radius |
+|---|---|---|---|---|
+| Flat box face | 121 mm² | round (elongation 1.1) | 6° | 36 mm (flat) |
+| Box edge | 69 mm² | a line across the finger (2.2) | 24° | 2.5 mm |
+| 12 mm marker | 75 mm² | a line across the finger (2.0) | 20° | 3.7 mm |
+
+A flat face and a line contact are easy to tell apart. An edge and a round marker give similar pressure images, but the tilt map separates them: a sharp step for the edge, a smooth ramp for the marker.
+
+![Fingertip touch images](media/tactile_demo.png)
+
+**Honest limits.**
+- This is a contact-geometry model, not an optical simulation of a gel. The pads are rigid, and there is no lighting, sensor noise or calibration against a real sensor.
+- The curvature reads low on round objects because of the mesh facets (3.7 mm for a 6 mm radius).
+- The slip flag matched true slip on the flat face, but missed most of it on the edge and the marker, so the true slip speed is kept as a training label instead.
+- In the fourth test, a marker laid along the finger, the fingertip rolled off it at this angle. A steeper finger did catch it, and showed the contact turned 90°.
+- Reading all five pads costs about 25 ms per control step, so tasks should attach only the fingers they use.
+
+`src/puzzles/tactile.py`, `src/puzzles/tactile_demo.py`
+
+**Next.** Use the touch images as policy input for the next tasks: writing with a marker, and two hands wiping a surface with a duster.
 
 ---
 

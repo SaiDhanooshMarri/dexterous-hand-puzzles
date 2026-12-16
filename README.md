@@ -31,6 +31,7 @@ The robot works without cameras. Everything it does comes from joint states and 
 | 9 | [Whole puzzle with fingertips](#9-whole-sliding-puzzle-with-fingertips) | Done | **20 of 20** new boards solved in the optimal number of moves, fingertips only (65 % without the re-centring nudge) |
 | 10 | [Fingertip touch images](#10-fingertip-touch-images) | Done (v1) | 8×8 pressure and surface-tilt images on every fingertip; tells a flat face from an edge or a marker-thin rod |
 | 11 | [Typing an e-mail on a laptop](#11-typing-an-e-mail-on-a-laptop) | Done (v1) | Keys found by camera (41/41, 0.5 mm error); the e-mail typed **exactly in 6 of 7 runs**, fingertips only |
+| 12 | [Whiteboard: erase and rewrite](#12-whiteboard-erase-and-rewrite) | Done (v1) | One hand erases "HELLO" (**90 %**), the other writes "ROBOT" (**92-95 %** of the letters, **0 breaks**) with a marker in a fingertip grip; 6 of 6 varied runs, no drops |
 
 ---
 
@@ -350,6 +351,56 @@ Fixing those took the error rate from frequent misses to 0-1 wrong characters.
 `src/puzzles/laptop_typing_env.py`, `laptop_perception.py`, `laptop_probe.py`, `render_laptop.py` · Video: [media/laptop_typing_email.mp4](media/laptop_typing_email.mp4)
 
 **Next.** Read the screen with the camera to confirm each character; Shift for capitals; a learned policy for faster typing; and a real vision-language-action model taking the instruction.
+
+---
+
+## 12. Whiteboard: erase and rewrite
+
+![Left hand erases HELLO, right hand writes ROBOT (animated preview)](media/whiteboard_write_erase.gif)
+
+**What.** A whiteboard has "HELLO" written on it. The left hand picks up a felt eraser and rubs the word off. Then the right hand picks up a marker and writes "ROBOT".
+
+**Why.** Writing and erasing are everyday tool use:
+- the tool has to sit still in the fingers while the arm moves it;
+- the contact force has to stay in a narrow band: too light and the ink skips, too hard and the grip slips;
+- two hands have to share the job.
+
+**How.**
+- **Ink you can see:** the board carries a pool of thin ink marks. A mark appears wherever the felt nib presses on the board above a force threshold, and consecutive marks join into strokes. The eraser fades the marks under its pad in proportion to pressure and rubbing distance.
+- **Letters:** each letter is a few single-stroke pen paths, written for this project (no font files).
+- **Marker grip:**
+  - a human tripod grip: thumb, index and middle fingertips, with the ring and little fingers curled away;
+  - nib force is held around 1 N by force control, and the motion follows the letter paths.
+- **Eraser grip:**
+  - thumb on one side, index and middle fingers on the other, ring and little fingertips bracing the top;
+  - pressed flat at about 2.8 N and rubbed in long back-and-forth strokes.
+
+**Result** (full sequence, 6 runs varying the word's height on the board, the right hand's start delay and the marker friction):
+
+| | Mean | Range over 6 runs |
+|---|---|---|
+| HELLO erased | 89.9 % | 89.4-89.9 % |
+| ROBOT letter path inked | 93.8 % | 91.8-94.9 % |
+| Line breaks | 0 | 0 in every run |
+| Ink distance from the letter path | 1.40 mm | 1.35-1.52 mm |
+| Marker dropped | never | 0 of 6 |
+| Non-fingertip contact, marker / eraser | 0.7 % / 1.5 % | marker 0-3.9 % |
+
+**What it took.**
+- The first full runs dropped the marker near the end, and knuckles touched the marker in 62 % of the held steps.
+- The cause was a marginal grip, not the left hand: the same right hand alone could succeed or fail depending only on how long it waited before starting.
+- Moving the grip 11 mm lower on the marker and changing how the index finger closes made the grip robust and fingertip-only.
+- Stronger ring and little-finger bracing cut the eraser's knuckle contact from 43 % to 1.5 %.
+
+**Honest limits.**
+- The variation runs changed the writing side only. The board, eraser and left-hand motions were the same each time, so the erase result hasn't been stress-tested yet.
+- The ink is a visual model, not a fluid simulation.
+- The hands float on compliant mounts rather than arms.
+- The controller is scripted. A PPO residual for nib force is set up but not trained yet, because the scripted force control already holds 1.01 ± 0.15 N.
+
+`src/puzzles/whiteboard_env.py`, `whiteboard_strokes.py`, `wb_probe.py`, `render_whiteboard.py` · Video: [media/whiteboard_write_erase.mp4](media/whiteboard_write_erase.mp4)
+
+**Next.** Vary the board and eraser poses, write longer sentences, add cursive joins, and have both hands work at the same time.
 
 ---
 

@@ -14,6 +14,11 @@ renders that show the assets listed below.
 | Stable-Baselines3 | Antonin Raffin et al. | MIT | https://github.com/DLR-RM/stable-baselines3 |
 | PyTorch | Meta Platforms, Inc. and contributors | BSD-3-Clause | https://github.com/pytorch/pytorch |
 | Gymnasium | Farama Foundation | MIT | https://github.com/Farama-Foundation/Gymnasium |
+| NumPy | NumPy Developers | BSD-3-Clause | https://github.com/numpy/numpy |
+| Pillow (video captions) | Jeffrey A. Clark and contributors | MIT-CMU (HPND) | https://github.com/python-pillow/Pillow |
+| imageio / imageio-ffmpeg (video writing; FFmpeg binary) | imageio contributors; FFmpeg developers | BSD-2-Clause; FFmpeg: LGPL-2.1+ | https://github.com/imageio/imageio |
+| trimesh (mesh conversion for rendering) | Michael Dawson-Haggerty | MIT | https://github.com/mikedh/trimesh |
+| psutil (RAM guard) | Giampaolo Rodola | BSD-3-Clause | https://github.com/giampaolo/psutil |
 
 **CC-BY-4.0 attribution.** The shape-sorter box and other puzzle assets were created by Meta Platforms, Inc.
 and are licensed under CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/). They are used unmodified
@@ -21,3 +26,5 @@ in simulation. Renders of them appear in `media/`.
 
 **Reference.** The binary touch representation follows the idea in "Rotating without Seeing: Towards
 In-hand Dexterity through Touch" (Yin et al., RSS 2023).
+
+**Whiteboard task references (ideas only, no code used).** Tripod / precision grasp from the human grasp taxonomies (Napier 1956; Cutkosky 1989; Feix et al. 2016); force control (Raibert and Craig 1981; Hogan 1985); grip-force slip reflex (Johansson and Westling 1984); residual RL (Johannink et al. 2019; Silver et al. 2018); PPO (Schulman et al. 2017); domain randomisation (Tobin et al. 2017); single-stroke lettering as in the Hershey vector fonts (Hershey 1967): the letter paths in `whiteboard_strokes.py` are original.

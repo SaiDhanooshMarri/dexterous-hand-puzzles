@@ -30,6 +30,7 @@ The robot works without cameras. Everything it does comes from joint states and 
 | 8 | [Fingertip tile slide](#8-fingertip-tile-slide) | Done | **100 %** of tiles moved one cell with fingertips only (0 knuckle or palm contacts) vs **42 %** scripted |
 | 9 | [Whole puzzle with fingertips](#9-whole-sliding-puzzle-with-fingertips) | Done | **20 of 20** new boards solved in the optimal number of moves, fingertips only (65 % without the re-centring nudge) |
 | 10 | [Fingertip touch images](#10-fingertip-touch-images) | Done (v1) | 8×8 pressure and surface-tilt images on every fingertip; tells a flat face from an edge or a marker-thin rod |
+| 11 | [Typing an e-mail on a laptop](#11-typing-an-e-mail-on-a-laptop) | Done (v1) | Keys found by camera (41/41, 0.5 mm error); the e-mail typed **exactly in 6 of 7 runs**, fingertips only |
 
 ---
 
@@ -291,6 +292,64 @@ A flat face and a line contact are easy to tell apart. An edge and a round marke
 `src/puzzles/tactile.py`, `src/puzzles/tactile_demo.py`
 
 **Next.** Use the touch images as policy input for the next tasks: writing with a marker, and two hands wiping a surface with a duster.
+
+---
+
+## 11. Typing an e-mail on a laptop
+
+![Two hands typing an e-mail on a laptop (animated preview)](media/laptop_typing_email.gif)
+
+**What.** Two hands sit at an open laptop and type a short e-mail from a typed instruction: `type: "hi team, robot typing test. regards"`. The text appears on the laptop screen as it's typed.
+
+**Why.** Typing is an everyday task that needs every part of the system at once:
+- **seeing** where the keys are;
+- **placing** a fingertip within a few millimetres;
+- **feeling** when a key has clicked;
+- **coordinating** two hands in a small space.
+
+**How.**
+- **The laptop:**
+  - 41 keys on spring joints with real travel. Each key registers at 1.2 mm of its 2 mm stroke, with hysteresis and debounce, like a real keyswitch.
+  - The screen shows the registered text.
+- **Perception:**
+  - A head camera looks at the keyboard. The key positions come from the image, not from the simulator: key caps are segmented, the printed letters are read, and a keyboard layout is fitted to correct misreads.
+  - Results: **41 of 41 keys found**, key-centre error **0.52-0.57 mm** (max 0.81 mm).
+  - Letters read alone are 80-85 % right; the layout fit brings this to 100 %.
+- **Typing:**
+  - Each key is assigned a finger by touch-typing zones. The hand moves above the key, presses straight down, and lifts when the fingertip force and the key travel show a click.
+  - If a key doesn't register, it retries.
+  - The two hands take turns, so they never collide.
+- **Instructions:** a small parser turns the typed command into the keystroke sequence. It's a hand-written interface, not a learned vision-language model.
+
+**Result** (7 runs, the same e-mail):
+
+| Key positions from | Fingers | Runs | Character error rate | Wrong keys | Speed |
+|---|---|---|---|---|---|
+| Camera | touch-typing zones | 3 | 0, 2.9 %, 0 (one missed "p") | 0 | about 10 WPM |
+| Camera | index fingers + thumb | 1 | 0 | 0 | about 10 WPM |
+| Simulator ground truth | touch-typing zones | 3 | 0, 0, 0 | 0 | about 10 WPM |
+
+- Every key press was made with a fingertip: **100 % of contact steps**, with no knuckle or palm presses.
+- Fingertips land 1.6-2.2 mm from the key centre on average.
+- Camera-detected keys typed as well as the ground-truth positions.
+
+**What it took.** Most failures were geometry, not control:
+- the hands were spawned rotated, so one finger jammed far off its key;
+- the low-poly key caps let fingertips sink in without pressing the key;
+- a move that was too fast made the hand lag and hit the neighbouring key;
+- a hover height that was too low pressed keys on the way in.
+
+Fixing those took the error rate from frequent misses to 0-1 wrong characters.
+
+**Honest limits.**
+- When a key doesn't register, the retry checks the keyboard's registered text, not the screen pixels.
+- The hands float on compliant mounts rather than arms.
+- There are no capital letters, and the speed is about 10 WPM.
+- The camera image is clean, and the camera's pose is known.
+
+`src/puzzles/laptop_typing_env.py`, `laptop_perception.py`, `laptop_probe.py`, `render_laptop.py` · Video: [media/laptop_typing_email.mp4](media/laptop_typing_email.mp4)
+
+**Next.** Read the screen with the camera to confirm each character; Shift for capitals; a learned policy for faster typing; and a real vision-language-action model taking the instruction.
 
 ---
 

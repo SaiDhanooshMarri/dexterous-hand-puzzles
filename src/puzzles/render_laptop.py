@@ -13,6 +13,8 @@ redrawn from the text buffer every frame: an e-mail being composed.
 from __future__ import annotations
 
 import argparse
+
+import scene_style as ss
 import json
 import os
 import sys
@@ -195,12 +197,7 @@ def build_xml(meta, lap_xy, lap_yaw, with_hands=True):
     <headlight ambient="0.30 0.30 0.30" diffuse="0.30 0.30 0.30" specular="0.05 0.05 0.05"/>
   </visual>
   <asset>
-    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.86 0.88 0.90" rgb2="0.97 0.97 0.98" width="256" height="1536"/>
-    <texture name="floor" type="2d" builtin="checker" rgb1="0.56 0.50 0.44" rgb2="0.52 0.46 0.40" width="512" height="512"/>
-    <material name="floor" texture="floor" texrepeat="10 10" reflectance="0.04"/>
-    <texture name="wood" type="2d" builtin="gradient" rgb1="0.80 0.66 0.50" rgb2="0.72 0.57 0.42" width="256" height="256"/>
-    <material name="table" texture="wood" specular="0.25" shininess="0.5"/>
-    <material name="wall" rgba="0.90 0.89 0.86 1" specular="0.05"/>
+    {ss.assets()}
     <material name="alu" rgba="0.78 0.79 0.81 1" specular="0.8" shininess="0.7"/>
     <material name="trackpad" specular="0.6" shininess="0.8"/>
     <material name="robot" specular="0.5" shininess="0.6"/>
@@ -208,15 +205,10 @@ def build_xml(meta, lap_xy, lap_yaw, with_hands=True):
     {''.join(assets)}
   </asset>
   <worldbody>
-    <light pos="0.0 -0.9 2.4" dir="0.35 0.45 -1" diffuse="0.50 0.50 0.48" castshadow="true"/>
-    <light pos="-0.4 0.9 2.2" dir="0.4 -0.4 -1" diffuse="0.28 0.28 0.30" castshadow="false"/>
-    <light pos="-0.8 0.0 1.6" dir="1 0 -0.4" diffuse="0.22 0.22 0.22" castshadow="false"/>
+    {ss.lights()}
     <camera name="head" pos="{hc['pos'][0]} {hc['pos'][1]} {hc['pos'][2]}" xyaxes="{r[0]:.6f} {r[1]:.6f} {r[2]:.6f} {u[0]:.6f} {u[1]:.6f} {u[2]:.6f}" fovy="{hc['fovy']}"/>
     <camera name="screen" pos="{sc_pos[0]:.5f} {sc_pos[1]:.5f} {sc_pos[2]:.5f}" xyaxes="{r2[0]:.6f} {r2[1]:.6f} {r2[2]:.6f} {u2[0]:.6f} {u2[1]:.6f} {u2[2]:.6f}" fovy="38"/>
-    <geom type="plane" size="5 5 0.1" material="floor"/>
-    <geom type="box" pos="1.45 0 1.5" size="0.02 3 1.5" material="wall"/>
-    <geom type="box" pos="0.45 0 {TZ - 0.02}" size="0.48 0.62 0.02" material="table"/>
-    <geom type="box" pos="0.45 0 {(TZ - 0.04) / 2}" size="0.42 0.56 {(TZ - 0.04) / 2}" rgba="0.33 0.24 0.16 1"/>
+    {ss.room(TZ, mat=False)}
     <geom type="cylinder" pos="0.50 0.33 {TZ + 0.05}" size="0.04 0.05" material="mug"/>
     <geom type="box" pos="0.42 -0.34 {TZ + 0.006}" size="0.10 0.075 0.006" euler="0 0 0.3" rgba="0.95 0.95 0.93 1"/>
     {laptop}

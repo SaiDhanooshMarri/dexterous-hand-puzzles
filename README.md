@@ -484,6 +484,7 @@ src/
     render_hand_results.py  baseline-vs-learned videos with contact colouring
     fingertip_puzzle_solver.py  whole puzzle: planner + learned fingertip draws + per-step contact check
     render_fingertip_puzzle.py  puzzle video with live board and contact panel
+    scene_style.py          shared render room: wood-grain table, plank floor, painted walls, window, shelf, plant (textures generated in code)
     bottle_pour_env.py      two-hand bottle task: particle water, cap thread, squeezable wall, touch-driven grip
     bottle_probe.py         milestone tests and full episodes for the bottle task
     render_bottle_pour.py   bottle task video and stills

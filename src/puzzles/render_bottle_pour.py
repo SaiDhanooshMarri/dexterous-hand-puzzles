@@ -15,6 +15,8 @@ from __future__ import annotations
 
 import os
 import argparse
+
+import scene_style as ss
 import json
 import sys
 from pathlib import Path
@@ -102,12 +104,7 @@ def build_xml(meta, n_drops):
     <headlight ambient="0.30 0.30 0.30" diffuse="0.32 0.32 0.32" specular="0.08 0.08 0.08"/>
   </visual>
   <asset>
-    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.86 0.88 0.90" rgb2="0.97 0.97 0.98" width="256" height="1536"/>
-    <texture name="floor" type="2d" builtin="checker" rgb1="0.56 0.50 0.44" rgb2="0.52 0.46 0.40" width="512" height="512"/>
-    <material name="floor" texture="floor" texrepeat="10 10" reflectance="0.04"/>
-    <texture name="wood" type="2d" builtin="gradient" rgb1="0.66 0.50 0.34" rgb2="0.55 0.40 0.26" width="256" height="256"/>
-    <material name="table" texture="wood" specular="0.3" shininess="0.5" reflectance="0.06"/>
-    <material name="wall" rgba="0.90 0.89 0.86 1" specular="0.05"/>
+    {ss.assets()}
     <material name="pet" rgba="0.82 0.92 1.0 0.28" specular="0.9" shininess="0.95"/>
     <material name="label" rgba="0.10 0.45 0.80 0.92" specular="0.4" shininess="0.5"/>
     <material name="cap" rgba="0.08 0.32 0.78 1" specular="0.5" shininess="0.6"/>
@@ -117,14 +114,8 @@ def build_xml(meta, n_drops):
     {''.join(assets)}
   </asset>
   <worldbody>
-    <light pos="0.0 -0.9 2.4" dir="0.35 0.45 -1" diffuse="0.55 0.55 0.53" castshadow="true"/>
-    <light pos="-0.4 0.9 2.2" dir="0.4 -0.4 -1" diffuse="0.28 0.28 0.30" castshadow="false"/>
-    <light pos="-0.8 0.0 1.4" dir="1 0 -0.2" diffuse="0.22 0.22 0.22" castshadow="false"/>
-    <geom type="plane" size="5 5 0.1" material="floor"/>
-    <geom type="box" pos="1.45 0 1.5" size="0.02 3 1.5" material="wall"/>
-    <geom type="box" pos="0.45 0 {TZ - 0.02}" size="0.48 0.62 0.02" material="table"/>
-    <geom type="box" pos="0.45 0 {(TZ - 0.04) / 2}" size="0.42 0.56 {(TZ - 0.04) / 2}" rgba="0.33 0.24 0.16 1"/>
-    <geom type="box" pos="0.62 0.24 {TZ + 0.004}" size="0.10 0.07 0.004" rgba="0.85 0.83 0.78 1"/>
+    {ss.lights()}
+    {ss.room(TZ)}
     {glass}
     {bottle}{cap}
     {drops}

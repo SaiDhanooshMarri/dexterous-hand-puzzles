@@ -14,6 +14,8 @@ Fingertip links touching the marker / eraser are tinted green, knuckle or palm l
 from __future__ import annotations
 
 import argparse
+
+import scene_style as ss
 import json
 import sys
 from pathlib import Path
@@ -137,12 +139,7 @@ def build_xml(meta, n_ink):
     <headlight ambient="0.32 0.32 0.32" diffuse="0.30 0.30 0.30" specular="0.05 0.05 0.05"/>
   </visual>
   <asset>
-    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.86 0.88 0.90" rgb2="0.97 0.97 0.98" width="256" height="1536"/>
-    <texture name="floor" type="2d" builtin="checker" rgb1="0.56 0.50 0.44" rgb2="0.52 0.46 0.40" width="512" height="512"/>
-    <material name="floor" texture="floor" texrepeat="10 10" reflectance="0.04"/>
-    <texture name="wood" type="2d" builtin="gradient" rgb1="0.62 0.45 0.30" rgb2="0.50 0.35 0.22" width="256" height="256"/>
-    <material name="table" texture="wood" specular="0.25" shininess="0.5"/>
-    <material name="wall" rgba="0.90 0.89 0.86 1" specular="0.05"/>
+    {ss.assets()}
     <material name="whiteboard" rgba="0.985 0.985 0.98 1" specular="0.9" shininess="0.95" reflectance="0.04"/>
     <material name="alu" rgba="0.74 0.76 0.79 1" specular="0.9" shininess="0.8"/>
     <material name="plastic" specular="0.5" shininess="0.6"/>
@@ -155,13 +152,8 @@ def build_xml(meta, n_ink):
     {''.join(assets)}
   </asset>
   <worldbody>
-    <light pos="0.0 -0.9 2.4" dir="0.35 0.45 -1" diffuse="0.55 0.55 0.53" castshadow="true"/>
-    <light pos="-0.4 0.9 2.2" dir="0.4 -0.4 -1" diffuse="0.28 0.28 0.30" castshadow="false"/>
-    <light pos="-0.8 0.0 1.4" dir="1 0 -0.2" diffuse="0.22 0.22 0.22" castshadow="false"/>
-    <geom type="plane" size="5 5 0.1" material="floor"/>
-    <geom type="box" pos="1.45 0 1.5" size="0.02 3 1.5" material="wall"/>
-    <geom type="box" pos="0.45 0 {TZ - 0.02}" size="0.48 0.62 0.02" material="table"/>
-    <geom type="box" pos="0.45 0 {(TZ - 0.04) / 2}" size="0.42 0.56 {(TZ - 0.04) / 2}" rgba="0.33 0.24 0.16 1"/>
+    {ss.lights()}
+    {ss.room(TZ, mat=False)}
     {board}{legs}{cup}
     {marker}{eraser}
     {''.join(bodies)}

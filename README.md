@@ -32,6 +32,7 @@ The robot works without cameras. Everything it does comes from joint states and 
 | 10 | [Fingertip touch images](#10-fingertip-touch-images) | Done (v1) | 8×8 pressure and surface-tilt images on every fingertip; tells a flat face from an edge or a marker-thin rod |
 | 11 | [Typing an e-mail on a laptop](#11-typing-an-e-mail-on-a-laptop) | Done (v1) | Keys found by camera (41/41, 0.5 mm error); the e-mail typed **exactly in 6 of 7 runs**, fingertips only |
 | 12 | [Whiteboard: erase and rewrite](#12-whiteboard-erase-and-rewrite) | Done (v1) | One hand erases "HELLO" (**90 %**), the other writes "ROBOT" (**92-95 %** of the letters, **0 breaks**) with a marker in a fingertip grip; 6 of 6 varied runs, no drops |
+| 13 | [Open a water bottle and pour a glass](#13-open-a-water-bottle-and-pour-a-glass) | Done (v1) | Cap unscrewed with a fingertip tripod, glass poured to within **2.1 points** of the target, **8 of 8** varied runs with no drop or crush; fixed weak and strong grips fail **4 of 4** |
 
 ---
 
@@ -404,6 +405,57 @@ Fixing those took the error rate from frequent misses to 0-1 wrong characters.
 
 ---
 
+## 13. Open a water bottle and pour a glass
+
+![Right hand unscrews the cap, left hand pours a glass of water (animated preview)](media/bottle_open_pour.gif)
+
+**What.** Two hands, one plastic water bottle and an empty glass. The left hand picks the bottle up with its fingertips. The right hand unscrews the cap with a thumb, index and middle finger tripod, regripping between turns, and puts the cap down on the table. The left hand then pours the glass to a target level and stands the bottle back up.
+
+**Why.** It looks simple, but grip force has to be just right:
+- too weak and the bottle slides out once it leaves the table;
+- too strong and the thin plastic wall dents and pushes the water out over the hand;
+- the right amount keeps changing as the cap twists, the bottle tilts and the water leaves.
+
+People solve this by feel, so the left hand does too.
+
+**How.**
+- **Touch-driven grip.** The left hand's grip force follows what its fingertips feel: the load they carry (force plus twisting moment), with a safety margin, raised when the contact starts to creep. It is firmer while the cap is twisted and capped at 21 N on the thumb, below the 25 N at which the wall buckles.
+- **Fingertip grasp from geometry.** A sweep of the fingertip kinematics and a small search found a C-shaped grasp: thumb pad on the near side, three fingertips round the far side, palm clear of the bottle.
+- **Cap thread.** The cap rises 3 mm per turn, with stick-slip thread friction (0.055 N m to break away, then 0.035 N m), and comes free after 1.5 turns. The twist reaches the holding hand.
+- **Water.** Physics-engine spheres were too slow and fell through the thin glass wall, so the water is my own particle model: 5 mm drops with position-based dynamics, an air-limited "glug" outflow through the neck and a Torricelli exit speed. Its weight goes back into the bottle, so the grip feels the water and the load drops as it is poured. Calibrated at 0.83 mL per drop.
+- **Squeezable wall.** Each fingertip dents the wall in proportion to its force. A dent past the buckling point is permanent and squeezes water out.
+- **Pour control.** Tilt until the first drops leave, then hold about 70 drops per second, stop early enough to allow for the water still in the air, and tilt back.
+
+**Result** (8 randomised episodes, fingertip friction 0.30-0.65, fill target 40-70 %):
+
+| | Touch-driven grip | Fixed weak grip (3.8 N thumb) | Fixed strong grip (28 N thumb) |
+|---|---|---|---|
+| Cap removed | 8 of 8 | 4 of 4 | 4 of 4 |
+| Glass filled | within 2.1 points of the target on average | 0 % (dropped on the lift) | 6-11 % |
+| Spilled | 0.8-6.6 mL | - | 280-325 mL |
+| Bottle dropped | 0 of 8 | 4 of 4 | 2 of 4 |
+| Wall crushed | 0 of 8 | 0 of 4 | 4 of 4 |
+| Contact | fingertips only | | |
+
+The video run took the cap off in 20 s, filled the glass to 62.9 % (target 60 %) and spilled 1.7 mL.
+
+**What it took.**
+- Using each finger's shear as the load signal was a runaway loop: on a curved bottle the squeeze itself looks like shear, and the targets climbed to 1000 N. A vector sum of all fingertip forces cancels the squeeze out.
+- Uncapping with the bottle standing on the table made it pivot out of the grip. Lifting it 1.5 cm first, as people do, fixed it.
+- The first version dropped slippery bottles after the pour (4 of 8 at low friction). Slowing down didn't help. The real cause was that the load estimate missed the twisting moment of a tilted bottle with water sloshing inside. Counting the moment fixed all 8.
+
+**Honest limits.**
+- SuperDex's soft contacts creep under a steady load, so fingertip static friction is added as a force-limited spring. If the load needs more than friction allows, the bottle really slides.
+- The cap is lightly closed with no tamper ring. A sealed bottle needs about 1 N m, more than these fingertips can apply.
+- The water is a particle model, not a full fluid solver, and the dent-to-water coupling runs one way only.
+- The hands float on compliant mounts, and the controller is a scripted reflex. A PPO residual isn't trained yet, because one episode costs about 3 minutes of CPU.
+
+`src/puzzles/bottle_pour_env.py`, `bottle_probe.py`, `bottle_grasp_design.py`, `bottle_sphere_bench.py`, `render_bottle_pour.py` · Video: [media/bottle_open_pour.mp4](media/bottle_open_pour.mp4)
+
+**Next.** A sealed cap with a tamper ring, a soft bottle simulated as a shell, and a learned residual on top of the reflex once episodes run faster.
+
+---
+
 ## Repository layout
 
 ```
@@ -432,6 +484,9 @@ src/
     render_hand_results.py  baseline-vs-learned videos with contact colouring
     fingertip_puzzle_solver.py  whole puzzle: planner + learned fingertip draws + per-step contact check
     render_fingertip_puzzle.py  puzzle video with live board and contact panel
+    bottle_pour_env.py      two-hand bottle task: particle water, cap thread, squeezable wall, touch-driven grip
+    bottle_probe.py         milestone tests and full episodes for the bottle task
+    render_bottle_pour.py   bottle task video and stills
     runs/insert/best/       trained insertion policy (SB3 zip + VecNormalize stats)
     runs/grasp/best/        trained grasp policy
     runs/fingertip_slide/best/  trained tile-slide policy
@@ -469,5 +524,13 @@ This repository contains only original code, results and renders. Robot models, 
 - **Shape-sorter box** and other puzzle assets: Meta Platforms, CC-BY-4.0. The renders in `media/` show these assets.
 - **MuJoCo** (rendering): Google DeepMind, Apache-2.0
 - **Stable-Baselines3** (MIT), **PyTorch** (BSD-3), **Gymnasium** (MIT)
+- **SciPy** (BSD-3) for the water's neighbour search
+
+### Credits and concepts used
+All code is original. Ideas from others used in the bottle task (section 13):
+- Precision and tripod grasp types: Napier 1956, Cutkosky 1989, Feix et al. 2016.
+- Grip force scaled to the load with a safety margin, raised on slip, and anticipatory grip force: Johansson and Westling 1984, Flanagan and Wing 1997.
+- Position-based dynamics: Mueller et al. 2007. XSPH velocity smoothing: Monaghan 1989. Torricelli's law for the outflow speed.
+- Stick-slip friction as a saturated spring with a dragged anchor: Dahl 1968.
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The original code here is under the [MIT License](LICENSE).

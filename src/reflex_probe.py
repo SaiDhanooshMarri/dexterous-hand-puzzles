@@ -4,7 +4,7 @@ Grasp at normal strength 3.0, then after the squeeze switch to a test strength, 
 import os
 import sys
 
-os.environ.setdefault("SUPERDEX_ASSETS_PATH", r"D:\superdex\project_superdex\assets")
+os.environ.setdefault("SUPERDEX_ASSETS_PATH", os.path.abspath(os.path.join(__file__, "../../../superdex/project_superdex/assets")))
 import numpy as np
 import superdex.physics as sdp
 

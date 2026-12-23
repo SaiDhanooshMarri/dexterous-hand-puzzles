@@ -4,7 +4,7 @@ Shows the full two-arm robot with both five-finger hands (81 meshes), the cube,
 the table, the hand's path, and plots for the grasp command, cube height,
 right-arm joints and a few finger joints. Scrub the timeline, rotate, zoom.
 
-Usage (SuperDex venv, from D:\\learn\\arm-vla):
+Usage (from this folder, with the SuperDex environment):
   python replay_openarm.py                  # open episode 0 in the Rerun viewer
   python replay_openarm.py --episode 7
   python replay_openarm.py --all --save     # write replays_openarm/*.rrd
@@ -16,7 +16,7 @@ import argparse
 import os
 from pathlib import Path
 
-os.environ.setdefault("SUPERDEX_ASSETS_PATH", r"D:\superdex\project_superdex\assets")
+os.environ.setdefault("SUPERDEX_ASSETS_PATH", os.path.abspath(os.path.join(__file__, "../../../superdex/project_superdex/assets")))
 
 import numpy as np  # noqa: E402
 import rerun as rr  # noqa: E402

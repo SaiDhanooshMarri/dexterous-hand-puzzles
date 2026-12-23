@@ -1,0 +1,1115 @@
+{
+ "source": "console log of reflex_grasp.py --per-material 6",
+ "note": "placed = cube within 4 cm of the goal and never dropped; missed = not dropped but outside 4 cm. The log ends after 106 of the 108 planned episodes: foam, seed 1005, has no strong and no reflex result.",
+ "summary": {
+  "gentle": {
+   "steel": {
+    "placed": 0,
+    "dropped": 6,
+    "missed": 0,
+    "episodes": 6,
+    "mean_force_N": 6.6
+   },
+   "glass": {
+    "placed": 0,
+    "dropped": 6,
+    "missed": 0,
+    "episodes": 6,
+    "mean_force_N": 6.2
+   },
+   "plastic": {
+    "placed": 0,
+    "dropped": 6,
+    "missed": 0,
+    "episodes": 6,
+    "mean_force_N": 7.1
+   },
+   "wood": {
+    "placed": 0,
+    "dropped": 6,
+    "missed": 0,
+    "episodes": 6,
+    "mean_force_N": 7.2
+   },
+   "rubber": {
+    "placed": 6,
+    "dropped": 0,
+    "missed": 0,
+    "episodes": 6,
+    "mean_force_N": 12.7
+   },
+   "foam": {
+    "placed": 6,
+    "dropped": 0,
+    "missed": 0,
+    "episodes": 6,
+    "mean_force_N": 7.3
+   },
+   "all": {
+    "placed": 12,
+    "dropped": 24,
+    "missed": 0,
+    "episodes": 36,
+    "mean_force_N": 7.8
+   }
+  },
+  "strong": {
+   "steel": {
+    "placed": 6,
+    "dropped": 0,
+    "missed": 0,
+    "episodes": 6,
+    "mean_force_N": 86.3
+   },
+   "glass": {
+    "placed": 6,
+    "dropped": 0,
+    "missed": 0,
+    "episodes": 6,
+    "mean_force_N": 85.7
+   },
+   "plastic": {
+    "placed": 6,
+    "dropped": 0,
+    "missed": 0,
+    "episodes": 6,
+    "mean_force_N": 90.7
+   },
+   "wood": {
+    "placed": 6,
+    "dropped": 0,
+    "missed": 0,
+    "episodes": 6,
+    "mean_force_N": 93.4
+   },
+   "rubber": {
+    "placed": 1,
+    "dropped": 0,
+    "missed": 5,
+    "episodes": 6,
+    "mean_force_N": 18.7
+   },
+   "foam": {
+    "placed": 0,
+    "dropped": 0,
+    "missed": 5,
+    "episodes": 5,
+    "mean_force_N": 31.5
+   },
+   "all": {
+    "placed": 25,
+    "dropped": 0,
+    "missed": 10,
+    "episodes": 35,
+    "mean_force_N": 68.8
+   }
+  },
+  "reflex": {
+   "steel": {
+    "placed": 6,
+    "dropped": 0,
+    "missed": 0,
+    "episodes": 6,
+    "mean_force_N": 83.7
+   },
+   "glass": {
+    "placed": 6,
+    "dropped": 0,
+    "missed": 0,
+    "episodes": 6,
+    "mean_force_N": 87.4
+   },
+   "plastic": {
+    "placed": 6,
+    "dropped": 0,
+    "missed": 0,
+    "episodes": 6,
+    "mean_force_N": 96.0
+   },
+   "wood": {
+    "placed": 6,
+    "dropped": 0,
+    "missed": 0,
+    "episodes": 6,
+    "mean_force_N": 78.7
+   },
+   "rubber": {
+    "placed": 0,
+    "dropped": 0,
+    "missed": 6,
+    "episodes": 6,
+    "mean_force_N": 16.4
+   },
+   "foam": {
+    "placed": 1,
+    "dropped": 0,
+    "missed": 4,
+    "episodes": 5,
+    "mean_force_N": 25.3
+   },
+   "all": {
+    "placed": 25,
+    "dropped": 0,
+    "missed": 10,
+    "episodes": 35,
+    "mean_force_N": 65.7
+   }
+  }
+ },
+ "episodes": [
+  {
+   "material": "steel",
+   "hand": "gentle",
+   "seed": 1000,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 6.6,
+   "tightenings": 0
+  },
+  {
+   "material": "steel",
+   "hand": "strong",
+   "seed": 1000,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 86.3,
+   "tightenings": 0
+  },
+  {
+   "material": "steel",
+   "hand": "reflex",
+   "seed": 1000,
+   "outcome": "placed",
+   "mean_grip": 1.39,
+   "mean_force_N": 83.6,
+   "tightenings": 7
+  },
+  {
+   "material": "steel",
+   "hand": "gentle",
+   "seed": 1001,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 6.6,
+   "tightenings": 0
+  },
+  {
+   "material": "steel",
+   "hand": "reflex",
+   "seed": 1001,
+   "outcome": "placed",
+   "mean_grip": 1.39,
+   "mean_force_N": 83.8,
+   "tightenings": 7
+  },
+  {
+   "material": "steel",
+   "hand": "strong",
+   "seed": 1001,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 86.5,
+   "tightenings": 0
+  },
+  {
+   "material": "steel",
+   "hand": "gentle",
+   "seed": 1002,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 6.4,
+   "tightenings": 0
+  },
+  {
+   "material": "steel",
+   "hand": "strong",
+   "seed": 1002,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 86.5,
+   "tightenings": 0
+  },
+  {
+   "material": "steel",
+   "hand": "reflex",
+   "seed": 1002,
+   "outcome": "placed",
+   "mean_grip": 1.39,
+   "mean_force_N": 83.7,
+   "tightenings": 7
+  },
+  {
+   "material": "steel",
+   "hand": "gentle",
+   "seed": 1003,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 6.5,
+   "tightenings": 0
+  },
+  {
+   "material": "steel",
+   "hand": "reflex",
+   "seed": 1003,
+   "outcome": "placed",
+   "mean_grip": 1.39,
+   "mean_force_N": 83.6,
+   "tightenings": 7
+  },
+  {
+   "material": "steel",
+   "hand": "strong",
+   "seed": 1003,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 86.3,
+   "tightenings": 0
+  },
+  {
+   "material": "steel",
+   "hand": "gentle",
+   "seed": 1004,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 6.6,
+   "tightenings": 0
+  },
+  {
+   "material": "steel",
+   "hand": "strong",
+   "seed": 1004,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 86.1,
+   "tightenings": 0
+  },
+  {
+   "material": "steel",
+   "hand": "reflex",
+   "seed": 1004,
+   "outcome": "placed",
+   "mean_grip": 1.39,
+   "mean_force_N": 83.7,
+   "tightenings": 7
+  },
+  {
+   "material": "steel",
+   "hand": "gentle",
+   "seed": 1005,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 6.6,
+   "tightenings": 0
+  },
+  {
+   "material": "steel",
+   "hand": "reflex",
+   "seed": 1005,
+   "outcome": "placed",
+   "mean_grip": 1.39,
+   "mean_force_N": 83.7,
+   "tightenings": 7
+  },
+  {
+   "material": "steel",
+   "hand": "strong",
+   "seed": 1005,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 86.3,
+   "tightenings": 0
+  },
+  {
+   "material": "glass",
+   "hand": "gentle",
+   "seed": 1000,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 6.2,
+   "tightenings": 0
+  },
+  {
+   "material": "glass",
+   "hand": "strong",
+   "seed": 1000,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 85.8,
+   "tightenings": 0
+  },
+  {
+   "material": "glass",
+   "hand": "gentle",
+   "seed": 1001,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 6.2,
+   "tightenings": 0
+  },
+  {
+   "material": "glass",
+   "hand": "reflex",
+   "seed": 1000,
+   "outcome": "placed",
+   "mean_grip": 1.39,
+   "mean_force_N": 86.4,
+   "tightenings": 7
+  },
+  {
+   "material": "glass",
+   "hand": "reflex",
+   "seed": 1001,
+   "outcome": "placed",
+   "mean_grip": 1.39,
+   "mean_force_N": 86.1,
+   "tightenings": 7
+  },
+  {
+   "material": "glass",
+   "hand": "strong",
+   "seed": 1001,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 85.8,
+   "tightenings": 0
+  },
+  {
+   "material": "glass",
+   "hand": "gentle",
+   "seed": 1002,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 6.2,
+   "tightenings": 0
+  },
+  {
+   "material": "glass",
+   "hand": "strong",
+   "seed": 1002,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 85.8,
+   "tightenings": 0
+  },
+  {
+   "material": "glass",
+   "hand": "gentle",
+   "seed": 1003,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 6.2,
+   "tightenings": 0
+  },
+  {
+   "material": "glass",
+   "hand": "reflex",
+   "seed": 1002,
+   "outcome": "placed",
+   "mean_grip": 1.39,
+   "mean_force_N": 87.9,
+   "tightenings": 7
+  },
+  {
+   "material": "glass",
+   "hand": "reflex",
+   "seed": 1003,
+   "outcome": "placed",
+   "mean_grip": 1.39,
+   "mean_force_N": 92.5,
+   "tightenings": 7
+  },
+  {
+   "material": "glass",
+   "hand": "strong",
+   "seed": 1003,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 85.2,
+   "tightenings": 0
+  },
+  {
+   "material": "glass",
+   "hand": "gentle",
+   "seed": 1004,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 6.2,
+   "tightenings": 0
+  },
+  {
+   "material": "glass",
+   "hand": "strong",
+   "seed": 1004,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 85.3,
+   "tightenings": 0
+  },
+  {
+   "material": "glass",
+   "hand": "gentle",
+   "seed": 1005,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 6.2,
+   "tightenings": 0
+  },
+  {
+   "material": "glass",
+   "hand": "reflex",
+   "seed": 1004,
+   "outcome": "placed",
+   "mean_grip": 1.39,
+   "mean_force_N": 84.8,
+   "tightenings": 7
+  },
+  {
+   "material": "glass",
+   "hand": "reflex",
+   "seed": 1005,
+   "outcome": "placed",
+   "mean_grip": 1.39,
+   "mean_force_N": 86.4,
+   "tightenings": 7
+  },
+  {
+   "material": "glass",
+   "hand": "strong",
+   "seed": 1005,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 86.2,
+   "tightenings": 0
+  },
+  {
+   "material": "plastic",
+   "hand": "gentle",
+   "seed": 1000,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 7.1,
+   "tightenings": 0
+  },
+  {
+   "material": "plastic",
+   "hand": "strong",
+   "seed": 1000,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 90.4,
+   "tightenings": 0
+  },
+  {
+   "material": "plastic",
+   "hand": "gentle",
+   "seed": 1001,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 7.0,
+   "tightenings": 0
+  },
+  {
+   "material": "plastic",
+   "hand": "reflex",
+   "seed": 1000,
+   "outcome": "placed",
+   "mean_grip": 1.39,
+   "mean_force_N": 97.8,
+   "tightenings": 7
+  },
+  {
+   "material": "plastic",
+   "hand": "reflex",
+   "seed": 1001,
+   "outcome": "placed",
+   "mean_grip": 1.38,
+   "mean_force_N": 94.2,
+   "tightenings": 7
+  },
+  {
+   "material": "plastic",
+   "hand": "strong",
+   "seed": 1001,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 91.1,
+   "tightenings": 0
+  },
+  {
+   "material": "plastic",
+   "hand": "gentle",
+   "seed": 1002,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 7.1,
+   "tightenings": 0
+  },
+  {
+   "material": "plastic",
+   "hand": "strong",
+   "seed": 1002,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 90.6,
+   "tightenings": 0
+  },
+  {
+   "material": "plastic",
+   "hand": "gentle",
+   "seed": 1003,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 7.1,
+   "tightenings": 0
+  },
+  {
+   "material": "plastic",
+   "hand": "reflex",
+   "seed": 1002,
+   "outcome": "placed",
+   "mean_grip": 1.39,
+   "mean_force_N": 98.3,
+   "tightenings": 7
+  },
+  {
+   "material": "plastic",
+   "hand": "reflex",
+   "seed": 1003,
+   "outcome": "placed",
+   "mean_grip": 1.39,
+   "mean_force_N": 97.9,
+   "tightenings": 7
+  },
+  {
+   "material": "plastic",
+   "hand": "strong",
+   "seed": 1003,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 90.5,
+   "tightenings": 0
+  },
+  {
+   "material": "plastic",
+   "hand": "gentle",
+   "seed": 1004,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 7.2,
+   "tightenings": 0
+  },
+  {
+   "material": "plastic",
+   "hand": "strong",
+   "seed": 1004,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 90.2,
+   "tightenings": 0
+  },
+  {
+   "material": "plastic",
+   "hand": "gentle",
+   "seed": 1005,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 7.2,
+   "tightenings": 0
+  },
+  {
+   "material": "plastic",
+   "hand": "reflex",
+   "seed": 1004,
+   "outcome": "placed",
+   "mean_grip": 1.39,
+   "mean_force_N": 95.6,
+   "tightenings": 7
+  },
+  {
+   "material": "plastic",
+   "hand": "reflex",
+   "seed": 1005,
+   "outcome": "placed",
+   "mean_grip": 1.38,
+   "mean_force_N": 92.0,
+   "tightenings": 7
+  },
+  {
+   "material": "plastic",
+   "hand": "strong",
+   "seed": 1005,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 91.4,
+   "tightenings": 0
+  },
+  {
+   "material": "wood",
+   "hand": "gentle",
+   "seed": 1000,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 7.0,
+   "tightenings": 0
+  },
+  {
+   "material": "wood",
+   "hand": "strong",
+   "seed": 1000,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 93.5,
+   "tightenings": 0
+  },
+  {
+   "material": "wood",
+   "hand": "reflex",
+   "seed": 1000,
+   "outcome": "placed",
+   "mean_grip": 1.35,
+   "mean_force_N": 79.2,
+   "tightenings": 7
+  },
+  {
+   "material": "wood",
+   "hand": "gentle",
+   "seed": 1001,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 7.2,
+   "tightenings": 0
+  },
+  {
+   "material": "wood",
+   "hand": "reflex",
+   "seed": 1001,
+   "outcome": "placed",
+   "mean_grip": 1.36,
+   "mean_force_N": 79.7,
+   "tightenings": 7
+  },
+  {
+   "material": "wood",
+   "hand": "strong",
+   "seed": 1001,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 92.7,
+   "tightenings": 0
+  },
+  {
+   "material": "wood",
+   "hand": "gentle",
+   "seed": 1002,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 7.2,
+   "tightenings": 0
+  },
+  {
+   "material": "wood",
+   "hand": "strong",
+   "seed": 1002,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 93.4,
+   "tightenings": 0
+  },
+  {
+   "material": "wood",
+   "hand": "reflex",
+   "seed": 1002,
+   "outcome": "placed",
+   "mean_grip": 1.35,
+   "mean_force_N": 79.5,
+   "tightenings": 7
+  },
+  {
+   "material": "wood",
+   "hand": "gentle",
+   "seed": 1003,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 7.2,
+   "tightenings": 0
+  },
+  {
+   "material": "wood",
+   "hand": "reflex",
+   "seed": 1003,
+   "outcome": "placed",
+   "mean_grip": 1.35,
+   "mean_force_N": 79.5,
+   "tightenings": 7
+  },
+  {
+   "material": "wood",
+   "hand": "strong",
+   "seed": 1003,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 93.5,
+   "tightenings": 0
+  },
+  {
+   "material": "wood",
+   "hand": "gentle",
+   "seed": 1004,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 7.4,
+   "tightenings": 0
+  },
+  {
+   "material": "wood",
+   "hand": "strong",
+   "seed": 1004,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 93.4,
+   "tightenings": 0
+  },
+  {
+   "material": "wood",
+   "hand": "reflex",
+   "seed": 1004,
+   "outcome": "placed",
+   "mean_grip": 1.35,
+   "mean_force_N": 79.2,
+   "tightenings": 7
+  },
+  {
+   "material": "wood",
+   "hand": "gentle",
+   "seed": 1005,
+   "outcome": "dropped",
+   "mean_grip": 0.85,
+   "mean_force_N": 7.4,
+   "tightenings": 0
+  },
+  {
+   "material": "wood",
+   "hand": "reflex",
+   "seed": 1005,
+   "outcome": "placed",
+   "mean_grip": 1.35,
+   "mean_force_N": 75.0,
+   "tightenings": 7
+  },
+  {
+   "material": "wood",
+   "hand": "strong",
+   "seed": 1005,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 93.7,
+   "tightenings": 0
+  },
+  {
+   "material": "rubber",
+   "hand": "gentle",
+   "seed": 1000,
+   "outcome": "placed",
+   "mean_grip": 0.85,
+   "mean_force_N": 12.7,
+   "tightenings": 0
+  },
+  {
+   "material": "rubber",
+   "hand": "strong",
+   "seed": 1000,
+   "outcome": "missed",
+   "mean_grip": 1.4,
+   "mean_force_N": 18.8,
+   "tightenings": 0
+  },
+  {
+   "material": "rubber",
+   "hand": "reflex",
+   "seed": 1000,
+   "outcome": "missed",
+   "mean_grip": 1.39,
+   "mean_force_N": 16.2,
+   "tightenings": 7
+  },
+  {
+   "material": "rubber",
+   "hand": "gentle",
+   "seed": 1001,
+   "outcome": "placed",
+   "mean_grip": 0.85,
+   "mean_force_N": 12.7,
+   "tightenings": 0
+  },
+  {
+   "material": "rubber",
+   "hand": "reflex",
+   "seed": 1001,
+   "outcome": "missed",
+   "mean_grip": 1.39,
+   "mean_force_N": 15.4,
+   "tightenings": 7
+  },
+  {
+   "material": "rubber",
+   "hand": "strong",
+   "seed": 1001,
+   "outcome": "placed",
+   "mean_grip": 1.4,
+   "mean_force_N": 19.0,
+   "tightenings": 0
+  },
+  {
+   "material": "rubber",
+   "hand": "gentle",
+   "seed": 1002,
+   "outcome": "placed",
+   "mean_grip": 0.85,
+   "mean_force_N": 12.6,
+   "tightenings": 0
+  },
+  {
+   "material": "rubber",
+   "hand": "strong",
+   "seed": 1002,
+   "outcome": "missed",
+   "mean_grip": 1.4,
+   "mean_force_N": 18.0,
+   "tightenings": 0
+  },
+  {
+   "material": "rubber",
+   "hand": "reflex",
+   "seed": 1002,
+   "outcome": "missed",
+   "mean_grip": 1.39,
+   "mean_force_N": 16.9,
+   "tightenings": 7
+  },
+  {
+   "material": "rubber",
+   "hand": "gentle",
+   "seed": 1003,
+   "outcome": "placed",
+   "mean_grip": 0.85,
+   "mean_force_N": 12.7,
+   "tightenings": 0
+  },
+  {
+   "material": "rubber",
+   "hand": "reflex",
+   "seed": 1003,
+   "outcome": "missed",
+   "mean_grip": 1.39,
+   "mean_force_N": 16.5,
+   "tightenings": 7
+  },
+  {
+   "material": "rubber",
+   "hand": "strong",
+   "seed": 1003,
+   "outcome": "missed",
+   "mean_grip": 1.4,
+   "mean_force_N": 18.5,
+   "tightenings": 0
+  },
+  {
+   "material": "rubber",
+   "hand": "gentle",
+   "seed": 1004,
+   "outcome": "placed",
+   "mean_grip": 0.85,
+   "mean_force_N": 12.7,
+   "tightenings": 0
+  },
+  {
+   "material": "rubber",
+   "hand": "strong",
+   "seed": 1004,
+   "outcome": "missed",
+   "mean_grip": 1.4,
+   "mean_force_N": 19.4,
+   "tightenings": 0
+  },
+  {
+   "material": "rubber",
+   "hand": "gentle",
+   "seed": 1005,
+   "outcome": "placed",
+   "mean_grip": 0.85,
+   "mean_force_N": 12.6,
+   "tightenings": 0
+  },
+  {
+   "material": "rubber",
+   "hand": "reflex",
+   "seed": 1004,
+   "outcome": "missed",
+   "mean_grip": 1.39,
+   "mean_force_N": 15.9,
+   "tightenings": 7
+  },
+  {
+   "material": "rubber",
+   "hand": "reflex",
+   "seed": 1005,
+   "outcome": "missed",
+   "mean_grip": 1.39,
+   "mean_force_N": 17.3,
+   "tightenings": 7
+  },
+  {
+   "material": "rubber",
+   "hand": "strong",
+   "seed": 1005,
+   "outcome": "missed",
+   "mean_grip": 1.4,
+   "mean_force_N": 18.6,
+   "tightenings": 0
+  },
+  {
+   "material": "foam",
+   "hand": "gentle",
+   "seed": 1000,
+   "outcome": "placed",
+   "mean_grip": 0.85,
+   "mean_force_N": 7.3,
+   "tightenings": 0
+  },
+  {
+   "material": "foam",
+   "hand": "strong",
+   "seed": 1000,
+   "outcome": "missed",
+   "mean_grip": 1.4,
+   "mean_force_N": 30.7,
+   "tightenings": 0
+  },
+  {
+   "material": "foam",
+   "hand": "gentle",
+   "seed": 1001,
+   "outcome": "placed",
+   "mean_grip": 0.85,
+   "mean_force_N": 7.2,
+   "tightenings": 0
+  },
+  {
+   "material": "foam",
+   "hand": "reflex",
+   "seed": 1000,
+   "outcome": "missed",
+   "mean_grip": 1.39,
+   "mean_force_N": 24.0,
+   "tightenings": 7
+  },
+  {
+   "material": "foam",
+   "hand": "reflex",
+   "seed": 1001,
+   "outcome": "placed",
+   "mean_grip": 1.39,
+   "mean_force_N": 25.6,
+   "tightenings": 7
+  },
+  {
+   "material": "foam",
+   "hand": "strong",
+   "seed": 1001,
+   "outcome": "missed",
+   "mean_grip": 1.4,
+   "mean_force_N": 28.9,
+   "tightenings": 0
+  },
+  {
+   "material": "foam",
+   "hand": "gentle",
+   "seed": 1002,
+   "outcome": "placed",
+   "mean_grip": 0.85,
+   "mean_force_N": 7.3,
+   "tightenings": 0
+  },
+  {
+   "material": "foam",
+   "hand": "strong",
+   "seed": 1002,
+   "outcome": "missed",
+   "mean_grip": 1.4,
+   "mean_force_N": 26.0,
+   "tightenings": 0
+  },
+  {
+   "material": "foam",
+   "hand": "gentle",
+   "seed": 1003,
+   "outcome": "placed",
+   "mean_grip": 0.85,
+   "mean_force_N": 7.3,
+   "tightenings": 0
+  },
+  {
+   "material": "foam",
+   "hand": "reflex",
+   "seed": 1002,
+   "outcome": "missed",
+   "mean_grip": 1.39,
+   "mean_force_N": 22.6,
+   "tightenings": 7
+  },
+  {
+   "material": "foam",
+   "hand": "reflex",
+   "seed": 1003,
+   "outcome": "missed",
+   "mean_grip": 1.39,
+   "mean_force_N": 28.6,
+   "tightenings": 7
+  },
+  {
+   "material": "foam",
+   "hand": "strong",
+   "seed": 1003,
+   "outcome": "missed",
+   "mean_grip": 1.4,
+   "mean_force_N": 46.8,
+   "tightenings": 0
+  },
+  {
+   "material": "foam",
+   "hand": "gentle",
+   "seed": 1004,
+   "outcome": "placed",
+   "mean_grip": 0.85,
+   "mean_force_N": 7.4,
+   "tightenings": 0
+  },
+  {
+   "material": "foam",
+   "hand": "strong",
+   "seed": 1004,
+   "outcome": "missed",
+   "mean_grip": 1.4,
+   "mean_force_N": 25.2,
+   "tightenings": 0
+  },
+  {
+   "material": "foam",
+   "hand": "gentle",
+   "seed": 1005,
+   "outcome": "placed",
+   "mean_grip": 0.85,
+   "mean_force_N": 7.4,
+   "tightenings": 0
+  },
+  {
+   "material": "foam",
+   "hand": "reflex",
+   "seed": 1004,
+   "outcome": "missed",
+   "mean_grip": 1.39,
+   "mean_force_N": 25.9,
+   "tightenings": 7
+  }
+ ]
+}

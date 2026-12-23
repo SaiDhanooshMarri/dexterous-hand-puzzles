@@ -4,14 +4,14 @@
 
 ![Shape sorter: blind push vs. spiral search vs. learned touch policy](media/shape_sorter_cross_3_methods.png)
 
-The robot works without cameras. Everything it does comes from joint states and fingertip contact forces, the same signals a real hand with tactile pads would have. The project grows one skill at a time: grasping, then touch, then contact-rich insertion, then multi-step puzzles that need planning on top of manipulation.
+The learned policies work without cameras: they use only joint states and fingertip contact forces, the same signals a real hand with tactile pads would have. The laptop task (section 11) adds a head camera to find the keys, and the scripted puzzle and tool tasks also read some object positions from the simulator, as each section says. The project grows one skill at a time: grasping, then touch, then contact-rich insertion, then multi-step puzzles that need planning on top of manipulation.
 
 | | |
 |---|---|
 | **Robot** | OpenArm v2.0 (2 × 7-DoF arms) + Wuji Hand 2 (20-DoF, 5 fingers) |
-| **Simulator** | [SuperDex](https://github.com/facebookresearch/superdex) physics (Meta), MuJoCo for rendering |
+| **Simulator** | [SuperDex](https://github.com/facebookresearch/project_superdex) physics (Meta), MuJoCo for rendering |
 | **Learning** | PPO (Stable-Baselines3), GRU / MLP classifiers (PyTorch) |
-| **Sensing** | Fingertip and palm contact forces, joint positions. No vision. |
+| **Sensing** | Fingertip and palm contact forces, joint positions. A head camera in the laptop task only. |
 | **Hardware used** | One laptop: i7-11800H, RTX 3070 Laptop 8 GB, 16 GB RAM |
 
 ---
@@ -22,12 +22,12 @@ The robot works without cameras. Everything it does comes from joint states and 
 |---|-------------|--------|-----------------|
 | 1 | [Pick and place](#1-pick-and-place) | Done | 50 / 50 scripted demos with a 1-number grasp synergy for 20 finger joints |
 | 2 | [Touch sensing](#2-touch-sensing-material-and-slip) | Done | Material ID from a squeeze: **85 %** over 6 materials. Slip detector: **F1 0.90** |
-| 3 | [Reflex grasp](#3-reflex-grasp) | Done (parked) | Slip-triggered tightening carried a steel cube the gentle grasp dropped |
-| 4 | [Shape sorter: touch-guided insertion](#4-shape-sorter-touch-guided-insertion) | Done | **100 %** insertion success with a PPO policy at **~2 N** contact force |
+| 3 | [Reflex grasp](#3-reflex-grasp) | Done (parked) | Placed 25 of 35 cubes against 12 of 36 for a gentle grip, but no better than always squeezing hard (25 of 35); both fail on rubber and foam |
+| 4 | [Shape sorter: touch-guided insertion](#4-shape-sorter-touch-guided-insertion) | Done | PPO policy inserted the piece in **120 of 120** new starts at **1.5-2.8 N**; spiral search managed 73 %, a blind push 52 % |
 | 5 | [Tower of Hanoi](#5-tower-of-hanoi) | In progress | Planner + self-checking execution; best run so far completes 3 of 7 moves |
 | 6 | [Sliding-tile puzzle](#6-sliding-tile-puzzle) | Scripted baseline done | Solved a 10-move board end-to-end by fist-pushing; superseded by 9 |
-| 7 | [Touch-only fingertip grasp](#7-touch-only-fingertip-grasp) | Done | **91.7 %** success through a shaky carry vs **0 %** for hand-tuned grasps, without ever seeing the cube |
-| 8 | [Fingertip tile slide](#8-fingertip-tile-slide) | Done | **100 %** of tiles moved one cell with fingertips only (0 knuckle or palm contacts) vs **42 %** scripted |
+| 7 | [Touch-only fingertip grasp](#7-touch-only-fingertip-grasp) | Done | **31 of 40** new test episodes (77.5 %) through a shaky carry vs **0** for hand-tuned grasps, without ever seeing the cube |
+| 8 | [Fingertip tile slide](#8-fingertip-tile-slide) | Done | **100 %** of tiles moved one cell with fingertips only (0 knuckle or palm contacts) vs **37.5 %** scripted |
 | 9 | [Whole puzzle with fingertips](#9-whole-sliding-puzzle-with-fingertips) | Done | **20 of 20** new boards solved in the optimal number of moves, fingertips only (65 % without the re-centring nudge) |
 | 10 | [Fingertip touch images](#10-fingertip-touch-images) | Done (v1) | 8×8 pressure and surface-tilt images on every fingertip; tells a flat face from an edge or a marker-thin rod |
 | 11 | [Typing an e-mail on a laptop](#11-typing-an-e-mail-on-a-laptop) | Done (v1) | Keys found by camera (41/41, 0.5 mm error); the e-mail typed **exactly in 6 of 7 runs**, fingertips only |
@@ -42,7 +42,7 @@ The robot works without cameras. Everything it does comes from joint states and 
 
 **Why.** Every later task needs a reliable grasp and a clean arm controller. SuperDex ships no controller for this arm–hand combination, so the joint gains and the synergy were tuned by hand.
 
-**Result.** 50 / 50 successful demonstrations, recorded as joint and object trajectories (`data_openarm/`, kept out of git) for later imitation learning.
+**Result.** 50 / 50 successful demonstrations (`results/pick_place.json`), recorded as joint and object trajectories (`data_openarm/`, kept out of git) for later imitation learning.
 
 ![openarm pick place (animated preview)](media/openarm_pick_place.gif)
 
@@ -69,17 +69,35 @@ The robot works without cameras. Everything it does comes from joint states and 
 
 ## 3. Reflex grasp
 
-**What.** Three strategies carry a heavy steel cube through a shaky transport:
-1. a gentle grasp
-2. a strong grasp
-3. a **reflex** grasp that starts gentle and tightens each time the slip detector fires
+**What.** The hand picks up a cube, carries it with a deliberate side-to-side shake and sets it down. I compared three grips:
+1. a **gentle** fixed grip
+2. a **strong** fixed grip, as hard as the hand goes
+3. a **reflex** grip that starts gentle and tightens one notch each time the slip detector fires
 
 **Why.** It tests whether the learned slip signal is useful inside a control loop, not only as an offline classifier.
 
-**Result.**
-- Gentle: dropped the cube during the lift.
-- Strong: kept hold but placed it 3.1 cm off target.
-- Reflex: tightened 7 times and placed it 0.9 cm from target.
+**Result.** Six materials, six starts per material and grip. A cube counts as placed if it was never dropped and ended within 4 cm of the goal:
+
+| Cube | Gentle | Strong | Reflex |
+|---|---|---|---|
+| Steel | 0 / 6 | 6 / 6 | 6 / 6 |
+| Glass | 0 / 6 | 6 / 6 | 6 / 6 |
+| Plastic | 0 / 6 | 6 / 6 | 6 / 6 |
+| Wood | 0 / 6 | 6 / 6 | 6 / 6 |
+| Rubber | **6 / 6** | 1 / 6 | 0 / 6 |
+| Foam | **6 / 6** | 0 / 5 | 1 / 5 |
+| **All** | **12 / 36** | **25 / 35** | **25 / 35** |
+| Mean squeeze force | 7.8 N | 68.8 N | 65.7 N |
+
+- **What worked:** the reflex rescued all 24 hard cubes (steel, glass, plastic, wood) that the gentle grip dropped.
+- **What didn't:** it is not better than simply squeezing hard. It tightened seven times in every single episode, so it always ended up at full strength.
+- **Rubber and foam:** these were fine with the gentle grip. The reflex tightened anyway, and the cube ended too far from the goal.
+
+So the detector sees slip, but it also fires when nothing needs fixing, and the reflex has no way to loosen again. A useful version needs a detector trained on more soft-object carries, and a grip that relaxes when the slip stops.
+
+The log ends two episodes short of the planned 108, so foam has five runs for two of the grips. Every episode is in `results/reflex_benchmark.json`.
+
+The video shows one steel run. The gentle grip drops the cube, the strong grip ends 3.1 cm off target, and the reflex grip ends 0.9 cm off. The strong run is labelled "missed" there because I judged that video with a tighter limit than the 4 cm used in the table.
 
 This line of work is parked for now in favour of puzzles.
 
@@ -103,15 +121,17 @@ Reward is for depth, with penalties for time and for forces above 4 N.
 
 **Why.** Peg-in-hole with uncertainty is the classic contact-rich manipulation benchmark. A scripted search either pushes too hard or gives up, and touch should do better.
 
-**Result.** PPO reached 98 % after 250 k steps and **100 %** after 500 k steps (about 25 minutes on 8 CPU processes). On 20 hard seeds per shape, it was compared against two hand-written baselines:
+**Result.** PPO reached 98 % after 250 k steps and **100 %** after 500 k steps (about 25 minutes on 8 CPU processes), measured on the fixed set of starts I also used to pick the best checkpoint. For a fair comparison I then ran it against two hand-written baselines on 40 new starts per shape that it had never been tested on:
 
 | Method | Triangle | Square | Cross | Typical peak force |
 |---|---|---|---|---|
-| Blind push | 65 % | 35 % | 40 % | 8–16 N |
-| Spiral search | 95 % | 60 % | 45 % | 5–9 N |
-| **Learned touch policy** | **100 %** | **100 %** | **95 %** | **~2 N** |
+| Blind push | 31 / 40 | 17 / 40 | 15 / 40 | 7–16 N |
+| Spiral search | 36 / 40 | 27 / 40 | 25 / 40 | 4–8 N |
+| **Learned touch policy** | **40 / 40** | **40 / 40** | **40 / 40** | **1.5–2.8 N** |
 
-The policy lines the piece up to within 0.4–1.9 mm and 1–2° before pushing in, using only force and deflection. The hole positions on each face were mapped from the asset meshes:
+Forces are the average peak over the 40 runs. The numbers are in `src/puzzles/runs/insert/comparison.json`, and `python src/puzzles/train_insert.py --eval-only` repeats the test.
+
+The policy lines the piece up before pushing in, using only force and deflection. The hole positions on each face were mapped from the asset meshes:
 
 ![Hole map](media/shape_box_holes.png)
 
@@ -177,13 +197,15 @@ Cube size, mass, yaw and the grasp aim are randomised every episode.
 
 **Why.** The puzzles above kept failing on the same thing: a scripted grasp has no feedback, so the object pivots and slips. Here the hand has to learn to *feel* the object and adjust each finger, which is the dexterity the puzzles need.
 
-**Result.** The policy outputs corrections on top of the hand-tuned power grasp. Success means the cube is still held at the end, by the thumb and at least one fingertip, with the palm off it, tilted less than 10° and slipped less than 1.5 cm. Scores are on 24 fixed test episodes:
+**Result.** The policy outputs corrections on top of the hand-tuned power grasp. Success means the cube is still held at the end, by the thumb and at least one fingertip, with the palm off it, tilted less than 10° and slipped less than 1.5 cm. Scores are on 40 new test episodes that played no part in training or in choosing the best policy:
 
 | Method | Success | Held | Tilt | Slip |
 |---|---|---|---|---|
-| Hand-tuned power grasp | 0 % | 75 % | 27° | 1.2 cm |
+| Hand-tuned power grasp | 0 % | 82.5 % | 26° | 1.4 cm |
 | Hand-tuned 3-finger pinch | 0 % | 0 % | – | – |
-| **Learned touch policy** | **91.7 %** | 92 % | **5.2°** | **0.5 cm** |
+| **Learned touch policy** | **77.5 %** | 87.5 % | **6.1°** | **0.5 cm** |
+
+My first test gave 91.7 % on 24 episodes, but 12 of those had also been used to pick the best policy. The new test is the fair one. Any percentages shown in the video come from the first test.
 
 The best policy came after only 0.2 M steps, about 1.5 hours on 6 CPU processes. Training longer didn't improve it. In the video, contacts are coloured by which part of the hand makes them. One honest detail: the side of the thumb (its lower segments) also presses on the cube, so this is a fingertip grasp helped by the thumb, not a pure thumb-tip pinch.
 
@@ -205,13 +227,13 @@ The fingertips *pull* rather than push because of where the sensors are: the Wuj
 
 **Why.** Sub-project 6 solved the puzzle with a fist. This puts the fingers and the touch sensors back in charge of the contact.
 
-**Result** (24 fixed test episodes, all four directions):
+**Result** (40 new test episodes, all four directions; none were used in training or to choose the policy):
 
 | Method | Success | Fingertips only | Position error | Twist |
 |---|---|---|---|---|
-| Scripted draw | 33 % | 100 % | 0.45 cm | 9.1° |
-| Scripted draw + stop on touch | 42 % | 100 % | 0.64 cm | 8.2° |
-| **Learned touch policy** | **100 %** | **100 %** | **0.40 cm** | **1.6°** |
+| Scripted draw | 32.5 % | 100 % | 0.52 cm | 9.4° |
+| Scripted draw + stop on touch | 37.5 % | 100 % | 0.65 cm | 8.5° |
+| **Learned touch policy** | **100 %** | **100 %** | **0.33 cm** | **1.9°** |
 
 The scripted versions mostly fail on twist: an uneven pull rotates the tile. The learned policy balances the two fingertips by feel.
 
@@ -323,7 +345,7 @@ A flat face and a line contact are easy to tell apart. An edge and a round marke
   - The two hands take turns, so they never collide.
 - **Instructions:** a small parser turns the typed command into the keystroke sequence. It's a hand-written interface, not a learned vision-language model.
 
-**Result** (7 runs, the same e-mail):
+**Result** (7 runs, the same e-mail, `results/laptop_typing.json`):
 
 | Key positions from | Fingers | Runs | Character error rate | Wrong keys | Speed |
 |---|---|---|---|---|---|
@@ -376,11 +398,11 @@ Fixing those took the error rate from frequent misses to 0-1 wrong characters.
   - thumb on one side, index and middle fingers on the other, ring and little fingertips bracing the top;
   - pressed flat at about 2.8 N and rubbed in long back-and-forth strokes.
 
-**Result** (full sequence, 6 runs varying the word's height on the board, the right hand's start delay and the marker friction):
+**Result** (full sequence, 6 runs varying the word's height on the board, the right hand's start delay and the marker friction, `results/whiteboard.json`):
 
 | | Mean | Range over 6 runs |
 |---|---|---|
-| HELLO erased | 89.9 % | 89.4-89.9 % |
+| HELLO erased | 89.8 % | 89.4-89.9 % |
 | ROBOT letter path inked | 93.8 % | 91.8-94.9 % |
 | Line breaks | 0 | 0 in every run |
 | Ink distance from the letter path | 1.40 mm | 1.35-1.52 mm |
@@ -426,7 +448,7 @@ People solve this by feel, so the left hand does too.
 - **Squeezable wall.** Each fingertip dents the wall in proportion to its force. A dent past the buckling point is permanent and squeezes water out.
 - **Pour control.** Tilt until the first drops leave, then hold about 70 drops per second, stop early enough to allow for the water still in the air, and tilt back.
 
-**Result** (8 randomised episodes, fingertip friction 0.30-0.65, fill target 40-70 %):
+**Result** (8 randomised episodes for the touch-driven grip and 4 for each fixed grip, fingertip friction 0.30-0.65, fill target 40-70 %, `results/bottle.json`). I tuned the touch-driven grip on these same 8 episodes, so this is not a held-out test:
 
 | | Touch-driven grip | Fixed weak grip (3.8 N thumb) | Fixed strong grip (28 N thumb) |
 |---|---|---|---|
@@ -435,7 +457,7 @@ People solve this by feel, so the left hand does too.
 | Spilled | 0.8-6.6 mL | - | 280-325 mL |
 | Bottle dropped | 0 of 8 | 4 of 4 | 2 of 4 |
 | Wall crushed | 0 of 8 | 0 of 4 | 4 of 4 |
-| Contact | fingertips only | | |
+| Contact by fingertips only | at least 99 % of the time | | |
 
 The video run took the cap off in 20 s, filled the glass to 62.9 % (target 60 %) and spilled 1.7 mL.
 
@@ -492,16 +514,22 @@ src/
     runs/grasp/best/        trained grasp policy
     runs/fingertip_slide/best/  trained tile-slide policy
   models/                   trained material and slip models
+results/                    evaluation results behind the tables above
 media/                      videos and stills
 ```
 
 ## Running it
 
-1. Install SuperDex following its README, then point the scripts at its assets:
+1. Install the Python packages and the SuperDex version I used:
    ```
-   set SUPERDEX_ASSETS_PATH=<superdex>\assets
+   pip install -r requirements.txt
+   pip install superdex==1.0.1
    ```
-2. Install the Python packages in the same environment: `pip install -r requirements.txt`
+2. Get the SuperDex assets (robots and puzzle pieces) by cloning its repository. The scripts look for it beside this repository, in `../superdex/project_superdex`:
+   ```
+   git clone https://github.com/facebookresearch/project_superdex ../superdex/project_superdex
+   ```
+   If you keep it somewhere else, set `SUPERDEX_ASSETS_PATH` to its `assets` folder.
 3. Examples:
    ```
    python src/openarm_pick_place.py                      # one pick-and-place episode
@@ -513,6 +541,8 @@ media/                      videos and stills
    python src/puzzles/render_hanoi.py src/puzzles/data_hanoi/run_0.npz   # render it to MP4
    ```
 
+The `--eval-only` numbers in this README come from a fresh copy on a Linux machine. Contact-rich results shift a little between machines: on an earlier 24-episode grasp test, my Windows laptop got 22 and the Linux machine 21. The Tower of Hanoi run completed two moves there instead of three.
+
 Training is built to be stopped and resumed at any point. A `PAUSE` file or a crash leaves `runs/<name>/latest` and `state.json`, and the next start continues from there.
 
 ## Credits and licences
@@ -522,7 +552,7 @@ This repository contains only original code, results and renders. Robot models, 
 - **SuperDex** physics and tools: Meta Platforms, Apache-2.0
 - **OpenArm v2.0** robot model: Enactic, Apache-2.0
 - **Wuji Hand 2** model: Wuji Technology, MIT
-- **Shape-sorter box** and other puzzle assets: Meta Platforms, CC-BY-4.0. The renders in `media/` show these assets.
+- **Shape-sorter box**, other puzzle assets and the OpenArm-to-Wuji hand mount: Meta Platforms, CC-BY-4.0. The renders in `media/` show these assets.
 - **MuJoCo** (rendering): Google DeepMind, Apache-2.0
 - **Stable-Baselines3** (MIT), **PyTorch** (BSD-3), **Gymnasium** (MIT)
 - **SciPy** (BSD-3) for the water's neighbour search

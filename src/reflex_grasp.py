@@ -157,7 +157,7 @@ def run_episode(seed: int, hand: str, mat_name: str, log_frames: bool = False):
 
 
 def _worker(jobs):
-    os.environ.setdefault("SUPERDEX_ASSETS_PATH", r"D:\superdex\project_superdex\assets")
+    os.environ.setdefault("SUPERDEX_ASSETS_PATH", os.path.abspath(os.path.join(__file__, "../../../superdex/project_superdex/assets")))
     import superdex.physics as sdp
     sdp.initialize(num_worker_threads=0)
     out = []
@@ -184,7 +184,7 @@ def main():
     mats = list(MATERIALS)
 
     if args.demo:
-        os.environ.setdefault("SUPERDEX_ASSETS_PATH", r"D:\superdex\project_superdex\assets")
+        os.environ.setdefault("SUPERDEX_ASSETS_PATH", os.path.abspath(os.path.join(__file__, "../../../superdex/project_superdex/assets")))
         import superdex.physics as sdp
         sdp.initialize(num_worker_threads=0)
         out_dir = HERE / "data_reflex"

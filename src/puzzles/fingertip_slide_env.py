@@ -55,7 +55,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
-os.environ.setdefault("SUPERDEX_ASSETS_PATH", r"D:\superdex\project_superdex\assets")
+os.environ.setdefault("SUPERDEX_ASSETS_PATH", os.path.abspath(os.path.join(__file__, "../../../../superdex/project_superdex/assets")))
 
 from grasp_carry_env import (DT, HAND_ASSET, MOUNT_DAMP, MOUNT_STIFF, PADS, PIVOTS, SUB,  # noqa: E402
                              axis_quat, command_for, cube_tilt, finger_targets, qmul, quat_to_R, smooth)
@@ -104,6 +104,9 @@ def tile_yaw_deg(q):
 def hand_link_class(name):
     """'tip' / 'knuckle' / 'palm' for a Wuji link name, plus which finger."""
     base = name.rsplit("/", 1)[-1]
+    for pre in ("left_", "right_"):                 # arm-mounted hands carry a side prefix
+        if base.startswith(pre):
+            base = base[len(pre):]
     parts = base.split("_")                      # link_32_pinky_middle -> "pinky" (not "middle")
     finger = parts[2] if len(parts) > 2 and parts[2] in FINGER_NAMES else None
     if finger is None:

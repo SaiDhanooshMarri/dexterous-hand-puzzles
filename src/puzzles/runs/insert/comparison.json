@@ -1,0 +1,66 @@
+{
+  "episodes_per_shape": 40,
+  "first_seed": 90000,
+  "results": {
+    "blind push": {
+      "triangle": {
+        "success": 0.775,
+        "mean_time_s": 1.0370967741935484,
+        "mean_peak_force_N": 6.9806698054075245
+      },
+      "square": {
+        "success": 0.425,
+        "mean_time_s": 0.9705882352941174,
+        "mean_peak_force_N": 10.258950182422996
+      },
+      "cross": {
+        "success": 0.375,
+        "mean_time_s": 1.2533333333333332,
+        "mean_peak_force_N": 15.792710654437542
+      },
+      "ALL": {
+        "success": 0.525
+      }
+    },
+    "spiral search": {
+      "triangle": {
+        "success": 0.9,
+        "mean_time_s": 1.1444444444444444,
+        "mean_peak_force_N": 3.7053846839815376
+      },
+      "square": {
+        "success": 0.675,
+        "mean_time_s": 1.25,
+        "mean_peak_force_N": 7.389365143328905
+      },
+      "cross": {
+        "success": 0.625,
+        "mean_time_s": 2.224,
+        "mean_peak_force_N": 8.199786353111268
+      },
+      "ALL": {
+        "success": 0.7333333333333334
+      }
+    },
+    "RL policy (touch)": {
+      "triangle": {
+        "success": 1.0,
+        "mean_time_s": 0.6025,
+        "mean_peak_force_N": 1.5908507972955703
+      },
+      "square": {
+        "success": 1.0,
+        "mean_time_s": 0.6050000000000001,
+        "mean_peak_force_N": 1.4550531655550003
+      },
+      "cross": {
+        "success": 1.0,
+        "mean_time_s": 0.7837500000000001,
+        "mean_peak_force_N": 2.829765883088112
+      },
+      "ALL": {
+        "success": 1.0
+      }
+    }
+  }
+}

@@ -76,6 +76,7 @@ def main():
         n_frames = len(ep["joints"])
         idx = range(0, n_frames, 2) if args.frame_only is None else [min(n_frames - 1, int(args.frame_only * 50))]
         out = Path(args.out) if args.out else HERE.parent / "videos" / f"shape_sorter_robot_{args.episode.stem}.mp4"
+        out.parent.mkdir(parents=True, exist_ok=True)
         wr = imageio.get_writer(out, fps=25, quality=7, macro_block_size=8) if args.frame_only is None else None
         for i in idx:
             for name, (pos, q) in kin.link_poses(ep["joints"][i]).items():

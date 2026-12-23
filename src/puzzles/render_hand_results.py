@@ -482,6 +482,7 @@ def card(lines, sub=None):
 
 def cards(task):
     res = json.loads((HERE / "runs" / ("grasp" if task == "grasp" else "fingertip_slide") / "comparison.json").read_text())
+    res = res.get("results", res)
     W_, G, Y, B = (255, 255, 255), (170, 170, 170), (255, 190, 80), (110, 200, 255)
     if task == "grasp":
         b, l = res["hand-tuned power grasp"], res["learned (PPO, touch only)"]

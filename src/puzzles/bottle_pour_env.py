@@ -37,7 +37,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
-os.environ.setdefault("SUPERDEX_ASSETS_PATH", r"D:\superdex\project_superdex\assets")
+os.environ.setdefault("SUPERDEX_ASSETS_PATH", os.path.abspath(os.path.join(__file__, "../../../../superdex/project_superdex/assets")))
 
 from grasp_carry_env import DT, SUB, quat_to_R, smooth  # noqa: E402
 from two_hand_wipe_env import LEFT_ASSET, RIGHT_ASSET, Hand, mat_to_quat, rot_blend, rot_x, rot_y, rot_z  # noqa: E402
@@ -1098,6 +1098,17 @@ L_CURL = [1.2, 0.0, 1.3, 0.9]
 LG_OPEN = [0.0, -0.6, 0.0, 0.0] + [0.3, 0.0, 0.0, 0.0] * 3 + L_CURL
 LG_CLOSE = [0.75, -0.6, 0.1, 0.0] + [1.05, 0.0, 0.7, 0.1] * 3 + L_CURL
 LG_EXTRA = float(E("BP_LG_EXTRA", 0.08))
+GRIP_STYLE = E("BP_GRIP", "v1")
+if GRIP_STYLE == "upright":
+    # v2: an upright wrap grip, as a person holds a bottle: palm on the side of the bottle, the fingertips wrapped
+    # round it with the index on top, the thumb opposite; pouring turns the wrist. Found by bottle_grasp_design.py
+    # with UPRIGHT=0.35 (the bottle axis across the fingers instead of along them).
+    LG_R = np.array([[-0.2602, -0.9632, 0.0681], [-0.2531, 0.0, -0.9674], [0.9318, -0.2689, -0.2437]])
+    LG_C = np.array([0.00802, -0.01077, -0.08155 - float(E("BP_LG_OUT", 0.0))])   # OUT: bottle further towards the fingertips
+    LG_APPROACH = np.array([0.0, -0.7071, -0.7071])         # the hand comes in from the palm side, slightly along its fingers
+    LG_OPEN = [0.0, 1.4, 0.0, 0.0] + [0.2, 0.0, 0.3, 0.2] * 4
+    LG_CLOSE = [float(E("BP_LG_THUMB", 0.5)), float(E("BP_LG_ABD", 1.4)), 0.2, 0.6] + [0.8, 0.0, 1.5, 1.0] * 4
+    LG_OPEN[1] = LG_CLOSE[1]
 SQ_GAIN = float(E("BP_SQ_GAIN", 0.015))                 # squeeze integrator [rad per control step per unit force error]
 SQ_LIM = (-0.10, 0.35)
 POUR_BACK = float(E("BP_POUR_BACK", 0.03))             # mouth this far short of the glass centre (towards the bottle)
@@ -1185,7 +1196,7 @@ class BottleTaskFull(BottleTask):
         self.caption = "Left hand: reaching for the bottle"
         self.focus = "grip"
         gp, Rw = self.lg_targets()
-        n = Rw @ np.array([0.0, -1.0, 0.0])
+        n = Rw @ (LG_APPROACH if GRIP_STYLE == "upright" else np.array([0.0, -1.0, 0.0]))
         L.set_stiffness(OPEN_STIFF)
         yield from self.move(L, gp - 0.07 * n + [0, 0, 0.05], Rw, 1.5, q=np.array(LG_OPEN))
         pb, Rb = self.bottle_tf()

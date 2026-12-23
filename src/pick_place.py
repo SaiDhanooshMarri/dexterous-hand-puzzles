@@ -9,7 +9,7 @@ Scene (SuperDex, Z-up, metres):
   - a 2.5 cm red block (from SuperDex's box-and-blocks prefab)
   - pick position and place position are randomised per episode (--seed)
 
-Usage (from D:\\learn\\arm-vla, using the SuperDex venv):
+Usage (from this folder, with the SuperDex environment):
   python pick_place.py                       # 1 headless episode, prints result
   python pick_place.py --episodes 20         # record 20 demos to data/
   python pick_place.py --debugger            # watch it in the SuperDex Physics Debugger
@@ -23,7 +23,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-os.environ.setdefault("SUPERDEX_ASSETS_PATH", r"D:\superdex\project_superdex\assets")
+os.environ.setdefault("SUPERDEX_ASSETS_PATH", os.path.abspath(os.path.join(__file__, "../../../superdex/project_superdex/assets")))
 
 import numpy as np  # noqa: E402
 import superdex.physics as sdp  # noqa: E402

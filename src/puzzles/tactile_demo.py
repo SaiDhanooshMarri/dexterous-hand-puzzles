@@ -13,7 +13,7 @@ All objects are static, so the scene is deterministic.
 Outputs (puzzles/tactile_out/): tactile_demo.png (8x8 and 16x16 images + features per case),
 tactile_panel_example.png (the 5-finger heat-map panel), tactile_demo.json, tactile_demo.npz.
 
-Run: PYTHONIOENCODING=utf-8 /d/superdex/.venv/Scripts/python.exe -u tactile_demo.py
+Run: python -u tactile_demo.py
 """
 
 from __future__ import annotations

@@ -1,0 +1,176 @@
+{
+ "source": "console log of laptop_probe.py",
+ "episodes": [
+  {
+   "target": "hi team, robot typing test. regards",
+   "typed": "hi team, robot typing test. regards",
+   "cer": 0.0,
+   "wpm": 9.8789,
+   "wrong": 0,
+   "missed": 0,
+   "retries": 3,
+   "strokes": 38,
+   "tip_only": 1.0,
+   "stroke_F_mean": 0.8894,
+   "t": 44.0,
+   "touch_err_mm": 1.561,
+   "touch_err_p95_mm": 3.5768,
+   "aim_err_mm": 0.0,
+   "fingers": "zones",
+   "seed": 0,
+   "instruction": {
+    "text": "hi team, robot typing test. regards",
+    "dropped": []
+   },
+   "keys_from": "simulator"
+  },
+  {
+   "target": "hi team, robot typing test. regards",
+   "typed": "hi team, robot typing test. regards",
+   "cer": 0.0,
+   "wpm": 9.9318,
+   "wrong": 0,
+   "missed": 0,
+   "retries": 5,
+   "strokes": 40,
+   "tip_only": 1.0,
+   "stroke_F_mean": 0.8736,
+   "t": 43.78,
+   "touch_err_mm": 2.2108,
+   "touch_err_p95_mm": 5.8769,
+   "aim_err_mm": 0.5724,
+   "fingers": "zones",
+   "seed": 0,
+   "instruction": "type: \"hi team, robot typing test. regards\"",
+   "parsed": {
+    "text": "hi team, robot typing test. regards",
+    "dropped": []
+   },
+   "keys_from": "camera"
+  },
+  {
+   "target": "hi team, robot typing test. regards",
+   "typed": "hi team, robot typing test. regards",
+   "cer": 0.0,
+   "wpm": 9.5775,
+   "wrong": 0,
+   "missed": 0,
+   "retries": 5,
+   "strokes": 40,
+   "tip_only": 1.0,
+   "stroke_F_mean": 0.8996,
+   "t": 45.3,
+   "touch_err_mm": 1.8787,
+   "touch_err_p95_mm": 3.9924,
+   "aim_err_mm": 0.0,
+   "fingers": "zones",
+   "seed": 1,
+   "instruction": "type: \"hi team, robot typing test. regards\"",
+   "parsed": {
+    "text": "hi team, robot typing test. regards",
+    "dropped": []
+   },
+   "keys_from": "simulator"
+  },
+  {
+   "target": "hi team, robot typing test. regards",
+   "typed": "hi team, robot tying test. regards",
+   "cer": 0.0286,
+   "wpm": 9.593,
+   "wrong": 0,
+   "missed": 1,
+   "retries": 5,
+   "strokes": 39,
+   "tip_only": 1.0,
+   "stroke_F_mean": 0.8778,
+   "t": 43.98,
+   "touch_err_mm": 2.0976,
+   "touch_err_p95_mm": 5.7885,
+   "aim_err_mm": 0.5199,
+   "fingers": "zones",
+   "seed": 1,
+   "instruction": "type: \"hi team, robot typing test. regards\"",
+   "parsed": {
+    "text": "hi team, robot typing test. regards",
+    "dropped": []
+   },
+   "keys_from": "camera"
+  },
+  {
+   "target": "hi team, robot typing test. regards",
+   "typed": "hi team, robot typing test. regards",
+   "cer": 0.0,
+   "wpm": 10.4029,
+   "wrong": 0,
+   "missed": 0,
+   "retries": 4,
+   "strokes": 39,
+   "tip_only": 1.0,
+   "stroke_F_mean": 0.7987,
+   "t": 42.3,
+   "touch_err_mm": 2.0255,
+   "touch_err_p95_mm": 5.7473,
+   "aim_err_mm": 0.0,
+   "fingers": "zones",
+   "seed": 2,
+   "instruction": "type: \"hi team, robot typing test. regards\"",
+   "parsed": {
+    "text": "hi team, robot typing test. regards",
+    "dropped": []
+   },
+   "keys_from": "simulator"
+  },
+  {
+   "target": "hi team, robot typing test. regards",
+   "typed": "hi team, robot typing test. regards",
+   "cer": 0.0,
+   "wpm": 10.2051,
+   "wrong": 0,
+   "missed": 0,
+   "retries": 4,
+   "strokes": 39,
+   "tip_only": 1.0,
+   "stroke_F_mean": 0.8395,
+   "t": 42.68,
+   "touch_err_mm": 1.9644,
+   "touch_err_p95_mm": 4.3686,
+   "aim_err_mm": 0.5171,
+   "fingers": "zones",
+   "seed": 2,
+   "instruction": "type: \"hi team, robot typing test. regards\"",
+   "parsed": {
+    "text": "hi team, robot typing test. regards",
+    "dropped": []
+   },
+   "keys_from": "camera"
+  },
+  {
+   "target": "hi team, robot typing test. regards",
+   "typed": "hi team, robot typing test. regards",
+   "cer": 0.0,
+   "wpm": 9.9609,
+   "wrong": 0,
+   "missed": 0,
+   "retries": 6,
+   "strokes": 41,
+   "tip_only": 1.0,
+   "stroke_F_mean": 0.9038,
+   "t": 43.5,
+   "touch_err_mm": 1.7545,
+   "touch_err_p95_mm": 4.1096,
+   "aim_err_mm": 0.5724,
+   "fingers": "index",
+   "seed": 0,
+   "instruction": "type: \"hi team, robot typing test. regards\"",
+   "parsed": {
+    "text": "hi team, robot typing test. regards",
+    "dropped": []
+   },
+   "keys_from": "camera"
+  }
+ ],
+ "summary": {
+  "runs": 7,
+  "exact": 6
+ }
+}

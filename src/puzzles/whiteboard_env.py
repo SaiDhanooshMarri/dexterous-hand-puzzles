@@ -34,7 +34,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
-os.environ.setdefault("SUPERDEX_ASSETS_PATH", r"D:\superdex\project_superdex\assets")
+os.environ.setdefault("SUPERDEX_ASSETS_PATH", os.path.abspath(os.path.join(__file__, "../../../../superdex/project_superdex/assets")))
 
 import grasp_carry_env as gce  # noqa: E402
 from grasp_carry_env import DT, SUB, quat_to_R, smooth  # noqa: E402
@@ -539,6 +539,8 @@ HOVER_PEN = 0.012
 T_TURN = float(E("WB_T_TURN", 3.0))
 RES_UV, RES_DEPTH = 0.002, 0.002                         # RL residual ranges: nib target offset, extra depth [m]
 REESTIMATE = int(E("WB_REEST", 1))                       # re-measure the in-hand marker pose before every stroke
+PEN_FINT_LIM = float(E("WB_FINT_LIM", 0.5))             # nib force PI: integrator limit [N s]
+PEN_DEPTH_LIM = [float(x) for x in E("WB_DEPTH_LIM", "-0.002,0.008").split(",")]   # commanded nib depth range [m]
 PEN_TILT = np.radians(float(E("WB_PEN_TILT", 10.0)))    # the cap leans this far down from the board normal
 
 
@@ -1049,8 +1051,8 @@ class WhiteboardTask(WhiteboardScene):
     def _pen_step(self, uv, Rh, residual=None):
         """One control step of writing: force PI on the depth, nib position feedback, optional RL residual."""
         err = PEN_F - self.pen_F
-        self.f_int = float(np.clip(self.f_int + err * CDT, -0.5, 0.5))
-        self.depth = float(np.clip(D0 + KP_PEN * err + KI_PEN * self.f_int, -0.002, 0.008))
+        self.f_int = float(np.clip(self.f_int + err * CDT, -PEN_FINT_LIM, PEN_FINT_LIM))
+        self.depth = float(np.clip(D0 + KP_PEN * err + KI_PEN * self.f_int, *PEN_DEPTH_LIM))
         tip, _ = self.marker_tf()
         meas = board_uv(tip)[:2]
         if self.pen_F > INK_F:                       # nib position feedback (what a camera on the board gives)

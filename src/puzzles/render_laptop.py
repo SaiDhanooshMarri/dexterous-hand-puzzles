@@ -369,7 +369,9 @@ def frame(scene, meta, ep, i, t_video=0.0):
     text = meta["texts"][i] if i < len(meta["texts"]) else ""
     scene._text = (text, t_video)
     look = np.r_[np.asarray(meta["lap_xy"]) + [0.02, 0.0], lt.TABLE_Z + 0.08]
-    wide = free_cam(look, 0.78, 28.0 + 6.0 * np.sin(t_video * 0.07), -32.0)
+    wide = free_cam(look, float(os.environ.get("LT_CAM_DIST", 0.78)),
+                    float(os.environ.get("LT_CAM_AZ", 28.0)) + 6.0 * np.sin(t_video * 0.07),
+                    float(os.environ.get("LT_CAM_EL", -32.0)))
     if os.environ.get("LT_TOPCAM"):
         wide = free_cam(np.r_[np.asarray(meta["lap_xy"]) + [0.03, 0.0], lt.TABLE_Z + 0.02], 0.42, 0.0, -88.0)
     scene.renderer(W, H)

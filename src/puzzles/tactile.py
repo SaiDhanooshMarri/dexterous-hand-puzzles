@@ -61,7 +61,7 @@ from pathlib import Path
 
 import numpy as np
 
-os.environ.setdefault("SUPERDEX_ASSETS_PATH", r"D:\superdex\project_superdex\assets")
+os.environ.setdefault("SUPERDEX_ASSETS_PATH", os.path.abspath(os.path.join(__file__, "../../../../superdex/project_superdex/assets")))
 HAND_ASSET = "bots/hands/wuji_hand2_beta1/right/wuji_hand2_beta1_right.superdex_bot"
 FINGERS = ("thumb", "index", "middle", "ring", "pinky")
 # fallback patches (u_min, u_max, v_min, v_max) [m] in the pad frame, measured from the meshes

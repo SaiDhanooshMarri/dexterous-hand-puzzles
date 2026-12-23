@@ -52,6 +52,7 @@ def main():
         n = len(ep["joints"])
         idx = range(0, n, 2) if a.frame_only is None else [min(n - 1, int(a.frame_only * 50))]
         out = Path(a.out) if a.out else HERE.parent / "videos" / f"tower_of_hanoi_{a.episode.stem}.mp4"
+        out.parent.mkdir(parents=True, exist_ok=True)
         wr = imageio.get_writer(out, fps=25, quality=7, macro_block_size=8) if a.frame_only is None else None
         for i in idx:
             for name, (pos, q) in kin.link_poses(ep["joints"][i]).items():

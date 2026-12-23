@@ -35,7 +35,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
-os.environ.setdefault("SUPERDEX_ASSETS_PATH", r"D:\superdex\project_superdex\assets")
+os.environ.setdefault("SUPERDEX_ASSETS_PATH", os.path.abspath(os.path.join(__file__, "../../../../superdex/project_superdex/assets")))
 
 from grasp_carry_env import DT, quat_to_R, smooth  # noqa: E402
 from two_hand_wipe_env import LEFT_ASSET, RIGHT_ASSET, Hand, mat_to_quat, rot_z  # noqa: E402

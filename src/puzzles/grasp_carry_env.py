@@ -40,7 +40,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
-os.environ.setdefault("SUPERDEX_ASSETS_PATH", r"D:\superdex\project_superdex\assets")
+os.environ.setdefault("SUPERDEX_ASSETS_PATH", os.path.abspath(os.path.join(__file__, "../../../../superdex/project_superdex/assets")))
 
 HAND_ASSET = "bots/hands/wuji_hand2_beta1/right/wuji_hand2_beta1_right.superdex_bot"
 DT, SUB = 0.005, 10                          # physics 200 Hz, control 20 Hz

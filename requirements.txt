@@ -1,4 +1,4 @@
-# SuperDex itself is installed from its repository (see README).
+# SuperDex is installed separately (see README).
 numpy
 torch
 stable-baselines3
@@ -6,4 +6,10 @@ gymnasium
 mujoco>=3.2
 imageio[ffmpeg]
 pillow
-trimesh        # only for mapping the shape-sorter holes
+scipy
+opencv-python  # laptop task: key detection
+matplotlib     # DejaVu fonts for the laptop renders
+h5py
+psutil
+trimesh        # mesh conversion for rendering, shape-sorter hole map
+rerun-sdk      # optional: 3D replays (replay.py, replay_openarm.py)

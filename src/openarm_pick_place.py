@@ -11,7 +11,7 @@ the thumb presses the near side. (Later, a learned policy can output all 20 join
 Scene (SuperDex, Z-up, metres): table top at TABLE_Z, the robot's torso stands behind
 the table at the origin, a 5 cm cube (SuperDex block scaled x2).
 
-Usage (from D:\\learn\\arm-vla, with the SuperDex venv):
+Usage (from this folder, with the SuperDex environment):
   python openarm_pick_place.py                 # 1 episode, prints result
   python openarm_pick_place.py --episodes 50   # record demos to data_openarm/
   python openarm_pick_place.py --debugger      # watch in the SuperDex Physics Debugger
@@ -25,7 +25,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-os.environ.setdefault("SUPERDEX_ASSETS_PATH", r"D:\superdex\project_superdex\assets")
+os.environ.setdefault("SUPERDEX_ASSETS_PATH", os.path.abspath(os.path.join(__file__, "../../../superdex/project_superdex/assets")))
 
 import numpy as np  # noqa: E402
 import superdex.physics as sdp  # noqa: E402

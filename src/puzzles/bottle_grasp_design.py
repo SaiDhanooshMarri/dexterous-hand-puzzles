@@ -3,12 +3,17 @@ find a thumb pose + finger pose + cylinder axis (in the wrist frame) such that t
 centres lie on a 6.5 cm cylinder with their pad normals pointing at its axis and the palm clear of it."""
 import itertools
 import json
+import os
 import sys
 
 import numpy as np
 
 R_CYL = 0.0325
-d = json.load(open(sys.argv[1] if len(sys.argv) > 1 else "runs/bottle/fk_L.json"))
+UPRIGHT = float(os.environ.get("UPRIGHT", 0))   # max |axis . finger direction| for the v2 upright grip (0 = off)
+FK = sys.argv[1] if len(sys.argv) > 1 else "runs/bottle/fk_L.json"
+if not os.path.exists(FK):
+    sys.exit(f"{FK} not found: run  python bottle_probe.py fk_sweep  in this folder first")
+d = json.load(open(FK))
 
 
 SIGN = -1.0 if "fk_L" in (sys.argv[1] if len(sys.argv) > 1 else "fk_L") else 1.0   # left-hand pads: palmar side is pad -y
@@ -59,6 +64,8 @@ for tq, (tp, tn) in thumbs.items():
         opp = np.abs(np.angle(np.exp(1j * (ang[:, 0] - fmean))))
         ax = np.abs((P[0] - P[1:].mean(0)) @ D.T)              # thumb vs fingers along the axis [m]
         ok = (rms < 0.006) & (cosn > 0.5) & (pal > 0.012) & (opp > np.radians(130)) & (ax < 0.03)
+        if UPRIGHT:      # v2 upright wrap: bottle axis across the fingers (not along them), so the fingers wrap round it
+            ok &= np.abs(D[:, 2]) < UPRIGHT
         for i in np.flatnonzero(ok):
             score = rms[i] + 0.01 * (1 - cosn[i]) + 0.01 * (np.pi - opp[i]) + 0.1 * ax[i]
             best.append((float(score), float(rms[i]), float(cosn[i]), float(np.degrees(opp[i])), float(pal[i]), tq, fq,
@@ -67,4 +74,4 @@ best.sort(key=lambda x: x[0])
 print(len(best))
 for b in best[:12]:
     print(f"score {b[0]:.4f} rms {b[1]*1000:.1f} mm cos {b[2]:.2f} opp {b[3]:.0f} palm gap {b[4]*100:.1f} cm thumb {b[5]} fingers {b[6]} axis {np.round(b[7], 2)} c {np.round(np.array(b[8]) * 100, 1)} ax {b[9]*100:.1f} cm")
-json.dump(best[:50], open("runs/bottle/grasp_design.json", "w"))
+json.dump(best[:50], open("runs/bottle/grasp_design" + ("_upright" if UPRIGHT else "") + ".json", "w"))

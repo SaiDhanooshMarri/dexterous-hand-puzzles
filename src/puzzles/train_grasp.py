@@ -81,15 +81,18 @@ def main():
     ap.add_argument("--envs", type=int, default=6)
     ap.add_argument("--chunk", type=float, default=5e4, help="steps between checkpoints")
     ap.add_argument("--eval-only", action="store_true")
+    ap.add_argument("--eval-episodes", type=int, default=40)
+    ap.add_argument("--eval-seed", type=int, default=90000, help="first test seed; training picks the best policy on 70000-70011")
     args = ap.parse_args()
     RUN.mkdir(parents=True, exist_ok=True)
 
     if args.eval_only:
-        res = {k: evaluate(f) for k, f in baselines().items()}
-        res["learned (PPO, touch only)"] = evaluate(rl_policy(RUN / "best"))
+        n, s0 = args.eval_episodes, args.eval_seed
+        res = {k: evaluate(f, n, s0) for k, f in baselines().items()}
+        res["learned (PPO, touch only)"] = evaluate(rl_policy(RUN / "best"), n, s0)
         for k, v in res.items():
             print(fmt(k, v))
-        (RUN / "comparison.json").write_text(json.dumps(res, indent=2))
+        (RUN / "comparison.json").write_text(json.dumps(dict(episodes=n, first_seed=s0, results=res), indent=2))
         return
 
     import torch

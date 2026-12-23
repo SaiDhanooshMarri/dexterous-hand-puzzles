@@ -55,7 +55,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
-os.environ.setdefault("SUPERDEX_ASSETS_PATH", r"D:\superdex\project_superdex\assets")
+os.environ.setdefault("SUPERDEX_ASSETS_PATH", os.path.abspath(os.path.join(__file__, "../../../../superdex/project_superdex/assets")))
 
 import grasp_carry_env as gce  # noqa: E402
 from grasp_carry_env import (DT, MOUNT_DAMP, MOUNT_STIFF, PIVOTS, POWER, SUB, axis_quat,  # noqa: E402

@@ -261,6 +261,7 @@ def fk_sweep(side="L"):
             print(k, n, flush=True)
     Path = __import__("pathlib").Path
     Path("runs/bottle").mkdir(parents=True, exist_ok=True)
+    Path("runs/bottle").mkdir(parents=True, exist_ok=True)
     Path(f"runs/bottle/fk_{side}.json").write_text(json.dumps(out))
     print("saved", len(out), flush=True)
 

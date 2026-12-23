@@ -105,7 +105,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
-os.environ.setdefault("SUPERDEX_ASSETS_PATH", r"D:\superdex\project_superdex\assets")
+os.environ.setdefault("SUPERDEX_ASSETS_PATH", os.path.abspath(os.path.join(__file__, "../../../../superdex/project_superdex/assets")))
 
 from fingertip_slide_env import (DT, GAP, PAD_R, TILE, TIP_Z, TOUCH_N, YAW_MAX,  # noqa: E402
                                  FingertipSlideEnv, hand_link_class, tile_yaw_deg)

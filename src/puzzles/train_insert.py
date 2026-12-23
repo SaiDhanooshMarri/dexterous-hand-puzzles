@@ -90,15 +90,18 @@ def main():
     ap.add_argument("--envs", type=int, default=8)
     ap.add_argument("--chunk", type=float, default=2.5e5, help="steps between checkpoints")
     ap.add_argument("--eval-only", action="store_true")
+    ap.add_argument("--eval-episodes", type=int, default=40, help="test episodes per shape for --eval-only")
+    ap.add_argument("--eval-seed", type=int, default=90000, help="first test seed (training picks its best policy on 50000+)")
     args = ap.parse_args()
     RUN.mkdir(parents=True, exist_ok=True)
 
     if args.eval_only:
-        results = {name: evaluate(fn) for name, fn in baselines().items()}
-        results["RL policy (touch)"] = evaluate(rl_policy(RUN / "best"))
+        kw = dict(n_per_shape=args.eval_episodes, seed0=args.eval_seed)
+        results = {name: evaluate(fn, **kw) for name, fn in baselines().items()}
+        results["RL policy (touch)"] = evaluate(rl_policy(RUN / "best"), **kw)
         for name, r in results.items():
             print(f"{name:18s} " + "  ".join(f"{s}: {v['success'] * 100:3.0f}%" for s, v in r.items()))
-        (RUN / "comparison.json").write_text(json.dumps(results, indent=2))
+        (RUN / "comparison.json").write_text(json.dumps(dict(episodes_per_shape=args.eval_episodes, first_seed=args.eval_seed, results=results), indent=2))
         return
 
     import torch

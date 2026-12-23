@@ -1,5 +1,5 @@
 import os
-os.environ.setdefault("SUPERDEX_ASSETS_PATH", r"D:\superdex\project_superdex\assets")
+os.environ.setdefault("SUPERDEX_ASSETS_PATH", os.path.abspath(os.path.join(__file__, "../../../../superdex/project_superdex/assets")))
 import numpy as np, superdex.physics as sdp
 from superdex.physics.paths import resolve_asset, get_assets_root
 sdp.initialize(num_worker_threads=0)

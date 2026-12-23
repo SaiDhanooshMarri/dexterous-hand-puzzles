@@ -1,29 +1,33 @@
 {
-  "scripted fingertip draw": {
-    "success": 0.3333333333333333,
-    "only_tips": 1.0,
-    "pos_err_cm": 0.44606434202689876,
-    "abs_yaw_deg": 9.056264203671304,
-    "knuckle_steps": 0.0,
-    "palm_steps": 0.0,
-    "failed": 0
-  },
-  "scripted + touch stop": {
-    "success": 0.4166666666666667,
-    "only_tips": 1.0,
-    "pos_err_cm": 0.6413197626171193,
-    "abs_yaw_deg": 8.15693373909285,
-    "knuckle_steps": 0.0,
-    "palm_steps": 0.0,
-    "failed": 0
-  },
-  "learned (PPO, touch only)": {
-    "success": 1.0,
-    "only_tips": 1.0,
-    "pos_err_cm": 0.3990705885120091,
-    "abs_yaw_deg": 1.606823854595417,
-    "knuckle_steps": 0.0,
-    "palm_steps": 0.0,
-    "failed": 0
+  "episodes": 40,
+  "first_seed": 90000,
+  "results": {
+    "scripted fingertip draw": {
+      "success": 0.325,
+      "only_tips": 1.0,
+      "pos_err_cm": 0.518739688431979,
+      "abs_yaw_deg": 9.439100863723757,
+      "knuckle_steps": 0.0,
+      "palm_steps": 0.0,
+      "failed": 0
+    },
+    "scripted + touch stop": {
+      "success": 0.375,
+      "only_tips": 1.0,
+      "pos_err_cm": 0.6486067401271451,
+      "abs_yaw_deg": 8.531600158640208,
+      "knuckle_steps": 0.0,
+      "palm_steps": 0.0,
+      "failed": 0
+    },
+    "learned (PPO, touch only)": {
+      "success": 1.0,
+      "only_tips": 1.0,
+      "pos_err_cm": 0.33123119914614096,
+      "abs_yaw_deg": 1.9285382141496612,
+      "knuckle_steps": 0.0,
+      "palm_steps": 0.0,
+      "failed": 0
+    }
   }
 }

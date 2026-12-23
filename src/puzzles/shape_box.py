@@ -16,7 +16,7 @@ import os
 
 import numpy as np
 
-os.environ.setdefault("SUPERDEX_ASSETS_PATH", r"D:\superdex\project_superdex\assets")
+os.environ.setdefault("SUPERDEX_ASSETS_PATH", os.path.abspath(os.path.join(__file__, "../../../../superdex/project_superdex/assets")))
 ASSETS = os.environ["SUPERDEX_ASSETS_PATH"]
 PREFAB = ASSETS + "/prefabs/shape_box/shape_box.mochi_prefab"
 FACE_OF = {"triangle": "top", "square": "top", "cross": "top",

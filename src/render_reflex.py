@@ -8,7 +8,7 @@ import json
 import os
 from pathlib import Path
 
-os.environ.setdefault("SUPERDEX_ASSETS_PATH", r"D:\superdex\project_superdex\assets")
+os.environ.setdefault("SUPERDEX_ASSETS_PATH", os.path.abspath(os.path.join(__file__, "../../../superdex/project_superdex/assets")))
 import imageio.v2 as imageio
 import mujoco
 import numpy as np

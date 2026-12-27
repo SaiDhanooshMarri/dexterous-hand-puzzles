@@ -1,0 +1,42 @@
+{
+ "mujoco": "3.17.0",
+ "note": "time and placement error: successful episodes only; force, slips and compute: all episodes; control step = 40 ms; planning compute is measured on one CPU core per method (MPC could be spread over several)",
+ "methods": {
+  "mpc": {
+   "seeds": [
+    3,
+    18
+   ],
+   "n": 16,
+   "successes": 5,
+   "success": 0.3125,
+   "wilson95": [
+    0.1416,
+    0.556
+   ],
+   "time_s_median": 6.56,
+   "placement_error_mm_median": 21.1,
+   "placement_error_mm_p90": 26.9,
+   "peak_force_N_median": 12.25,
+   "peak_force_N_max": 69.12,
+   "slips": 5,
+   "episodes_with_slip": 5,
+   "knocked_over": 2,
+   "planning_wall_ms_per_step": 1210.246,
+   "planning_cpu_ms_per_step": 1198.878,
+   "failed_seeds": [
+    3,
+    4,
+    5,
+    8,
+    9,
+    11,
+    13,
+    14,
+    15,
+    16,
+    18
+   ]
+  }
+ }
+}

@@ -1,0 +1,282 @@
+{
+ "mujoco": "3.17.0",
+ "note": "time and placement error: successful episodes only; force, slips and compute: all episodes; control step = 40 ms; planning compute is measured on one CPU core per method (MPC could be spread over several)",
+ "methods": {
+  "agentic": {
+   "seeds": [
+    70000,
+    70099
+   ],
+   "n": 100,
+   "successes": 100,
+   "success": 1.0,
+   "wilson95": [
+    0.963,
+    1.0
+   ],
+   "time_s_median": 3.92,
+   "placement_error_mm_median": 4.7,
+   "placement_error_mm_p90": 10.2,
+   "peak_force_N_median": 5.92,
+   "peak_force_N_max": 6.34,
+   "slips": 4,
+   "episodes_with_slip": 4,
+   "knocked_over": 0,
+   "event_fully_applied": 100,
+   "still_placed_1s_later": 100,
+   "palm_jerk_rms_median": 69.92,
+   "action_change_median": 0.0568,
+   "handling": {
+    "peak_palm_speed_m_s": 0.54,
+    "fingers_touching": 4.0,
+    "thumb_tip_share_of_carry": 0.0,
+    "thumb_side_share_of_carry": 1.0,
+    "thumb_opposition_deg": null,
+    "early_releases": 28,
+    "release_speed_m_s": 0.029
+   },
+   "planning_wall_ms_per_step": 2.449,
+   "planning_cpu_ms_per_step": 2.239,
+   "failed_seeds": []
+  },
+  "imitation": {
+   "seeds": [
+    70000,
+    70099
+   ],
+   "n": 100,
+   "successes": 87,
+   "success": 0.87,
+   "wilson95": [
+    0.7902,
+    0.9224
+   ],
+   "time_s_median": 4.16,
+   "placement_error_mm_median": 7.3,
+   "placement_error_mm_p90": 18.0,
+   "peak_force_N_median": 6.05,
+   "peak_force_N_max": 10.93,
+   "slips": 6,
+   "episodes_with_slip": 6,
+   "knocked_over": 3,
+   "event_fully_applied": 100,
+   "still_placed_1s_later": 87,
+   "palm_jerk_rms_median": 48.08,
+   "action_change_median": 0.0384,
+   "handling": {
+    "peak_palm_speed_m_s": 0.54,
+    "fingers_touching": 4.0,
+    "thumb_tip_share_of_carry": 0.0,
+    "thumb_side_share_of_carry": 1.0,
+    "thumb_opposition_deg": null,
+    "early_releases": 30,
+    "release_speed_m_s": 0.026
+   },
+   "planning_wall_ms_per_step": 0.224,
+   "planning_cpu_ms_per_step": 0.207,
+   "failed_seeds": [
+    70001,
+    70006,
+    70016,
+    70020,
+    70022,
+    70032,
+    70047,
+    70049,
+    70054,
+    70056,
+    70068,
+    70080,
+    70083
+   ]
+  },
+  "mpc": {
+   "seeds": [
+    70000,
+    70024
+   ],
+   "n": 25,
+   "successes": 10,
+   "success": 0.4,
+   "wilson95": [
+    0.234,
+    0.5926
+   ],
+   "time_s_median": 5.2,
+   "placement_error_mm_median": 21.6,
+   "placement_error_mm_p90": 28.6,
+   "peak_force_N_median": 14.42,
+   "peak_force_N_max": 25.91,
+   "slips": 16,
+   "episodes_with_slip": 16,
+   "knocked_over": 0,
+   "event_fully_applied": 22,
+   "still_placed_1s_later": 9,
+   "palm_jerk_rms_median": 30.3,
+   "action_change_median": 0.0629,
+   "handling": {
+    "peak_palm_speed_m_s": 0.54,
+    "fingers_touching": 2.33,
+    "thumb_tip_share_of_carry": 0.0,
+    "thumb_side_share_of_carry": 0.96,
+    "thumb_opposition_deg": 171.0,
+    "early_releases": 8,
+    "release_speed_m_s": 0.111
+   },
+   "planning_wall_ms_per_step": 897.787,
+   "planning_cpu_ms_per_step": 896.602,
+   "failed_seeds": [
+    70000,
+    70001,
+    70002,
+    70003,
+    70005,
+    70006,
+    70008,
+    70009,
+    70010,
+    70013,
+    70014,
+    70016,
+    70018,
+    70021,
+    70022
+   ]
+  },
+  "ppo": {
+   "seeds": [
+    70000,
+    70099
+   ],
+   "n": 100,
+   "successes": 99,
+   "success": 0.99,
+   "wilson95": [
+    0.9455,
+    0.9982
+   ],
+   "time_s_median": 2.12,
+   "placement_error_mm_median": 12.9,
+   "placement_error_mm_p90": 27.3,
+   "peak_force_N_median": 7.99,
+   "peak_force_N_max": 10.85,
+   "slips": 10,
+   "episodes_with_slip": 10,
+   "knocked_over": 0,
+   "event_fully_applied": 100,
+   "still_placed_1s_later": 99,
+   "palm_jerk_rms_median": 121.12,
+   "action_change_median": 0.1058,
+   "handling": {
+    "peak_palm_speed_m_s": 1.57,
+    "fingers_touching": 2.36,
+    "thumb_tip_share_of_carry": 0.0,
+    "thumb_side_share_of_carry": 1.0,
+    "thumb_opposition_deg": null,
+    "early_releases": 74,
+    "release_speed_m_s": 0.079
+   },
+   "planning_wall_ms_per_step": 0.154,
+   "planning_cpu_ms_per_step": 0.142,
+   "failed_seeds": [
+    70083
+   ]
+  },
+  "ppo_gentle": {
+   "seeds": [
+    70000,
+    70099
+   ],
+   "n": 100,
+   "successes": 92,
+   "success": 0.92,
+   "wilson95": [
+    0.85,
+    0.9589
+   ],
+   "time_s_median": 3.98,
+   "placement_error_mm_median": 13.55,
+   "placement_error_mm_p90": 24.7,
+   "peak_force_N_median": 6.76,
+   "peak_force_N_max": 11.39,
+   "slips": 2,
+   "episodes_with_slip": 2,
+   "knocked_over": 1,
+   "event_fully_applied": 100,
+   "still_placed_1s_later": 92,
+   "palm_jerk_rms_median": 36.59,
+   "action_change_median": 0.063,
+   "handling": {
+    "peak_palm_speed_m_s": 0.42,
+    "fingers_touching": 3.0,
+    "thumb_tip_share_of_carry": 0.0,
+    "thumb_side_share_of_carry": 0.0,
+    "thumb_opposition_deg": null,
+    "early_releases": 10,
+    "release_speed_m_s": 0.022
+   },
+   "planning_wall_ms_per_step": 0.139,
+   "planning_cpu_ms_per_step": 0.138,
+   "failed_seeds": [
+    70001,
+    70008,
+    70016,
+    70048,
+    70049,
+    70050,
+    70080,
+    70083
+   ]
+  },
+  "skills": {
+   "seeds": [
+    70000,
+    70099
+   ],
+   "n": 100,
+   "successes": 88,
+   "success": 0.88,
+   "wilson95": [
+    0.8019,
+    0.93
+   ],
+   "time_s_median": 4.14,
+   "placement_error_mm_median": 5.35,
+   "placement_error_mm_p90": 17.1,
+   "peak_force_N_median": 5.94,
+   "peak_force_N_max": 10.85,
+   "slips": 6,
+   "episodes_with_slip": 6,
+   "knocked_over": 5,
+   "event_fully_applied": 100,
+   "still_placed_1s_later": 88,
+   "palm_jerk_rms_median": 51.94,
+   "action_change_median": 0.043,
+   "handling": {
+    "peak_palm_speed_m_s": 0.55,
+    "fingers_touching": 4.0,
+    "thumb_tip_share_of_carry": 0.0,
+    "thumb_side_share_of_carry": 1.0,
+    "thumb_opposition_deg": null,
+    "early_releases": 25,
+    "release_speed_m_s": 0.029
+   },
+   "planning_wall_ms_per_step": 2.453,
+   "planning_cpu_ms_per_step": 2.303,
+   "failed_seeds": [
+    70001,
+    70016,
+    70020,
+    70047,
+    70049,
+    70054,
+    70056,
+    70068,
+    70080,
+    70083,
+    70086,
+    70098
+   ]
+  }
+ }
+}

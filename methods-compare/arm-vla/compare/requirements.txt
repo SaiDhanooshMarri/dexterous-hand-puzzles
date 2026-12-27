@@ -1,0 +1,10 @@
+# running, evaluating and filming
+mujoco==3.17.0        # results change slightly between versions
+numpy
+pillow
+imageio-ffmpeg
+# training (GPU recommended), and reading the PPO checkpoints
+jax[cuda12]           # plain "jax" is enough for evaluation on a CPU
+mujoco-mjx==3.17.0
+flax
+optax

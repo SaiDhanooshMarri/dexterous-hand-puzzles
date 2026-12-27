@@ -33,6 +33,7 @@ The learned policies work without cameras: they use only joint states and finger
 | 11 | [Typing an e-mail on a laptop](#11-typing-an-e-mail-on-a-laptop) | Done (v1) | Keys found by camera (41/41, 0.5 mm error); the e-mail typed **exactly in 6 of 7 runs**, fingertips only |
 | 12 | [Whiteboard: erase and rewrite](#12-whiteboard-erase-and-rewrite) | Done (v1) | One hand erases "HELLO" (**90 %**), the other writes "ROBOT" (**92-95 %** of the letters, **0 breaks**) with a marker in a fingertip grip; 6 of 6 varied runs, no drops |
 | 13 | [Open a water bottle and pour a glass](#13-open-a-water-bottle-and-pour-a-glass) | Done (v1) | Cap unscrewed with a fingertip tripod, glass poured to within **2.1 points** of the target, **8 of 8** varied runs with no drop or crush; fixed weak and strong grips fail **4 of 4** |
+| 14 | [Learning methods compared](#14-learning-methods-compared) | Done | Imitation, PPO, MPC and planners on the same tasks and starts. PPO from demonstrations: insertion **99.6 %**, stacking **99.6 %**, pouring **95.6 %** while something goes wrong |
 
 ---
 
@@ -478,6 +479,31 @@ The video run took the cap off in 20 s, filled the glass to 62.9 % (target 60 %)
 
 ---
 
+## 14. Learning methods compared
+
+**What.** One arm and hand, four tasks (pick and place, insertion by touch, stacking cups, pouring a wanted amount), and the same starts for every method:
+imitation learning, PPO, model predictive control, a rule-based planner, and a planner that calls learned skills.
+
+**Why.** Most demos show one method on its own task. I wanted to see which one I should reach for, and when.
+
+![Five methods pour a wanted amount](media/five_methods_pour.png)
+
+[Insertion](media/five_methods_insert.mp4) · [Stacking](media/five_methods_stack.mp4) · [Pouring](media/five_methods_pour.mp4)
+
+| Success while something goes wrong | Insertion by touch | Stacking | Pouring |
+|---|---|---|---|
+| **PPO from demonstrations** | **99.6 %** | **99.6 %** | 95.6 % |
+| Imitation | 77 % | 95 % | 95 % |
+| Planner with learned skills | 74 % | 96 % | **99.8 %** |
+| Rule-based planner | 96 % | 98 % | **100 %** |
+| Model predictive control | 1 % | 0 % | 0 % |
+
+**Result.** PPO that starts from demonstrations is about three times as fast as the controller it learned from and the best at insertion and stacking, but it pushes harder and spills a
+little. The written rules win at pouring. PPO without demonstrations never succeeded, and my MPC is too weak for these tasks. Object positions come from the
+simulator. All numbers, limits and code: [methods-compare/arm-vla/compare](methods-compare/arm-vla/compare/README.md).
+
+---
+
 ## Repository layout
 
 ```
@@ -514,6 +540,7 @@ src/
     runs/grasp/best/        trained grasp policy
     runs/fingertip_slide/best/  trained tile-slide policy
   models/                   trained material and slip models
+methods-compare/            section 14: tasks, methods, protocols and results (MuJoCo)
 results/                    evaluation results behind the tables above
 media/                      videos and stills
 ```
@@ -565,3 +592,11 @@ All code is original. Ideas from others used in the bottle task (section 13):
 - Stick-slip friction as a saturated spring with a dragged anchor: Dahl 1968.
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The original code here is under the [MIT License](LICENSE).
+
+## Purpose and disclaimer
+
+This is a personal learning and research project. It is not a product and is not affiliated with any company or university named here.
+
+- **Simulation only.** Nothing here has been tested or approved for use on real robots. Please do not rely on it for safety, medical or traffic decisions.
+- **Third-party work.** The code is my own. The libraries, robot models and assets it uses belong to their authors and keep their own licences, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Product names and trademarks belong to their owners, who do not sponsor or endorse this project.
+- **Something not credited correctly?** Please open an issue and I will fix it quickly.

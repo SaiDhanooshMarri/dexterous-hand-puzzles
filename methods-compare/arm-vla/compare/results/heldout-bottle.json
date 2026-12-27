@@ -1,0 +1,275 @@
+{
+ "mujoco": "3.17.0",
+ "note": "time and placement error: successful episodes only; force, slips and compute: all episodes; control step = 40 ms; planning compute is measured on one CPU core per method (MPC could be spread over several)",
+ "methods": {
+  "agentic": {
+   "seeds": [
+    70000,
+    70099
+   ],
+   "n": 100,
+   "successes": 96,
+   "success": 0.96,
+   "wilson95": [
+    0.9016,
+    0.9843
+   ],
+   "time_s_median": 3.92,
+   "placement_error_mm_median": 4.6,
+   "placement_error_mm_p90": 12.4,
+   "peak_force_N_median": 5.86,
+   "peak_force_N_max": 13.84,
+   "slips": 0,
+   "episodes_with_slip": 0,
+   "knocked_over": 4,
+   "event_fully_applied": 100,
+   "still_placed_1s_later": 96,
+   "palm_jerk_rms_median": 64.42,
+   "action_change_median": 0.0572,
+   "handling": {
+    "peak_palm_speed_m_s": 0.54,
+    "fingers_touching": 4.0,
+    "thumb_tip_share_of_carry": 0.0,
+    "thumb_side_share_of_carry": 1.0,
+    "thumb_opposition_deg": null,
+    "early_releases": 28,
+    "release_speed_m_s": 0.029
+   },
+   "planning_wall_ms_per_step": 2.36,
+   "planning_cpu_ms_per_step": 2.186,
+   "failed_seeds": [
+    70006,
+    70025,
+    70028,
+    70087
+   ]
+  },
+  "imitation": {
+   "seeds": [
+    70000,
+    70099
+   ],
+   "n": 100,
+   "successes": 92,
+   "success": 0.92,
+   "wilson95": [
+    0.85,
+    0.9589
+   ],
+   "time_s_median": 4.0,
+   "placement_error_mm_median": 6.85,
+   "placement_error_mm_p90": 13.7,
+   "peak_force_N_median": 5.84,
+   "peak_force_N_max": 12.15,
+   "slips": 8,
+   "episodes_with_slip": 8,
+   "knocked_over": 7,
+   "event_fully_applied": 100,
+   "still_placed_1s_later": 92,
+   "palm_jerk_rms_median": 46.82,
+   "action_change_median": 0.0406,
+   "handling": {
+    "peak_palm_speed_m_s": 0.54,
+    "fingers_touching": 4.0,
+    "thumb_tip_share_of_carry": 0.0,
+    "thumb_side_share_of_carry": 0.99,
+    "thumb_opposition_deg": null,
+    "early_releases": 21,
+    "release_speed_m_s": 0.021
+   },
+   "planning_wall_ms_per_step": 0.232,
+   "planning_cpu_ms_per_step": 0.215,
+   "failed_seeds": [
+    70005,
+    70022,
+    70025,
+    70047,
+    70076,
+    70084,
+    70088,
+    70097
+   ]
+  },
+  "mpc": {
+   "seeds": [
+    70000,
+    70024
+   ],
+   "n": 25,
+   "successes": 2,
+   "success": 0.08,
+   "wilson95": [
+    0.0222,
+    0.2497
+   ],
+   "time_s_median": 5.94,
+   "placement_error_mm_median": 15.05,
+   "placement_error_mm_p90": 16.8,
+   "peak_force_N_median": 12.99,
+   "peak_force_N_max": 46.09,
+   "slips": 10,
+   "episodes_with_slip": 10,
+   "knocked_over": 5,
+   "event_fully_applied": 24,
+   "still_placed_1s_later": 2,
+   "palm_jerk_rms_median": 28.9,
+   "action_change_median": 0.0586,
+   "handling": {
+    "peak_palm_speed_m_s": 0.49,
+    "fingers_touching": 2.41,
+    "thumb_tip_share_of_carry": 0.28,
+    "thumb_side_share_of_carry": 0.94,
+    "thumb_opposition_deg": 148.0,
+    "early_releases": 2,
+    "release_speed_m_s": 0.333
+   },
+   "planning_wall_ms_per_step": 902.166,
+   "planning_cpu_ms_per_step": 901.258,
+   "failed_seeds": [
+    70000,
+    70001,
+    70002,
+    70003,
+    70004,
+    70005,
+    70006,
+    70007,
+    70008,
+    70009,
+    70010,
+    70011,
+    70012,
+    70013,
+    70015,
+    70016,
+    70017,
+    70018,
+    70019,
+    70020,
+    70021,
+    70023,
+    70024
+   ]
+  },
+  "ppo": {
+   "seeds": [
+    70000,
+    70099
+   ],
+   "n": 100,
+   "successes": 99,
+   "success": 0.99,
+   "wilson95": [
+    0.9455,
+    0.9982
+   ],
+   "time_s_median": 1.36,
+   "placement_error_mm_median": 12.4,
+   "placement_error_mm_p90": 17.6,
+   "peak_force_N_median": 8.51,
+   "peak_force_N_max": 12.62,
+   "slips": 0,
+   "episodes_with_slip": 0,
+   "knocked_over": 1,
+   "event_fully_applied": 93,
+   "still_placed_1s_later": 99,
+   "palm_jerk_rms_median": 149.06,
+   "action_change_median": 0.141,
+   "handling": {
+    "peak_palm_speed_m_s": 1.54,
+    "fingers_touching": 2.14,
+    "thumb_tip_share_of_carry": 0.0,
+    "thumb_side_share_of_carry": 1.0,
+    "thumb_opposition_deg": 127.0,
+    "early_releases": 98,
+    "release_speed_m_s": 0.118
+   },
+   "planning_wall_ms_per_step": 0.15,
+   "planning_cpu_ms_per_step": 0.143,
+   "failed_seeds": [
+    70031
+   ]
+  },
+  "ppo_gentle": {
+   "seeds": [
+    70000,
+    70099
+   ],
+   "n": 100,
+   "successes": 99,
+   "success": 0.99,
+   "wilson95": [
+    0.9455,
+    0.9982
+   ],
+   "time_s_median": 1.8,
+   "placement_error_mm_median": 19.6,
+   "placement_error_mm_p90": 23.9,
+   "peak_force_N_median": 6.72,
+   "peak_force_N_max": 7.67,
+   "slips": 1,
+   "episodes_with_slip": 1,
+   "knocked_over": 1,
+   "event_fully_applied": 91,
+   "still_placed_1s_later": 99,
+   "palm_jerk_rms_median": 49.1,
+   "action_change_median": 0.0878,
+   "handling": {
+    "peak_palm_speed_m_s": 0.42,
+    "fingers_touching": 3.0,
+    "thumb_tip_share_of_carry": 0.0,
+    "thumb_side_share_of_carry": 0.0,
+    "thumb_opposition_deg": null,
+    "early_releases": 56,
+    "release_speed_m_s": 0.072
+   },
+   "planning_wall_ms_per_step": 0.134,
+   "planning_cpu_ms_per_step": 0.133,
+   "failed_seeds": [
+    70031
+   ]
+  },
+  "skills": {
+   "seeds": [
+    70000,
+    70099
+   ],
+   "n": 100,
+   "successes": 96,
+   "success": 0.96,
+   "wilson95": [
+    0.9016,
+    0.9843
+   ],
+   "time_s_median": 4.08,
+   "placement_error_mm_median": 7.35,
+   "placement_error_mm_p90": 14.2,
+   "peak_force_N_median": 5.92,
+   "peak_force_N_max": 8.12,
+   "slips": 0,
+   "episodes_with_slip": 0,
+   "knocked_over": 4,
+   "event_fully_applied": 100,
+   "still_placed_1s_later": 96,
+   "palm_jerk_rms_median": 50.56,
+   "action_change_median": 0.044,
+   "handling": {
+    "peak_palm_speed_m_s": 0.55,
+    "fingers_touching": 4.0,
+    "thumb_tip_share_of_carry": 0.0,
+    "thumb_side_share_of_carry": 0.98,
+    "thumb_opposition_deg": null,
+    "early_releases": 25,
+    "release_speed_m_s": 0.026
+   },
+   "planning_wall_ms_per_step": 1.96,
+   "planning_cpu_ms_per_step": 1.948,
+   "failed_seeds": [
+    70007,
+    70022,
+    70047,
+    70082
+   ]
+  }
+ }
+}

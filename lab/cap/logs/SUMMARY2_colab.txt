@@ -1,0 +1,23 @@
+CAP2_END ALL_DONE
+chres net_0060: reward 17.731, success 100.0 %, force 8.15 N, n 32
+chres net_last: reward 17.728, success 100.0 %, force 7.90 N, n 32
+chres net_0080: reward 17.192, success 96.9 %, force 7.92 N, n 32
+chfix 8: reward 17.797, success 100.0 %, force 8.00 N, n 32
+chfix 7: reward 17.231, success 93.8 %, force 7.00 N, n 32
+chfix 9: reward 17.050, success 100.0 %, force 9.00 N, n 32
+chfix 10: reward 16.275, success 100.0 %, force 10.00 N, n 32
+chfix 3: reward 16.082, success 56.2 %, force 3.00 N, n 32
+chfix 6: reward 14.920, success 62.5 %, force 6.00 N, n 32
+chfix 12: reward 14.682, success 100.0 %, force 12.00 N, n 32
+100 episodes, the same for all (seeds 310000 ...)
+| Method | Loosened % | Tipped or lost % | Time, median s | Turn, mean deg | Mean grip N | Reward |
+|---|---|---|---|---|---|---|
+| Residual on fixed 8 N (learned) | 96.0 [90.2-98.4] | 1.0 [0.2-5.4] | 31.0 | 375 | 8.1 | 17.09 |
+| Fixed 8 N | 93.0 [86.3-96.6] | 1.0 [0.2-5.4] | 31.0 | 372 | 8.0 | 16.87 |
+| Fixed 12 N | 99.0 [94.6-99.8] | 1.0 [0.2-5.4] | 31.0 | 374 | 12.0 | 14.42 |
+| Teacher (knows friction and thread) | 50.0 [40.4-59.6] | 15.0 [9.3-23.3] | 35.3 | 317 | 4.3 | 13.34 |
+residual minus fixed8: loosened +0.030 [+0.000, +0.070], time -0.393 [-0.571, -0.225], grip +0.146 [+0.143, +0.149], reward +0.217 [+0.022, +0.466]
+residual minus fixed12: loosened -0.030 [-0.070, +0.000], time +0.571 [+0.239, +0.918], grip -3.854 [-3.857, -3.851], reward +2.669 [+2.383, +2.893]
+residual minus teacher: loosened +0.460 [+0.360, +0.560], time -1.084 [-2.369, +0.262], grip +3.827 [+3.596, +4.052], reward +3.749 [+2.117, +5.444]
+best tuned fixed grip (choice seeds): fixed8
+VERDICT: PASS (beats fixed 8 N: yes; beats the best tuned fixed grip: yes; rule: reward difference 95 % interval above zero and loosened share not lower by more than 3 points)

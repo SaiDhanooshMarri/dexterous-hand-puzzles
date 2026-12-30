@@ -1,0 +1,21 @@
+RX2_END ALL_DONE
+load:1.2:0: reward -7.873, lost 42.2 %, force/need 1.83, n 64
+load:0.8:1: reward -7.983, lost 62.5 %, force/need 1.15, n 64
+load:1.2:1: reward -7.999, lost 32.8 %, force/need 2.18, n 64
+load:0.8:0: reward -8.039, lost 65.6 %, force/need 1.06, n 64
+300 episodes, the same for all
+| Method | Dropped % | Moved in the hand, median mm | Force / smallest possible | Mean force N | Largest force N | Reward |
+|---|---|---|---|---|---|---|
+| Learned grip | 0.3 [0.1-1.9] | 5.8 | 1.45 | 3.3 | 4.7 | -2.15 |
+| Repaired reflex (grip in proportion to load, slip boost) | 33.3 [28.2-38.8] | 5.8 | 2.05 | 4.4 | 5.5 | -7.58 |
+| Old hand-written reflex | 83.0 [78.3-86.8] | 22.6 | 1.52 | 2.9 | 3.9 | -10.11 |
+| Imitation only | 2.3 [1.1-4.7] | 4.4 | 1.63 | 4.1 | 5.7 | -2.74 |
+| Fixed 3 N | 29.0 [24.2-34.4] | 6.3 | 1.45 | 3.0 | 3.1 | -4.87 |
+| Fixed 5 N | 1.7 [0.7-3.8] | 3.1 | 2.37 | 5.0 | 5.0 | -4.67 |
+| Teacher (knows weight and friction) | 0.3 [0.1-1.9] | 4.3 | 1.61 | 4.1 | 5.6 | -2.51 |
+learned minus load: dropped -0.330 [-0.383, -0.277], force/need -0.597 [-0.719, -0.478], reward +5.438 [+5.153, +5.731]
+learned minus rule: dropped -0.827 [-0.867, -0.783], force/need -0.063 [-0.215, +0.065], reward +7.965 [+7.679, +8.253]
+learned minus imitation: dropped -0.020 [-0.040, -0.003], force/need -0.174 [-0.216, -0.133], reward +0.593 [+0.444, +0.746]
+learned minus fixed3: dropped -0.287 [-0.337, -0.237], force/need +0.001 [-0.027, +0.029], reward +2.727 [+2.308, +3.149]
+learned minus fixed5: dropped -0.013 [-0.027, -0.003], force/need -0.919 [-0.992, -0.845], reward +2.526 [+2.304, +2.750]
+learned minus teacher: dropped +0.000 [-0.010, +0.010], force/need -0.157 [-0.200, -0.115], reward +0.369 [+0.260, +0.478]

@@ -1,0 +1,46 @@
+{
+  "about": "Every simulated sensor of a station, in one place. The code reads it, and docs.py writes the table in README.md from it. 'noise' is one standard deviation, in the sensor's own units, drawn per reading. 'gain_error' and 'bias' are drawn once per episode. These are plausible values for hardware of this kind, not a calibration of a specific product.",
+  "fingertip_force": {
+    "label": "Fingertip force", "units": "N", "place": "under each of the 5 fingertip pads, both hands", "size_mm": [15, 20],
+    "resolution": "1 value per pad, 0.02 N steps", "quantum": 0.02, "range": [0, 20], "rate_hz": 200, "noise": 0.03,
+    "gain_error": 0.05, "bias": 0.0, "delay_s": 0.005,
+    "sees": "how hard each finger presses, first touch, loss of contact",
+    "misses": "where on the pad the contact is, its shape, the direction of the force"},
+  "tactile_grid": {
+    "label": "Tactile grid", "units": "N per taxel", "place": "on the palm side of each fingertip pad", "size_mm": [15, 20],
+    "resolution": "8 x 8 taxels, 1.9 x 2.5 mm each", "taxels": 8, "spread_taxels": 0.8, "quantum": 0.005, "range": [0, 2], "rate_hz": 100,
+    "noise": 0.006, "gain_error": 0.05, "bias": 0.0, "delay_s": 0.01,
+    "sees": "pressure map: place, size and shape of the contact, edges, rolling",
+    "misses": "sideways (shear) force, details smaller than a taxel"},
+  "gel_camera": {
+    "label": "Vision-based tactile (gel)", "units": "RGB image; marker shift in pixels, dent in mm", "place": "soft pad with a small camera behind it, in each fingertip", "size_mm": [15, 20],
+    "resolution": "72 x 96 pixels, 6 x 8 printed markers", "pixels": [72, 96], "markers": [6, 8], "range": [0, 255], "rate_hz": 50, "noise": 2.0,
+    "marker_noise_px": 0.08, "dent_noise_mm": 0.01, "gain_error": 0.05, "bias": 0.0, "delay_s": 0.03,
+    "gel": {"depth_per_kpa_mm": 0.012, "max_depth_mm": 1.2, "spread_mm": 0.9, "shear_mm_per_kpa": 0.06, "shear_spread_mm": 2.0},
+    "sees": "fine contact shape and, through the markers, how far the skin is dragged sideways",
+    "misses": "anything before contact; slower than a force sensor (camera rate plus processing)"},
+  "wrist_camera": {
+    "label": "Wrist camera (RGB and depth)", "units": "RGB 0-255, depth in m", "place": "on a short bracket at the palm side of the wrist, looking at the fingertips", "size_mm": [25, 25],
+    "resolution": "320 x 240 pixels, 75 deg vertical view", "pixels": [320, 240], "fovy_deg": 75, "pos": [0.0, 0.062, 0.055], "look_at": [-0.005, 0.066, -0.09],
+    "range": [0.05, 1.5], "rate_hz": 30, "noise": 2.0, "depth_noise_m": 0.0015, "gain_error": 0.0, "bias": 0.0, "delay_s": 0.04,
+    "sees": "the object before contact, its pose in the hand, visible sliding",
+    "misses": "forces; whatever the fingers hide"},
+  "head_camera": {
+    "label": "Head camera (RGB and depth)", "units": "RGB 0-255, depth in m", "place": "above the torso, looking down on the bench", "size_mm": [90, 25],
+    "resolution": "320 x 240 pixels, 58 deg vertical view", "pixels": [320, 240], "fovy_deg": 58, "pos": [0.02, 0.0, 1.62], "look_at": [0.42, -0.05, 0.78],
+    "range": [0.2, 4.0], "rate_hz": 30, "noise": 2.0, "depth_noise_m": 0.003, "gain_error": 0.0, "bias": 0.0, "delay_s": 0.04,
+    "sees": "the whole work area, both hands, all objects",
+    "misses": "contact, small movements, the side turned away"},
+  "joint_position": {
+    "label": "Joint position", "units": "rad", "place": "encoder in each of the 54 joints", "size_mm": null,
+    "resolution": "54 values, 0.0005 rad steps", "quantum": 0.0005, "range": [-3.5, 3.5], "rate_hz": 200, "noise": 0.0005, "gain_error": 0.0,
+    "bias": 0.002, "delay_s": 0.005,
+    "sees": "where the hand is, fingers closing further than expected",
+    "misses": "contact by itself"},
+  "joint_torque": {
+    "label": "Motor torque", "units": "N m", "place": "estimated from motor current in each of the 54 joints", "size_mm": null,
+    "resolution": "54 values, 0.002 N m steps", "quantum": 0.002, "range": [-40, 40], "rate_hz": 200, "noise": 0.006, "noise_arm": 0.06, "gain_error": 0.03,
+    "bias": 0.004, "bias_arm": 0.1, "delay_s": 0.005,
+    "sees": "contact force without any skin sensor, once it is well above friction and noise",
+    "misses": "light touch, the place of contact on the finger"}
+}

@@ -1,0 +1,353 @@
+{
+ "tuning_episodes": 116,
+ "test_episodes": 188,
+ "test_slides": 89,
+ "left_out_unclear": [
+  4,
+  12
+ ],
+ "choice": {
+  "Fingertip force": {
+   "feature": "jump",
+   "threshold": 0.20924179418182373,
+   "tuning": {
+    "drop": 0.519,
+    "jump": 0.577,
+    "low": 0.288
+   }
+  },
+  "Tactile grid": {
+   "feature": "pattern",
+   "threshold": 0.5537081824073792,
+   "tuning": {
+    "centre": 0.404,
+    "pattern": 0.558
+   }
+  },
+  "Gel camera": {
+   "feature": "load",
+   "threshold": 0.4613508449325561,
+   "tuning": {
+    "load": 0.885,
+    "ratio": 0.038,
+    "rate": 0.192
+   }
+  },
+  "Wrist camera": {
+   "feature": "motion",
+   "threshold": 0.6231909857521057,
+   "tuning": {
+    "motion": 0.712,
+    "sum3": 0.673
+   }
+  },
+  "Joint angle and torque": {
+   "feature": "load",
+   "threshold": 0.03938594452756358,
+   "tuning": {
+    "load": 0.654,
+    "torque": 0.0,
+    "motion": 0.596
+   }
+  },
+  "All together": {
+   "feature": "any",
+   "threshold": 1.178693579269409,
+   "tuning": {}
+  }
+ },
+ "table": [
+  {
+   "sensor": "Fingertip force",
+   "feature": "jump",
+   "caught_5mm": [
+    47,
+    89,
+    [
+     42.5,
+     62.8
+    ]
+   ],
+   "caught": [
+    85,
+    89,
+    [
+     89.0,
+     98.2
+    ]
+   ],
+   "delay_ms": [
+    124.5,
+    [
+     78.6,
+     182.7
+    ]
+   ],
+   "slid_mm": [
+    4.37,
+    [
+     2.5,
+     5.4
+    ]
+   ],
+   "false_alarms": [
+    1,
+    188,
+    [
+     0.1,
+     3.0
+    ]
+   ]
+  },
+  {
+   "sensor": "Tactile grid",
+   "feature": "pattern",
+   "caught_5mm": [
+    59,
+    89,
+    [
+     56.0,
+     75.3
+    ]
+   ],
+   "caught": [
+    86,
+    89,
+    [
+     90.6,
+     98.8
+    ]
+   ],
+   "delay_ms": [
+    111.8,
+    [
+     96.3,
+     136.6
+    ]
+   ],
+   "slid_mm": [
+    3.52,
+    [
+     3.1,
+     4.3
+    ]
+   ],
+   "false_alarms": [
+    1,
+    188,
+    [
+     0.1,
+     3.0
+    ]
+   ],
+   "earlier_than_force": [
+    42,
+    39,
+    [
+     41.1,
+     62.4
+    ]
+   ]
+  },
+  {
+   "sensor": "Gel camera",
+   "feature": "load",
+   "caught_5mm": [
+    79,
+    89,
+    [
+     80.5,
+     93.8
+    ]
+   ],
+   "caught": [
+    86,
+    89,
+    [
+     90.6,
+     98.8
+    ]
+   ],
+   "delay_ms": [
+    62.3,
+    [
+     57.3,
+     66.6
+    ]
+   ],
+   "slid_mm": [
+    0.8,
+    [
+     0.6,
+     1.1
+    ]
+   ],
+   "false_alarms": [
+    3,
+    188,
+    [
+     0.5,
+     4.6
+    ]
+   ],
+   "earlier_than_force": [
+    69,
+    19,
+    [
+     68.7,
+     85.7
+    ]
+   ]
+  },
+  {
+   "sensor": "Wrist camera",
+   "feature": "motion",
+   "caught_5mm": [
+    72,
+    89,
+    [
+     71.5,
+     87.7
+    ]
+   ],
+   "caught": [
+    88,
+    89,
+    [
+     93.9,
+     99.8
+    ]
+   ],
+   "delay_ms": [
+    86.4,
+    [
+     79.2,
+     90.0
+    ]
+   ],
+   "slid_mm": [
+    1.35,
+    [
+     1.0,
+     1.9
+    ]
+   ],
+   "false_alarms": [
+    0,
+    188,
+    [
+     0.0,
+     2.0
+    ]
+   ],
+   "earlier_than_force": [
+    54,
+    30,
+    [
+     53.6,
+     73.7
+    ]
+   ]
+  },
+  {
+   "sensor": "Joint angle and torque",
+   "feature": "load",
+   "caught_5mm": [
+    61,
+    89,
+    [
+     58.3,
+     77.2
+    ]
+   ],
+   "caught": [
+    87,
+    89,
+    [
+     92.2,
+     99.4
+    ]
+   ],
+   "delay_ms": [
+    126.9,
+    [
+     92.7,
+     139.6
+    ]
+   ],
+   "slid_mm": [
+    2.58,
+    [
+     1.9,
+     3.0
+    ]
+   ],
+   "false_alarms": [
+    3,
+    188,
+    [
+     0.5,
+     4.6
+    ]
+   ],
+   "earlier_than_force": [
+    49,
+    29,
+    [
+     51.7,
+     72.7
+    ]
+   ]
+  },
+  {
+   "sensor": "All together",
+   "feature": "any",
+   "caught_5mm": [
+    88,
+    89,
+    [
+     93.9,
+     99.8
+    ]
+   ],
+   "caught": [
+    88,
+    89,
+    [
+     93.9,
+     99.8
+    ]
+   ],
+   "delay_ms": [
+    76.6,
+    [
+     67.4,
+     84.5
+    ]
+   ],
+   "slid_mm": [
+    1.1,
+    [
+     1.0,
+     1.2
+    ]
+   ],
+   "false_alarms": [
+    3,
+    188,
+    [
+     0.5,
+     4.6
+    ]
+   ],
+   "earlier_than_force": [
+    62,
+    12,
+    [
+     73.8,
+     90.5
+    ]
+   ]
+  }
+ ]
+}

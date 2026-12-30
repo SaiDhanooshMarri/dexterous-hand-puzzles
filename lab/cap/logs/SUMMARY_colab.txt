@@ -1,0 +1,25 @@
+CAP_END ALL_DONE
+net_last: reward 15.277, success 58.3 %, force 3.94 N, n 48
+net_0140: reward 15.133, success 58.3 %, force 3.98 N, n 48
+net_0120: reward 15.093, success 58.3 %, force 4.09 N, n 48
+100 episodes, the same for all
+| Method | Loosened % | Tipped or lost % | Time, median s | Turn, mean deg | Mean grip N | Largest grip N | Reward |
+|---|---|---|---|---|---|---|---|
+| Learned grip | 64.0 [54.2-72.7] | 16.0 [10.1-24.4] | 34.2 | 323 | 3.9 | 5.4 | 14.34 |
+| Imitation only | 50.0 [40.4-59.6] | 28.0 [20.1-37.5] | 34.2 | 295 | 4.3 | 5.2 | 11.44 |
+| Teacher (knows friction and thread) | 43.0 [33.7-52.8] | 26.0 [18.4-35.4] | 33.2 | 290 | 4.5 | 4.5 | 11.06 |
+| Fixed 3 N | 60.0 [50.2-69.1] | 13.0 [7.8-21.0] | 36.4 | 325 | 3.0 | 3.0 | 15.81 |
+| Fixed 5 N | 37.0 [28.2-46.8] | 28.0 [20.1-37.5] | 36.4 | 278 | 5.0 | 5.0 | 9.79 |
+| Fixed 8 N (scripted teacher) | 91.0 [83.8-95.2] | 5.0 [2.2-11.2] | 31.0 | 365 | 8.0 | 8.0 | 16.13 |
+| Fixed 12 N | 98.0 [93.0-99.4] | 2.0 [0.6-7.0] | 31.0 | 373 | 12.0 | 12.0 | 14.13 |
+| Imitation, fingertip force only | 43.0 [33.7-52.8] | 33.0 [24.6-42.7] | 31.1 | 280 | 4.5 | 5.8 | 10.00 |
+learned minus imitation: loosened +0.140 [+0.080, +0.210], time +0.194 [-0.993, +1.494], grip -0.413 [-0.495, -0.337], reward +2.900 [+1.681, +4.254]
+learned minus teacher: loosened +0.210 [+0.130, +0.290], time +0.778 [-0.674, +2.345], grip -0.582 [-0.847, -0.320], reward +3.288 [+1.961, +4.746]
+learned minus fixed3: loosened +0.040 [+0.000, +0.090], time -1.473 [-2.525, -0.553], grip +0.892 [+0.748, +1.041], reward -1.467 [-2.417, -0.560]
+learned minus fixed5: loosened +0.270 [+0.190, +0.360], time +0.277 [-1.302, +1.971], grip -1.108 [-1.252, -0.959], reward +4.556 [+3.121, +6.112]
+learned minus fixed8: loosened -0.270 [-0.360, -0.190], time -0.331 [-1.836, +1.122], grip -4.108 [-4.252, -3.959], reward -1.784 [-3.273, -0.358]
+learned minus fixed12: loosened -0.340 [-0.430, -0.250], time +0.203 [-1.112, +1.504], grip -8.108 [-8.252, -7.959], reward +0.215 [-1.304, +1.661]
+learned minus only_force: loosened +0.210 [+0.130, +0.290], time +1.360 [-0.075, +2.868], grip -0.631 [-0.808, -0.448], reward +4.346 [+2.869, +5.897]
+imitation minus only_force: loosened +0.070 [+0.030, +0.120], time +1.166 [+0.056, +2.350], grip -0.218 [-0.396, -0.038], reward +1.446 [+0.449, +2.650]
+NOTE: machine restarted 29 16:14; only_joints stopped at 52/100 and only_nothing not run (ablations left out)
+

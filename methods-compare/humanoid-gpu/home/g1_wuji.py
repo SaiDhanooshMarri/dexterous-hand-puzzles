@@ -20,8 +20,9 @@ import mujoco
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
+ROOM = next((p for p in (ROOT / "humanoid-city", ROOT / "room") if p.exists()), ROOT / "humanoid-city")   # "room" in the repository
 import os
-G1_XML = Path(os.environ.get("G1_XML", ROOT / "humanoid-city" / "assets" / "mujoco_menagerie" / "unitree_g1" / "g1.xml"))
+G1_XML = Path(os.environ.get("G1_XML", ROOM / "assets" / "mujoco_menagerie" / "unitree_g1" / "g1.xml"))
 WUJI_DIR = Path(os.environ.get("WUJI_DIR", ROOT / "assets" / "wuji-description" / "hand2" / "hand2_2" / "body" / "mjcf"))
 
 FINGERS = ["thumb", "index_finger", "middle_finger", "ring_finger", "pinky"]

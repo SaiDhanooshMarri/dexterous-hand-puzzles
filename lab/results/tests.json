@@ -1,0 +1,14 @@
+{
+ "reset leaves no trace": true,
+ "state restore, same station": true,
+ "state restore, fresh station": true,
+ "state size kB": 85.3,
+ "five stations = single station": [
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "five stations, s": 11.3
+}

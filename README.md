@@ -34,6 +34,7 @@ The learned policies work without cameras: they use only joint states and finger
 | 12 | [Whiteboard: erase and rewrite](#12-whiteboard-erase-and-rewrite) | Done (v1) | One hand erases "HELLO" (**90 %**), the other writes "ROBOT" (**92-95 %** of the letters, **0 breaks**) with a marker in a fingertip grip; 6 of 6 varied runs, no drops |
 | 13 | [Open a water bottle and pour a glass](#13-open-a-water-bottle-and-pour-a-glass) | Done (v1) | Cap unscrewed with a fingertip tripod, glass poured to within **2.1 points** of the target, **8 of 8** varied runs with no drop or crush; fixed weak and strong grips fail **4 of 4** |
 | 14 | [Learning methods compared](#14-learning-methods-compared) | Done | Imitation, PPO, MPC and planners on the same tasks and starts. PPO from demonstrations: insertion **99.6 %**, stacking **99.6 %**, pouring **95.6 %** while something goes wrong |
+| 15 | [Two-arm lab](#15-two-arm-lab) | Done (lab), cap task in progress | 1-5 identical two-arm stations. Learned grip: dropped **0.7 %** of 300 test holds with **40 % less force** than a fixed 5 N grip. Two-hand bottle cap, round 1: no gain over a fixed 8 N grip (64 % vs 91 % loosened) |
 
 ---
 
@@ -504,6 +505,84 @@ simulator. All numbers, limits and code: [methods-compare/arm-vla/compare](metho
 
 ---
 
+## 15. Two-arm lab
+
+**What.** One reusable workbench for every hand task from now on: an OpenArm v2.0 torso with both arms, two Wuji Hand 2 hands and a bench.
+`make_lab(stations=1..5)` puts up to five identical stations side by side, one process each. A new task brings only its objects, its start and its success test.
+On it, three trained tasks so far: holding an object just firmly enough, a fair rematch against a repaired hand-written reflex, and two hands loosening a bottle cap.
+
+**Why.** Each earlier project had its own bench, its own robot setup and its own idea of a touch sensor, so every new task started from zero and nothing
+was comparable. The lab fixes the robot, the sensors (seven kinds, one config file) and the test rules once.
+
+![Five stations in one room](lab/pictures/lab_row.jpg)
+
+**The lab itself.** The same seed gives the same episode bit for bit, alone or in a row of five, and after saving and loading a state. Speed grows with the
+number of stations: 110 physics steps/s for one, 485 for five (140 to 700 MB). Scripted cube and bottle tasks succeed 20 of 20 times each. A sensor study
+asked which kind of touch notices slip first: a simulated gel skin caught 89 % of slides within 5 mm, plain fingertip force 53 %, all senses together 99 %,
+each with at most 2 % false alarms. Details, the sensor table and the API: [lab/README.md](lab/README.md).
+
+### Hold it just firmly enough
+
+Thumb and three fingertips hold a block of unknown weight (120-400 g) and friction (0.35-0.9). During the hold, weight may be poured in and the arm may shake.
+A small network sets the grip force 50 times a second from touch (fingertip force, gel skin) and joint sensors only, with no object pose, weight or friction. It first imitates a teacher that knows the weight and friction (DAgger), then PPO trims the force.
+The rules, the seeds and the final test were fixed before training; the final test was run once, 300 episodes, the same for every method.
+
+[Watch: fixed 3 N vs learned grip, two test episodes](lab/videos/grip_learned_vs_fixed3.mp4) (22 s, half speed). The fixed grip drops the block both times, the learned grip holds.
+
+| Method | Dropped | Force / smallest force that holds |
+|---|---|---|
+| **Learned grip (imitation + PPO)** | **0.7 % [0.2-2.4]** | **1.51** |
+| Imitation only | 0.7 % [0.2-2.4] | 1.63 |
+| Teacher that knows weight and friction | 0.7 % [0.2-2.4] | 1.61 |
+| Fixed 3 N | 29.3 % [24.5-34.7] | 1.55 |
+| Fixed 5 N | 1.7 % [0.7-3.8] | 2.53 |
+| Fixed 8 N | 0.0 % [0.0-1.3] | 4.02 |
+
+Brackets are 95 % intervals. A firm grip never drops anything, so drops and force are always reported together.
+
+* **Same drops as a fixed 5 N grip, with 40 % less force.** The paired difference in drops is -1.0 points [-2.3, 0.0], so no clear difference there;
+  the force saving is clear. A fixed 3 N grip uses about as little force as the network and drops 29 % of the blocks.
+* **PPO lowered the force but not the drops** compared with imitation alone (force ratio 1.51 vs 1.63, drops equal).
+* **Every kind of touch helps.** Networks that imitate with one sense only drop more: gel skin 3.0 %, joints 5.7 %, fingertip force 9.0 %, no touch at all 15.3 %.
+
+**A fair rematch against a hand-written reflex.** My first reflex dropped 81 % of the blocks, worse than a constant 3 N, so beating it meant nothing.
+I rebuilt it to grip in proportion to the load on the wrist, tuned it, and tested everything again once on 300 new episodes:
+
+| Method (new test seeds) | Dropped | Force / smallest force that holds |
+|---|---|---|
+| **Learned grip** | **0.3 % [0.1-1.9]** | **1.45** |
+| Repaired reflex (grip in proportion to the load) | 33.3 % [28.2-38.8] | 2.05 |
+| Old reflex | 83.0 % [78.3-86.8] | 1.52 |
+| Fixed 5 N | 1.7 % [0.7-3.8] | 2.37 |
+
+The learned grip drops 33 points fewer blocks than the repaired reflex and needs 30 % less force. One honest limit: the reflex settings were picked by reward on
+tuning episodes, and the winning setting does not use the slip boost; tuning it on drops instead might give a stronger reflex.
+
+### Two hands loosen a screw cap (round 1)
+
+The left hand holds a 48 mm bottle, the right hand pinches the 50 mm cap with thumb, index and middle finger and turns it in strokes of 55 degrees.
+Success: a full turn within 40 s with the bottle upright. Thread friction changes every episode; the simulator has no screw joint, so the cap does not rise.
+The motion is scripted. The network decides how firmly the right hand pinches, 50 times a second, from fingertip force, joint torque and joint position.
+
+| Method (100 test episodes) | Loosened | Tipped or lost | Mean grip |
+|---|---|---|---|
+| Learned grip (imitation + PPO) | 64 % [54-73] | 16 % | 3.9 N |
+| Imitation only | 50 % [40-60] | 28 % | 4.3 N |
+| Teacher that knows friction and thread | 43 % [34-53] | 26 % | 4.5 N |
+| Fixed 3 N | 60 % [50-69] | 13 % | 3.0 N |
+| **Fixed 8 N** | **91 % [84-95]** | 5 % | 8.0 N |
+| Fixed 12 N | 98 % [93-99] | 2 % | 12.0 N |
+
+**No gain.** Training beat imitation (+14 points) and the privileged teacher, but not a plain fixed grip: fixed 8 N loosened 91 % of the caps and also scored
+the higher reward (difference -1.8 [-3.3, -0.4]). The reward made grip force expensive, so the network learned to hold lightly and lost strokes to slip.
+The data is small (0.6 M PPO steps, choice on 48 episodes, final test on 100), and two one-sense comparisons were lost to a machine restart.
+A second round is running: a small learned correction on top of the fixed 8 N grip, with new test seeds.
+
+All trained runs ran on a cloud CPU machine; the lab itself runs on the laptop. Rules written before training: [lab/reflex/rules.md](lab/reflex/rules.md),
+[lab/cap/rules.md](lab/cap/rules.md). Full tables: `lab/reflex/logs/SUMMARY.txt`, `SUMMARY2_colab.txt`, `lab/cap/logs/SUMMARY_colab.txt`.
+
+---
+
 ## Repository layout
 
 ```
@@ -541,6 +620,14 @@ src/
     runs/fingertip_slide/best/  trained tile-slide policy
   models/                   trained material and slip models
 methods-compare/            section 14: tasks, methods, protocols and results (MuJoCo)
+lab/                        section 15: the two-arm lab (own README)
+  lab.py, tasks.py          stations, make_lab, recording and states; tasks and the scripted hand
+  sensors.py, config/       all seven senses and the station settings in one place
+  grasp.py, kin.py          fingertip grasps, arm and finger kinematics
+  showroom.py, slip_*.py    sensor showroom and the slip study
+  reflex/                   hold it just firmly enough: task, training, report, rules, chosen network, final-test episodes
+  cap/                      two hands loosen a screw cap: task, scripted teacher, training (round 1 and 2), rules, results
+  pictures/, videos/        stills and clips of the lab
 results/                    evaluation results behind the tables above
 media/                      videos and stills
 ```
@@ -566,6 +653,8 @@ media/                      videos and stills
    python src/puzzles/train_fingertip.py --eval-only     # learned tile slide vs scripted baselines
    python src/puzzles/tower_of_hanoi.py --log            # run the Tower of Hanoi, save the episode
    python src/puzzles/render_hanoi.py src/puzzles/data_hanoi/run_0.npz   # render it to MP4
+   python lab/test_lab.py                                # lab checks: same seed, same episode
+   python lab/reflex/hold.py lab/reflex/runs/learned.npz 300000 4   # four holds with the learned grip
    ```
 
 The `--eval-only` numbers in this README come from a fresh copy on a Linux machine. Contact-rich results shift a little between machines: on an earlier 24-episode grasp test, my Windows laptop got 22 and the Linux machine 21. The Tower of Hanoi run completed two moves there instead of three.

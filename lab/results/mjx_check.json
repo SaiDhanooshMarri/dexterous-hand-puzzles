@@ -1,0 +1,27 @@
+{
+ "position_error_mm": {
+  "median": 0.00034124366845886516,
+  "max": 0.0007367568020343771
+ },
+ "hand_orientation_spread_deg": 4.4212970025396944e-05,
+ "base_offset_m": [
+  0.0,
+  -0.0,
+  0.453
+ ],
+ "base_turn_rad": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "hand_frame_offset_m": [
+  0.0,
+  0.0002,
+  -0.0015
+ ],
+ "hand_mount_turn_deg": 0.0009441579308050357,
+ "bench_height_above_base_m": {
+  "lab": 0.297,
+  "compare": 0.4
+ }
+}

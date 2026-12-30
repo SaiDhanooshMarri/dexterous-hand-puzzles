@@ -1,0 +1,15 @@
+{
+  "about": "One workstation. Metres, seconds, newtons, radians, z up, robot torso at x = y = 0 facing +x. Read by the physics, the renderer and the tests.",
+  "robot": "bots/arm_hand_combos/openarm_v20_wuji2_beta1/openarm_v20_wuji2_beta1.superdex_bot",
+  "base_z": 0.453,
+  "bench": {"x": [0.0, 0.90], "y": [-0.55, 0.55], "top_z": 0.75, "thickness": 0.045, "friction": 0.5},
+  "physics": {"dt": 0.005, "gravity": -9.81, "friction_falloff_speed": 0.0005, "pad_friction": 0.8},
+  "control": {"rate_hz": 50,
+              "arm_stiffness": [1800, 1800, 1350, 1350, 600, 600, 600],
+              "arm_damping": [150, 150, 112, 112, 50, 50, 50],
+              "finger_stiffness": 3.0, "finger_damping": 0.03,
+              "max_wrist_speed": 0.45, "max_joint_step": 0.08},
+  "rest_pose": {"wrist_xyz": [0.18, 0.34, 1.02], "wrist_pitch_deg": -20,
+                "about": "Parked arm: hand beside the bench edge, thumb up, clear of the work area. y is mirrored for the right arm."},
+  "row": {"spacing": 2.0, "max_stations": 5}
+}

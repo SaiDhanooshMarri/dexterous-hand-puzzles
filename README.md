@@ -34,7 +34,7 @@ The learned policies work without cameras: they use only joint states and finger
 | 12 | [Whiteboard: erase and rewrite](#12-whiteboard-erase-and-rewrite) | Done (v1) | One hand erases "HELLO" (**90 %**), the other writes "ROBOT" (**92-95 %** of the letters, **0 breaks**) with a marker in a fingertip grip; 6 of 6 varied runs, no drops |
 | 13 | [Open a water bottle and pour a glass](#13-open-a-water-bottle-and-pour-a-glass) | Done (v1) | Cap unscrewed with a fingertip tripod, glass poured to within **2.1 points** of the target, **8 of 8** varied runs with no drop or crush; fixed weak and strong grips fail **4 of 4** |
 | 14 | [Learning methods compared](#14-learning-methods-compared) | Done | Imitation, PPO, MPC and planners on the same tasks and starts. PPO from demonstrations: insertion **99.6 %**, stacking **99.6 %**, pouring **95.6 %** while something goes wrong |
-| 15 | [Two-arm lab](#15-two-arm-lab) | Done (lab), cap task in progress | 1-5 identical two-arm stations. Learned grip: dropped **0.7 %** of 300 test holds with **40 % less force** than a fixed 5 N grip. Two-hand bottle cap, round 1: no gain over a fixed 8 N grip (64 % vs 91 % loosened) |
+| 15 | [Two-arm lab](#15-two-arm-lab) | Done (lab), cap task round 2 | 1-5 identical two-arm stations. Learned grip: dropped **0.7 %** of 300 test holds with **40 % less force** than a fixed 5 N grip. Two-hand bottle cap: round 1 no gain over a fixed 8 N grip; round 2, a learned correction on that grip, small gain (**96 %** vs 93 % loosened, reward +0.22 [+0.02, +0.47]) |
 
 ---
 
@@ -576,10 +576,26 @@ The motion is scripted. The network decides how firmly the right hand pinches, 5
 **No gain.** Training beat imitation (+14 points) and the privileged teacher, but not a plain fixed grip: fixed 8 N loosened 91 % of the caps and also scored
 the higher reward (difference -1.8 [-3.3, -0.4]). The reward made grip force expensive, so the network learned to hold lightly and lost strokes to slip.
 The data is small (0.6 M PPO steps, choice on 48 episodes, final test on 100), and two one-sense comparisons were lost to a machine restart.
-A second round is running: a small learned correction on top of the fixed 8 N grip, with new test seeds.
+
+### Two hands loosen a screw cap (round 2)
+
+Same task, new idea: keep the fixed 8 N grip and let the network learn only a small correction on top of it (a residual).
+The choice between checkpoints used 32 episodes; the final test used 100 new episodes (seeds from 310000), the same for every method.
+
+| Method (100 new test episodes) | Loosened | Tipped or lost | Mean grip | Reward |
+|---|---|---|---|---|
+| **Learned correction on fixed 8 N** | **96 % [90-98]** | 1 % | 8.1 N | **17.09** |
+| Fixed 8 N | 93 % [86-97] | 1 % | 8.0 N | 16.87 |
+| Fixed 12 N | 99 % [95-100] | 1 % | 12.0 N | 14.42 |
+| Teacher that knows friction and thread | 50 % [40-60] | 15 % | 4.3 N | 13.34 |
+
+**Passed, but the gain is small.** The rule written before training was: reward difference with a 95 % interval above zero, and no more than 3 points fewer caps loosened.
+Against fixed 8 N the reward is higher by +0.22 [+0.02, +0.47], and 3 more caps of 100 came loose (interval 0 to 7 points), about 0.4 s faster.
+Against fixed 12 N the reward is higher by +2.67 [+2.38, +2.89] because it uses about 3.9 N less force, while loosening 3 fewer caps.
+The lower end of the interval against fixed 8 N is close to zero, so this is a modest improvement over a well-chosen fixed grip, not a new behaviour.
 
 All trained runs ran on a cloud CPU machine; the lab itself runs on the laptop. Rules written before training: [lab/reflex/rules.md](lab/reflex/rules.md),
-[lab/cap/rules.md](lab/cap/rules.md). Full tables: `lab/reflex/logs/SUMMARY.txt`, `SUMMARY2_colab.txt`, `lab/cap/logs/SUMMARY_colab.txt`.
+[lab/cap/rules.md](lab/cap/rules.md). Full tables: `lab/reflex/logs/SUMMARY.txt`, `SUMMARY2_colab.txt`, `lab/cap/logs/SUMMARY_colab.txt`, `lab/cap/logs/SUMMARY2_colab.txt`.
 
 ---
 
